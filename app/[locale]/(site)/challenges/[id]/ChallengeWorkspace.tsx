@@ -898,6 +898,12 @@ export default function ChallengeWorkspace({
                   {t.tipsCss}{' '}
                   <code className="font-mono">{t.tipsCssExample}</code>
                 </>
+              ) : language === 'python' ? (
+                <>
+                  <strong className="text-[#15803d] dark:text-[#4ADE80]">{t.tipsLabel}</strong> তোমার কোডে অবশ্যই{' '}
+                  <code className="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 rounded font-mono">def solution(input): {'{ ... }'}</code>{' '}
+                  ফাংশন থাকতে হবে।
+                </>
               ) : (
                 <>
                   <strong className="text-[#15803d] dark:text-[#4ADE80]">{t.tipsLabel}</strong> {t.tipsBefore}{' '}
