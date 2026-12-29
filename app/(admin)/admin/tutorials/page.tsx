@@ -1,6 +1,8 @@
 import AdminHeader from '@/components/admin/AdminHeader'
 import DataCard, { EmptyRow, thClass, trClass, tdClass } from '@/components/admin/DataCard'
 import DeleteButton from '@/components/admin/DeleteButton'
+import SyncHtmlW3Button from '@/components/admin/SyncHtmlW3Button'
+import { HTML_CHAPTERS } from '@/content/html-w3'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -22,6 +24,7 @@ export default async function TutorialsPage() {
         subtitle={`${items.length} records`}
         action={
           <div className='flex items-center gap-2 flex-wrap'>
+            <SyncHtmlW3Button totalCount={HTML_CHAPTERS.length} />
             <Link href='/admin/tutorials/new' className='admin-btn'>+ New tutorial</Link>
           </div>
         }
