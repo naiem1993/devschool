@@ -115,6 +115,6 @@ export const config = {
     '/admin/:path*',
     '/api/admin/:path*',
     // (খ) বাকি পাবলিক পেজ — _next, api, admin, স্ট্যাটিক ফাইল বাদে
-    '/((?!_next|api|admin|.*\\..*).*)',
+    '/((?!_next|api|admin|opengraph-image|twitter-image|icon|apple-icon|.*\\..*).*)',
   ],
 }

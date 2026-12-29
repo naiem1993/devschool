@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { Plus_Jakarta_Sans, Hind_Siliguri, JetBrains_Mono } from "next/font/google";
 import { SITE_URL } from "@/lib/site-url";
@@ -75,6 +75,12 @@ const META_BY_LOCALE: Record<Locale, { title: string; description: string }> = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#050806",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -88,10 +94,36 @@ export async function generateMetadata({
     title: m.title,
     description: m.description,
     metadataBase: new URL(SITE_URL),
-    // NOTE (audit #12): `alternates.canonical` was intentionally removed here.
-    // A root-layout canonical applies to every sub-page, so each route was
-    // advertising `/{locale}` as its canonical. Canonical URLs are now declared
-    // per-page (see each page.tsx generateMetadata).
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "black-translucent",
+      title: "DevSchool",
+    },
+    icons: {
+      icon: "/favicon.svg",
+      apple: "/apple-touch-icon.png",
+    },
+    openGraph: {
+      title: m.title,
+      description: m.description,
+      siteName: "DevSchool",
+      type: "website",
+      locale: locale === "en" ? "en_US" : "bn_BD",
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: m.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: m.title,
+      description: m.description,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
@@ -135,7 +167,6 @@ export default async function LocaleRootLayout({
           }}
         />
         <meta name="color-scheme" content="dark light" />
-        <meta name="theme-color" content="#050806" />
         {/* Theme restore script — server-rendered only, no React warning */}
         <ThemeInit id="theme-init" html={THEME_SCRIPT} />
       </head>

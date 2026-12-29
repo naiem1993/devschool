@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { localeHref } from "@/lib/i18n/link";
 import { BrandMark } from "./Header";
+import PWAInstallButton from "./PWAInstallButton";
 
 /**
  * Design 05 — Two-tier + Watermark (refined)
@@ -75,6 +76,12 @@ export default function Footer({
             <FooterLink href={localeHref(locale, "/supporters")}>
               {locale === 'bn' ? 'সাপোর্টাররা' : 'Supporters'}
             </FooterLink>
+            <FooterLink href={localeHref(locale, "/privacy")}>
+              {locale === 'bn' ? 'প্রাইভেসি পলিসি' : 'Privacy Policy'}
+            </FooterLink>
+            <FooterLink href={localeHref(locale, "/terms")}>
+              {locale === 'bn' ? 'ব্যবহারের শর্তাবলী' : 'Terms of Use'}
+            </FooterLink>
             <FooterLink href="/sitemap.xml">{t.linkSitemap}</FooterLink>
             <FooterLink href="/robots.txt">{t.linkRobots}</FooterLink>
             {donationEnabled && (
@@ -98,6 +105,7 @@ export default function Footer({
           <div>{copyright}</div>
 
           <div className="flex flex-wrap items-center gap-4">
+            <PWAInstallButton />
             {donationEnabled && (
               <span className="text-gray-400 dark:text-gray-400">
                 {footer.donatePrompt}{" "}

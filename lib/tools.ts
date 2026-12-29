@@ -90,7 +90,6 @@ export const DEV_TOOLS: DevTool[] = [
     href: '/tools/uuid',
     category: 'code',
     tags: ['uuid', 'id', 'random'],
-    comingSoon: true,
   },
   {
     slug: 'lorem-ipsum',
@@ -118,6 +117,5 @@ export const DEV_TOOLS: DevTool[] = [
     href: '/tools/url-encoder',
     category: 'convert',
     tags: ['url', 'encode', 'decode'],
-    comingSoon: true,
   },
 ]

@@ -95,6 +95,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.5,
     }),
+    ...withAlternates('/bn/privacy', '/en/privacy', {
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    }),
+    ...withAlternates('/bn/terms', '/en/terms', {
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    }),
     ...withAlternates('/bn/donate', '/en/donate', {
       lastModified: now,
       changeFrequency: 'monthly',
