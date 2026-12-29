@@ -313,9 +313,13 @@ export const reviewsSettingsSchema = z.object({
   enabled: z.boolean(),
 })
 
-/** Donation section toggle — SiteSettings key='donation' */
+/** Donation section settings — SiteSettings key='donation' */
 export const donationSettingsSchema = z.object({
   enabled: z.boolean(),
+  bkashNumber: z.string().trim().max(40).optional(),
+  nagadNumber: z.string().trim().max(40).optional(),
+  rocketNumber: z.string().trim().max(40).optional(),
+  contactInfo: z.string().trim().max(120).optional(),
 })
 
 /** Shop section toggle — SiteSettings key='shop' */

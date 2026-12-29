@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const tutorial = await getTutorial(slug)
     if (!tutorial) {
       return {
-        title: 'টিউটোরিয়াল পাওয়া যায়নি | DevSchool',
+        title: locale === 'en' ? 'Tutorial Not Found | DevSchool' : 'টিউটোরিয়াল পাওয়া যায়নি | DevSchool',
         robots: { index: false, follow: false },
       }
     }

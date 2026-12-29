@@ -1,10 +1,7 @@
 import type { MetadataRoute } from 'next'
 import prisma from '@/lib/prisma'
 import { SITE_URL } from '@/lib/site-url'
-
-// ─────────────────────────────────────────────────────────────
-//  Helpers
-// ─────────────────────────────────────────────────────────────
+import { DEV_TOOLS } from '@/lib/tools'
 
 type ChangeFreq =
   | 'always'
@@ -15,21 +12,20 @@ type ChangeFreq =
   | 'yearly'
   | 'never'
 
-/**
- * এক route-এর দুই ভাষার sitemap entry বানায়।
- * প্রতি entry-তে hreflang alternates (bn + en)।
- *
- * ✅ x-default: MetadataRoute.Sitemap-এ সাপোর্ট নিশ্চিত
- * (Next.js 16.3.4-এ build pass হয়েছে — /sitemap.xml-এ x-default নির্গত)।
- */
+type EntryRest = {
+  lastModified?: Date
+  changeFrequency?: ChangeFreq
+  priority?: number
+}
+
+function hasText(value: string | null | undefined): boolean {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
 function withAlternates(
   bnPath: string,
   enPath: string,
-  rest: {
-    lastModified?: Date
-    changeFrequency?: ChangeFreq
-    priority?: number
-  }
+  rest: EntryRest
 ): MetadataRoute.Sitemap {
   const languages = {
     bn: `${SITE_URL}${bnPath}`,
@@ -42,17 +38,20 @@ function withAlternates(
   ]
 }
 
-// ─────────────────────────────────────────────────────────────
-//  SITEMAP — locale-aware, hreflang সহ
-//
-//  প্রতিটা route-এর দুই ভাষার entry (bn + en), সাথে reciprocating
-//  hreflang alternates। Google এই দুটোকে এক জোড়া হিসেবে পড়বে।
-// ─────────────────────────────────────────────────────────────
+function localizedEntries(
+  bnPath: string,
+  enPath: string,
+  includeEn: boolean,
+  rest: EntryRest
+): MetadataRoute.Sitemap {
+  if (includeEn) return withAlternates(bnPath, enPath, rest)
+  return [{ url: `${SITE_URL}${bnPath}`, ...rest }]
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
 
-  // ─── 1. Static routes (প্রতি route × ২ ভাষা) ───
+  // ─── 1. Static routes (both locales) ───
   const staticRoutes: MetadataRoute.Sitemap = [
     ...withAlternates('/bn', '/en', {
       lastModified: now,
@@ -79,6 +78,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.6,
     }),
+    ...DEV_TOOLS.filter((tool) => !tool.comingSoon).flatMap((tool) =>
+      withAlternates(`/bn${tool.href}`, `/en${tool.href}`, {
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      })
+    ),
     ...withAlternates('/bn/playground', '/en/playground', {
       lastModified: now,
       changeFrequency: 'monthly',
@@ -89,6 +95,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.5,
     }),
+    ...withAlternates('/bn/donate', '/en/donate', {
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    }),
+    ...withAlternates('/bn/supporters', '/en/supporters', {
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    }),
   ]
 
   try {
@@ -97,72 +113,85 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         where: { isPublished: true },
         select: {
           slug: true,
+          titleEn: true,
           updatedAt: true,
           chapters: {
             select: {
               slug: true,
+              titleEn: true,
               lessons: {
                 orderBy: { sortOrder: 'asc' },
-                select: { slug: true },
+                select: { slug: true, titleEn: true },
               },
             },
           },
         },
-        take: 500,
+        take: 2000,
       }),
       prisma.reference.findMany({
-        select: { slug: true, updatedAt: true },
-        take: 500,
+        select: { slug: true, titleEn: true, updatedAt: true },
+        take: 2000,
       }),
       prisma.codeChallenge.findMany({
-        select: { id: true, updatedAt: true },
-        take: 500,
+        select: { id: true, titleEn: true, updatedAt: true },
+        take: 2000,
       }),
     ])
 
     // ─── 2. Tutorial detail URLs ───
     const tutorialUrls: MetadataRoute.Sitemap = tutorials.flatMap((t) =>
-      withAlternates(`/bn/tutorials/${t.slug}`, `/en/tutorials/${t.slug}`, {
-        lastModified: t.updatedAt,
-        changeFrequency: 'weekly',
-        priority: 0.8,
-      })
+      localizedEntries(
+        `/bn/tutorials/${t.slug}`,
+        `/en/tutorials/${t.slug}`,
+        hasText(t.titleEn),
+        {
+          lastModified: t.updatedAt,
+          changeFrequency: 'weekly',
+          priority: 0.8,
+        }
+      )
     )
 
     // ─── 3. Chapter + lesson URLs ───
-    // প্রথম lesson বাদ — কারণ তার URL = chapter URL
-    const chapterUrls: MetadataRoute.Sitemap = tutorials.flatMap((t) => [
-      ...t.chapters.flatMap((c) =>
-        withAlternates(
-          `/bn/tutorials/${t.slug}/${c.slug}`,
-          `/en/tutorials/${t.slug}/${c.slug}`,
-          {
-            lastModified: t.updatedAt,
-            changeFrequency: 'weekly',
-            priority: 0.7,
-          }
-        )
-      ),
-      ...t.chapters.flatMap((c) =>
-        c.lessons.slice(1).flatMap((l) =>
-          withAlternates(
-            `/bn/tutorials/${t.slug}/${c.slug}/${l.slug}`,
-            `/en/tutorials/${t.slug}/${c.slug}/${l.slug}`,
+    const chapterUrls: MetadataRoute.Sitemap = tutorials.flatMap((t) => {
+      const tutHasEn = hasText(t.titleEn)
+      return [
+        ...t.chapters.flatMap((c) =>
+          localizedEntries(
+            `/bn/tutorials/${t.slug}/${c.slug}`,
+            `/en/tutorials/${t.slug}/${c.slug}`,
+            tutHasEn && hasText(c.titleEn),
             {
               lastModified: t.updatedAt,
               changeFrequency: 'weekly',
-              priority: 0.6,
+              priority: 0.7,
             }
           )
-        )
-      ),
-    ])
+        ),
+        ...t.chapters.flatMap((c) => {
+          const chapHasEn = tutHasEn && hasText(c.titleEn)
+          return c.lessons.slice(1).flatMap((l) =>
+            localizedEntries(
+              `/bn/tutorials/${t.slug}/${c.slug}/${l.slug}`,
+              `/en/tutorials/${t.slug}/${c.slug}/${l.slug}`,
+              chapHasEn && hasText(l.titleEn),
+              {
+                lastModified: t.updatedAt,
+                changeFrequency: 'weekly',
+                priority: 0.6,
+              }
+            )
+          )
+        }),
+      ]
+    })
 
     // ─── 4. Reference detail URLs ───
     const referenceUrls: MetadataRoute.Sitemap = references.flatMap((r) =>
-      withAlternates(
+      localizedEntries(
         `/bn/references/${r.slug}`,
         `/en/references/${r.slug}`,
+        hasText(r.titleEn),
         {
           lastModified: r.updatedAt,
           changeFrequency: 'weekly',
@@ -172,11 +201,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
 
     // ─── 5. Challenge detail URLs ───
-    // CodeChallenge-এ slug নেই — URL-এ id ব্যবহৃত
     const challengeUrls: MetadataRoute.Sitemap = challenges.flatMap((c) =>
-      withAlternates(
+      localizedEntries(
         `/bn/challenges/${c.id}`,
         `/en/challenges/${c.id}`,
+        hasText(c.titleEn),
         {
           lastModified: c.updatedAt,
           changeFrequency: 'weekly',
@@ -193,7 +222,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...challengeUrls,
     ]
   } catch {
-    // DB fail হলেও static routes অন্তত দেবে
     return staticRoutes
   }
 }

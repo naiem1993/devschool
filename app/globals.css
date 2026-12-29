@@ -23,8 +23,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ============================================
@@ -54,7 +54,8 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
 }
 
 /* ============================================
@@ -88,21 +89,22 @@ body {
 .ds-card {
   background: var(--card);
   border: 1px solid var(--color-slate-200);
-  border-radius: 1.5rem;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  border-radius: 1.25rem;
+  transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, border-color .2s ease;
 }
 .dark .ds-card {
-  border-color: var(--color-slate-800);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Interactive — premium lift + shadow (Challenges style) */
+/* Interactive — refined lift + subtle emerald hairline highlight */
 .ds-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(34, 197, 94, 0.6);
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,.10), 0 8px 10px -6px rgba(0,0,0,.10);
+  transform: translateY(-2px);
+  border-color: rgba(34, 197, 94, 0.5);
+  box-shadow: 0 12px 24px -10px rgba(15, 29, 22, 0.12);
 }
 .dark .ds-card-hover:hover {
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,.45), 0 8px 10px -6px rgba(0,0,0,.35);
+  border-color: rgba(74, 222, 128, 0.4);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.6);
 }
 
 /* Small radius variant — rounded-2xl (compact list cards) */
@@ -151,15 +153,15 @@ body {
    ============================================ */
 .ds-footer-watermark {
   color: transparent;
-  -webkit-text-stroke-width: 1.2px;
-  -webkit-text-stroke-color: rgba(15, 23, 42, 0.22);
-  text-shadow: 0 0 40px rgba(34, 197, 94, 0.10);
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: rgba(15, 29, 22, 0.10);
+  text-shadow: none;
   user-select: none;
   pointer-events: none;
 }
 .dark .ds-footer-watermark {
   -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: rgba(255, 255, 255, 0.08);
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.05);
   text-shadow: none;
 }
 
@@ -199,40 +201,48 @@ body {
   mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
-/* --- animated gradient border --- */
-@keyframes gradientSpin { to { background-position: 300% 0; } }
-.gradient-border { position: relative; }
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(120deg, #22C55E, #86EFAC, #16A34A, #22C55E);
-  background-size: 300% 300%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: gradientSpin 9s linear infinite;
-  will-change: background-position;
-  transform: translateZ(0);
-  pointer-events: none;
+/* --- crisp subtle emerald hairline highlight (no spinning gimmick) --- */
+.gradient-border {
+  position: relative;
+  border-color: rgba(34, 197, 94, 0.28);
+}
+.dark .gradient-border {
+  border-color: rgba(74, 222, 128, 0.22);
 }
 
-/* --- reveal on scroll (progressive enhancement) --- */
+/* --- reveal on scroll (safe default: always visible unless JS explicitly primes) --- */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+  opacity: 1;
+  transform: none;
+  transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1);
 }
-.reveal.is-visible { opacity: 1; transform: none; }
+.reveal.reveal-ready {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal.reveal-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
-/* --- accordion --- */
-.acc-body { max-height: 0; overflow: hidden; transition: max-height .38s cubic-bezier(.4,0,.2,1); will-change: max-height; }
-.acc-open .acc-body { max-height: 260px; }
-.acc-icon { transition: transform .25s; }
-.acc-open .acc-icon { transform: rotate(45deg); }
+/* --- accordion (CSS grid rows so long answers never clip) --- */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .28s cubic-bezier(.22,1,.36,1);
+}
+.acc-body > .acc-inner {
+  overflow: hidden;
+}
+.acc-open .acc-body {
+  grid-template-rows: 1fr;
+}
+.acc-icon {
+  transition: transform .24s cubic-bezier(.22,1,.36,1);
+}
+.acc-open .acc-icon {
+  transform: rotate(45deg);
+}
 
 /* ============================================
    Logo draw-and-erase animation (ds-logo-symbol)

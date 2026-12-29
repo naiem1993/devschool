@@ -7,10 +7,12 @@ import {
   type DevTool,
   type ToolCategory,
 } from '@/lib/tools'
-import { useDict } from '@/lib/i18n/I18nProvider'
+import { useDict, useLocale } from '@/lib/i18n/I18nProvider'
+import { localeHref } from '@/lib/i18n/link'
 
 export default function ToolsGrid({ tools }: { tools: DevTool[] }) {
   const dict = useDict()
+  const locale = useLocale()
   const [query, setQuery] = useState('')
   const [cat, setCat] = useState<'all' | ToolCategory>('all')
 
@@ -171,7 +173,7 @@ export default function ToolsGrid({ tools }: { tools: DevTool[] }) {
                 {CardInner}
               </div>
             ) : (
-              <Link key={t.slug} href={t.href} className={cardCls}>
+              <Link key={t.slug} href={localeHref(locale, t.href)} className={cardCls}>
                 {CardInner}
               </Link>
             )

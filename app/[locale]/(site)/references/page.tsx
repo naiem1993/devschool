@@ -45,7 +45,7 @@ export async function generateMetadata({
         title: dict.references.metaOgTitle,
         description,
         type: 'website',
-        url: '/references',
+        url: `/${locale}/references`,
         siteName: 'DevSchool',
         locale: isEn ? 'en_US' : 'bn_BD',
       },

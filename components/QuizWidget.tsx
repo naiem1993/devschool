@@ -128,7 +128,7 @@ export default function QuizWidget({ lessonId, questions }: Props) {
           'Accept-Language': locale,
           ...getDeviceHeaders(),
         },
-        body: JSON.stringify({ questionId: q.id, selectedId: selected }),
+        body: JSON.stringify({ questionId: q.id, selectedId: selected, locale }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {

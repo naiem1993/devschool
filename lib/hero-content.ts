@@ -24,44 +24,42 @@ export const HERO_EN_SETTINGS_KEY = 'hero_en'
 
 /** বাংলা ডিফল্ট hero — DB-তে কিছু না থাকলে bn পেজে এটাই দেখাবে। */
 export const DEFAULT_HERO_BN: HeroContent = {
-  badge: '✨ আপনার প্রোগ্রামিং ক্যারিয়া গড়া বিশ্বস্ত প্ল্যাটফর্ম',
+  badge: 'প্রোগ্রামিং ক্যারিয়ার গড়ার বিশ্বস্ত প্ল্যাটফর্ম',
   heading: 'আধুনিক প্রযুক্তি শিখুন,',
-  headingHighlight: 'নিজের গতিকে মাস্টার হন',
+  headingHighlight: 'নিজের গতিতে মাস্টার হন',
   subtitle:
-    'ইনটরঅ্যাকটিভ টিউটোরিয়াল, রিয়াল-ওয়ার্ল্ড প্রজেক্ট, কোড চ্যালেঞ্জ ও কুইজের মাধ্যমে হাতে-কলমে কোডিং শিখুন।',
+    'ইন্টারঅ্যাকটিভ টিউটোরিয়াল, রিয়েল-ওয়ার্ল্ড প্রজেক্ট, কোড চ্যালেঞ্জ ও কুইজের মাধ্যমে হাতে-কলমে কোডিং শিখুন।',
   searchPlaceholder: 'কী শিখতে চান? (যেমন: JavaScript, Python, React...)',
-  cta1Label: '🚀 টিউটোরিয়াল ব্রাউজ করুন',
+  cta1Label: 'টিউটোরিয়াল ব্রাউজ করুন',
   cta1Href: '/tutorials',
-  cta2Label: '⚡ কোড চ্যালেঞ্জ ট্রাই করুন',
+  cta2Label: 'কোড চ্যালেঞ্জ ট্রাই করুন',
   cta2Href: '/challenges',
   statLabels: [
-    'প্রোগ্রামিং ভাষা ও তেকনোলজি',
-    'ডিটেইলড টিউটোরিয়াল',
-    'ইনটরঅ্যাকটিভ কুইজ',
+    'প্রোগ্রামিং ভাষা ও টেকনোলজি',
+    'বিস্তারিত টিউটোরিয়াল',
+    'ইন্টারঅ্যাকটিভ কুইজ',
     'প্র্যাকটিস চ্যালেঞ্জ',
   ],
 }
 
 /**
- * ইংরেজি ডিফল্ট hero — admin থেকে 'hero_en' লেখা না হওয়া পর্যন্ত
- * /en পেজে এটা placeholder হিসেবে ব্যবহার হবে (PHASE C-তে যা
- * ContentComingSoon-এ replace হতে পারে)।
+ * ইংরেজি ডিফল্ট hero — DB-তে 'hero_en' না থাকলে /en পেজে এটাই দেখাবে।
  */
 export const DEFAULT_HERO_EN: HeroContent = {
-  badge: '✨ Your trusted platform for building a programming career',
+  badge: 'Built for modern developers',
   heading: 'Learn modern technologies,',
   headingHighlight: 'master at your own pace',
   subtitle:
-    'Learn coding hands-on through interactive tutorials, real-world projects, coding challenges and quizzes.',
+    'Learn coding hands-on through structured tutorials, real-world projects, live coding challenges, and quizzes.',
   searchPlaceholder:
     'What do you want to learn? (e.g. JavaScript, Python, React...)',
-  cta1Label: '🚀 Browse tutorials',
+  cta1Label: 'Browse tutorials',
   cta1Href: '/tutorials',
-  cta2Label: '⚡ Try code challenges',
+  cta2Label: 'Try code challenges',
   cta2Href: '/challenges',
   statLabels: [
-    'Programming languages & technologies',
-    'Detailed tutorials',
+    'Languages & technologies',
+    'Structured tutorials',
     'Interactive quizzes',
     'Practice challenges',
   ],

@@ -34,7 +34,7 @@ export async function generateMetadata({
         title: dict.challenges.metaOgTitle,
         description,
         type: 'website',
-        url: '/challenges',
+        url: `/${locale}/challenges`,
         siteName: 'DevSchool',
         locale: isEn ? 'en_US' : 'bn_BD',
       },

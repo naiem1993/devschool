@@ -183,7 +183,7 @@ const en: Dictionary = {
     metaDescTpl:
       'Learn programming for free. {count} tutorials, interactive quizzes and practice challenges.',
     metaOgDesc: 'A completely free learning platform with {count} tutorials',
-    trackTitle: '🗺️ Career Learning Track',
+    trackTitle: 'Career Learning Tracks',
     trackSubtitle:
       'A step-by-step roadmap from zero to professional developer',
     frontendTitle: 'Frontend Master',
@@ -195,7 +195,7 @@ const en: Dictionary = {
     fullstackTitle: 'Full Stack Developer',
     fullstackDesc:
       'Become skilled on both frontend and backend. Learn databases, deployment and authentication.',
-    startTrack: 'Start this track →',
+    startTrack: 'Start this track',
     errNoConn: 'Cannot connect to the database server. Please check your network.',
     errNoTable: 'Database table not found. Please run migrations.',
     errUnknown: 'An unknown problem occurred. We are working on a fix.',
@@ -208,15 +208,15 @@ const en: Dictionary = {
     comingSoonCta: 'View in Bengali',
 
     // ── Home — Popular / Latest tutorial sections (app/[locale]/(site)/page.tsx) ──
-    popularTitle: '🔥 Popular Tutorials',
+    popularTitle: 'Popular Tutorials',
     popularSubtitle: 'Most-read tutorials in our community',
-    latestTitle: '✨ Latest Tutorials',
+    latestTitle: 'Latest Tutorials',
     latestSubtitle: 'Stay updated with the freshest content',
 
     // ── Home — Tutorial cards (components/LoadMoreTutorials.tsx) ──
     genericCategory: 'Generic',
     loading: 'Loading...',
-    loadMoreTutorials: 'Load more tutorials ↓',
+    loadMoreTutorials: 'Load more tutorials',
   },
 
   // ── Challenges page (app/[locale]/(site)/challenges/*) ──
@@ -874,8 +874,8 @@ const en: Dictionary = {
     reviewsTitle: 'What learners are saying',
     reviewsCountTpl: 'Experiences from {count} students',
     reviewsCountShortTpl: '{count} reviews',
-    reviewsEmpty: 'No approved reviews yet — be the first to leave one! ✍️',
-    reviewsVerifiedLabel: '🛡️ All reviews are verified',
+    reviewsEmpty: 'No approved reviews yet — be the first to leave one.',
+    reviewsVerifiedLabel: 'All reviews are verified',
     reviewsPrevAria: 'Previous review',
     reviewsNextAria: 'Next review',
     reviewsPageAriaTpl: 'Page {n}',
@@ -883,7 +883,7 @@ const en: Dictionary = {
     faqTitle: 'Frequently asked questions',
     ctaTitle: 'Start today — completely free',
     ctaSubtitle: 'No card needed, no trial. Just learning.',
-    ctaButton: '🚀 Start now',
+    ctaButton: 'Start now',
   },
 
   // ── ReviewForm (components/ReviewForm.tsx) — Part 9k ──
@@ -920,7 +920,7 @@ const en: Dictionary = {
     searching: 'Searching...',
     tutorialsLabel: 'Tutorials',
     referencesLabel: 'References',
-    emptyMsg: 'Nothing found 😕 — try another keyword',
+    emptyMsg: 'Nothing found — try another keyword',
   },
 
   // ── ThemeToggle (components/ThemeToggle.tsx) ──

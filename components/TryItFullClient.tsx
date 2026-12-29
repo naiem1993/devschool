@@ -43,19 +43,28 @@ export default function TryItFullClient({
 
   /* 🟢 sessionStorage থেকে inline editor এর কোড লোড করো (মাউন্টে একবার) */
   // INTENTIONAL: reads sessionStorage on mount (unavailable server-side).
-   
   useEffect(() => {
-  if (!sessionKey) return
-  try {
-    const saved = localStorage.getItem(sessionKey)
-    if (saved && saved.trim()) {
-      setSrc(saved)
-      localStorage.removeItem(sessionKey)
+    if (!sessionKey) return
+    try {
+      const saved = sessionStorage.getItem(sessionKey) || localStorage.getItem(sessionKey)
+      if (saved && saved.trim()) {
+        setSrc(saved)
+        sessionStorage.setItem(sessionKey, saved)
+        localStorage.removeItem(sessionKey)
+      }
+    } catch {
+      /* ignore */
     }
-  } catch {
-    /* ignore */
-  }
-}, [sessionKey])
+  }, [sessionKey])
+
+  useEffect(() => {
+    if (!sessionKey) return
+    try {
+      sessionStorage.setItem(sessionKey, src)
+    } catch {
+      /* ignore */
+    }
+  }, [sessionKey, src])
 
   /* theme sync */
   useEffect(() => {
@@ -195,6 +204,7 @@ export default function TryItFullClient({
             <iframe
               ref={frameRef}
               title="Try it result"
+              sandbox="allow-scripts"
               className="flex-1 min-h-[340px] lg:min-h-[calc(100vh-190px)] w-full bg-white dark:bg-[#0a0f0c]"
             />
           </section>

@@ -8,20 +8,10 @@ import {
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { localeHref } from "@/lib/i18n/link";
+import { BrandMark } from "./Header";
 
 /**
- * Design 05 — Two-tier + Watermark (final)
- *
- * • top green accent glow
- * • 4-column grid (brand + socials | Product | Resources | Company)
- * • giant outlined "DevSchool" watermark
- * • bottom strip (copyright · sitemap/robots · donate · Made with 💚 <credit>)
- *
- * Theme: server-rendered. Dark/light come from `.dark` class on <html>.
- * Watermark colors from `.ds-footer-watermark` rules in app/globals.css.
- *
- * Social links admin panel (/admin/settings) থেকে manage করা যায়।
- * `creditText` admin থেকে set — default 'Black_Zone'।
+ * Design 05 — Two-tier + Watermark (refined)
  */
 export default function Footer({
   footer = DEFAULT_FOOTER,
@@ -40,24 +30,16 @@ export default function Footer({
   const t = dict.footer;
 
   return (
-    <footer className="relative overflow-hidden border-t border-gray-200 bg-[#f2fbf4] dark:border-white/[0.08] dark:bg-[#050806]">
-      {/* top green accent glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-px w-3/5 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#22C55E]/40 to-transparent"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16 sm:px-8 lg:px-10">
+    <footer className="relative overflow-hidden border-t border-slate-200/80 bg-[#f2fbf4] dark:border-white/[0.08] dark:bg-[#050806]">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
         <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
           {/* brand + tagline + socials */}
           <div>
             <Link href={localeHref(locale, "/")} className="inline-flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="h-2.5 w-2.5 rounded-full bg-[#22C55E] shadow-[0_0_10px_rgba(34,197,94,0.55)]"
-              />
-              <span className="text-lg font-extrabold tracking-tight text-gray-900 dark:text-gray-50">
-                DevSchool
+              <BrandMark className="w-7 h-7 shrink-0" />
+              <span className="text-[17px] font-extrabold tracking-[-0.025em] leading-none">
+                <span className="text-[#15803D] dark:text-[#4ADE80]">Dev</span>
+                <span className="text-slate-900 dark:text-white">School</span>
               </span>
             </Link>
 

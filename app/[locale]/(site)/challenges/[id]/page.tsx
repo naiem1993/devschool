@@ -85,11 +85,35 @@ export default async function ChallengeDetailPage({ params }: PageProps) {
   const challenge = await prisma.codeChallenge
     .findUnique({
       where: { id },
-      include: {
+      select: {
+        id: true,
+        titleBn: true,
+        titleEn: true,
+        descriptionBn: true,
+        descriptionEn: true,
+        starterCodeBn: true,
+        starterCodeEn: true,
+        difficulty: true,
+        language: true,
+        points: true,
         tutorial: {
           select: { id: true, titleBn: true, titleEn: true, slug: true },
         },
-        testCases: { orderBy: { testCaseOrder: 'asc' } },
+        testCases: {
+          where: { isHidden: false },
+          orderBy: { testCaseOrder: 'asc' },
+          select: {
+            id: true,
+            input: true,
+            expectedOutput: true,
+            isHidden: true,
+          },
+        },
+        _count: {
+          select: {
+            testCases: { where: { isHidden: true } },
+          },
+        },
       },
     })
     .catch(() => null)
@@ -146,13 +170,13 @@ export default async function ChallengeDetailPage({ params }: PageProps) {
                 href={`/${locale}/tutorials/${challenge.tutorial.slug}`}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#22C55E]/10 text-[#15803d] dark:text-[#4ADE80] text-[11px] font-semibold hover:bg-[#22C55E]/20 transition"
               >
-                📂 {tutorialTitle}
+                {tutorialTitle}
               </Link>
               <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold uppercase tracking-wider">
                 {challenge.difficulty}
               </span>
               <span className="text-[11px] font-bold text-[#15803d] dark:text-[#4ADE80]">
-                ⭐ {challenge.points} {dict.challenges.pts}
+                {challenge.points} {dict.challenges.pts}
               </span>
             </div>
           </div>
@@ -180,13 +204,8 @@ export default async function ChallengeDetailPage({ params }: PageProps) {
               pickText(locale, challenge.starterCodeBn, challenge.starterCodeEn) ||
               t.starterCodeFallback
             }
-            solution={pickText(locale, challenge.solutionBn, challenge.solutionEn)}
-            testCases={challenge.testCases.map((tc) => ({
-              id: tc.id,
-              input: tc.input,
-              expectedOutput: tc.expectedOutput,
-              isHidden: tc.isHidden,
-            }))}
+            testCases={challenge.testCases}
+            hiddenCount={challenge._count.testCases}
             tutorialSlug={challenge.tutorial.slug}
             tutorialTitle={tutorialTitle}
             language={challenge.language || 'js'}

@@ -10,12 +10,27 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
+  const isEn = locale === 'en'
+  const title = isEn ? 'Supporters — DevSchool' : 'সাপোর্টাররা — DevSchool'
+  const description = isEn
+    ? 'Our amazing supporters who keep DevSchool free.'
+    : 'DevSchool-কে যারা সাপোর্ট করেছেন তাদের তালিকা।'
   return {
-    title: locale === 'bn' ? 'সাপোর্টাররা - DevSchool' : 'Supporters - DevSchool',
-    description:
-      locale === 'bn'
-        ? 'DevSchool-কে যারা সাপোর্ট করেছেন তাদের তালিকা।'
-        : 'Our amazing supporters who keep DevSchool free.',
+    title,
+    description,
+    alternates: {
+      canonical: `/${locale}/supporters`,
+      languages: { bn: '/bn/supporters', en: '/en/supporters', 'x-default': '/bn/supporters' },
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: `/${locale}/supporters`,
+      siteName: 'DevSchool',
+      locale: isEn ? 'en_US' : 'bn_BD',
+    },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 

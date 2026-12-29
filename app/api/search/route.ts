@@ -96,13 +96,12 @@ export async function GET(request: NextRequest) {
       ? await prisma.tutorial.findMany({
           where: {
             isPublished: true,
+            ...(isEn ? { titleEn: { not: null } } : {}),
             AND: [
               {
                 OR: isEn
                   ? [
-                      { titleBn: { contains: q, mode: 'insensitive' } },
                       { titleEn: { contains: q, mode: 'insensitive' } },
-                      { descriptionBn: { contains: q, mode: 'insensitive' } },
                       { descriptionEn: { contains: q, mode: 'insensitive' } },
                     ]
                   : [
@@ -131,11 +130,10 @@ export async function GET(request: NextRequest) {
     const references = wantReferences
       ? await prisma.reference.findMany({
           where: {
+            ...(isEn ? { titleEn: { not: null } } : {}),
             OR: isEn
               ? [
-                  { titleBn: { contains: q, mode: 'insensitive' } },
                   { titleEn: { contains: q, mode: 'insensitive' } },
-                  { syntaxBn: { contains: q, mode: 'insensitive' } },
                   { syntaxEn: { contains: q, mode: 'insensitive' } },
                 ]
               : [
@@ -158,36 +156,36 @@ export async function GET(request: NextRequest) {
         })
       : []
 
-    const pick = (
-      bn: string | null | undefined,
-      en: string | null | undefined,
-      useEn: boolean
-    ): string => (useEn ? (en ?? bn) : (bn ?? en)) ?? ''
+    const mappedTutorials = tutorials
+      .map((t) => ({
+        id: t.id,
+        title: (isEn ? t.titleEn : t.titleBn)?.trim() ?? '',
+        slug: t.slug,
+        description: (isEn ? t.descriptionEn : t.descriptionBn)?.trim() || null,
+        difficulty: t.difficulty,
+        categoryName: null,
+        rank: 0,
+      }))
+      .filter((t) => t.title !== '')
+
+    const mappedReferences = references
+      .map((r) => ({
+        id: r.id,
+        title: (isEn ? r.titleEn : r.titleBn)?.trim() ?? '',
+        slug: r.slug,
+        syntax: (isEn ? r.syntaxEn : r.syntaxBn)?.trim() || null,
+        language: r.language,
+        categoryName: null,
+        rank: 0,
+      }))
+      .filter((r) => r.title !== '')
 
     return NextResponse.json({
       query: q,
       type,
-      tutorials: tutorials.map((t) => ({
-        id: t.id,
-        title: pick(t.titleBn, t.titleEn, isEn),
-        slug: t.slug,
-        description: isEn
-          ? (t.descriptionEn ?? t.descriptionBn ?? null)
-          : (t.descriptionBn ?? t.descriptionEn ?? null),
-        difficulty: t.difficulty,
-        categoryName: null,
-        rank: 0,
-      })),
-      references: references.map((r) => ({
-        id: r.id,
-        title: pick(r.titleBn, r.titleEn, isEn),
-        slug: r.slug,
-        syntax: isEn ? (r.syntaxEn ?? r.syntaxBn ?? null) : (r.syntaxBn ?? r.syntaxEn ?? null),
-        language: r.language,
-        categoryName: null,
-        rank: 0,
-      })),
-      total: tutorials.length + references.length,
+      tutorials: mappedTutorials,
+      references: mappedReferences,
+      total: mappedTutorials.length + mappedReferences.length,
       tookMs: Date.now() - started,
       fallback: true,
     })
@@ -219,14 +217,15 @@ export async function GET(request: NextRequest) {
       >`
         SELECT
           t.id,
-          t.title,
+          CASE WHEN ${isEn} THEN t."titleEn" ELSE t."titleBn" END AS title,
           t.slug,
-          t.description,
+          CASE WHEN ${isEn} THEN t."descriptionEn" ELSE t."descriptionBn" END AS description,
           t.difficulty,
           ts_rank(t."searchVec", websearch_to_tsquery('simple', ${q})) AS rank
         FROM "Tutorial" t
         WHERE t."isPublished" = true
           AND t."searchVec" @@ websearch_to_tsquery('simple', ${q})
+          AND (${!isEn} OR (t."titleEn" IS NOT NULL AND BTRIM(t."titleEn") <> ''))
           AND (${difficulty} = '' OR LOWER(t.difficulty) = LOWER(${difficulty}))
         ORDER BY rank DESC, t."viewCount" DESC
         LIMIT ${limit} OFFSET ${offset}
@@ -246,15 +245,16 @@ export async function GET(request: NextRequest) {
       >`
         SELECT
           r.id,
-          r.title,
+          CASE WHEN ${isEn} THEN r."titleEn" ELSE r."titleBn" END AS title,
           r.slug,
-          r.syntax,
+          CASE WHEN ${isEn} THEN r."syntaxEn" ELSE r."syntaxBn" END AS syntax,
           r.language,
           ts_rank(r."searchVec", websearch_to_tsquery('simple', ${q})) AS rank
         FROM "Reference" r
         WHERE r."searchVec" @@ websearch_to_tsquery('simple', ${q})
+          AND (${!isEn} OR (r."titleEn" IS NOT NULL AND BTRIM(r."titleEn") <> ''))
           AND (${language} = '' OR r.language = ${language})
-        ORDER BY rank DESC, r.title ASC
+        ORDER BY rank DESC, title ASC
         LIMIT ${limit} OFFSET ${offset}
       `
     }

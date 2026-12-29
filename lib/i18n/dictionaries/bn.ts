@@ -188,7 +188,7 @@ const bn = {
     metaDescTpl:
       'বিনামূল্যে প্রোগ্রামিং শিখুন। {count} টি টিউটোরিয়াল, ইন্টারঅ্যাকটিভ কুইজ ও প্র্যাকটিস চ্যালেঞ্জ।',
     metaOgDesc: '{count} টি টিউটোরিয়াল সহ সম্পূর্ণ ফ্রি লার্নিং প্ল্যাটফর্ম',
-    trackTitle: '🗺️ ক্যারিয়ার লার্নিং ট্র্যাক',
+    trackTitle: 'ক্যারিয়ার লার্নিং ট্র্যাক',
     trackSubtitle:
       'শূন্য থেকে প্রফেশনাল ডেভেলপার হওয়ার স্টেপ-বাই-স্টেপ রোডম্যাপ',
     frontendTitle: 'Frontend Master',
@@ -200,7 +200,7 @@ const bn = {
     fullstackTitle: 'Full Stack Developer',
     fullstackDesc:
       'ফ্রন্টএন্ড ও ব্যাকএন্ড দুই দিকেই দক্ষ হন। ডাটাবেস, ডিপ্লয়মেন্ট, অথেন্টিকেশন সব শিখুন।',
-    startTrack: 'ট্র্যাক শুরু করুন →',
+    startTrack: 'ট্র্যাক শুরু করুন',
     errNoConn: 'ডেটাবেজ সার্ভারে সংযোগ করা যাচ্ছে না। নেটওয়ার্ক চেক করুন।',
     errNoTable: 'ডেটাবেজ টেবিল পাওয়া যাচ্ছে না। মাইগ্রেশন চালান।',
     errUnknown: 'অজানা সমস্যা হয়েছে। আমরা সমাধানে কাজ করছি।',
@@ -213,15 +213,15 @@ const bn = {
     comingSoonCta: 'বাংলায় দেখুন',
 
     // ── Home — জনপ্রিয় / নতুন টিউটোরিয়াল সেকশন (app/[locale]/(site)/page.tsx) ──
-    popularTitle: '🔥 জনপ্রিয় টিউটোরিয়াল',
+    popularTitle: 'জনপ্রিয় টিউটোরিয়াল',
     popularSubtitle: 'আমাদের কমিউনিটিতে সবচেয়ে বেশি পঠিত টিউটোরিয়ালগুলো',
-    latestTitle: '✨ নতুন টিউটোরিয়াল',
+    latestTitle: 'নতুন টিউটোরিয়াল',
     latestSubtitle: 'সবচেয়ে সাম্প্রতিক কন্টেন্ট দিয়ে আপডেট থাকুন',
 
     // ── Home — টিউটোরিয়াল কার্ড (components/LoadMoreTutorials.tsx) ──
     genericCategory: 'জেনেরিক',
     loading: 'লোড হচ্ছে...',
-    loadMoreTutorials: 'আরও টিউটোরিয়াল লোড করুন ↓',
+    loadMoreTutorials: 'আরও টিউটোরিয়াল লোড করুন',
   },
 
   // ── Challenges পেজ (app/[locale]/(site)/challenges/*) ──
@@ -882,8 +882,8 @@ const bn = {
     reviewsTitle: 'লার্নাররা যা বলছেন',
     reviewsCountTpl: '{count} জন শিক্ষার্থীর অভিজ্ঞতা',
     reviewsCountShortTpl: '{count} জনের রিভিউ',
-    reviewsEmpty: 'এখনো কোনো অনুমোদিত রিভিউ নেই — প্রথম রিভিউটি আপনিই দিন! ✍️',
-    reviewsVerifiedLabel: '🛡️ সব রিভিউ যাচাই করা হয়েছে',
+    reviewsEmpty: 'এখনো কোনো অনুমোদিত রিভিউ নেই — প্রথম রিভিউটি আপনিই দিন।',
+    reviewsVerifiedLabel: 'সব রিভিউ যাচাই করা হয়েছে',
     reviewsPrevAria: 'আগের রিভিউ',
     reviewsNextAria: 'পরের রিভিউ',
     reviewsPageAriaTpl: 'পেজ {n}',
@@ -891,7 +891,7 @@ const bn = {
     faqTitle: 'সাধারণ প্রশ্ন',
     ctaTitle: 'আজই শুরু করুন — একদম ফ্রি',
     ctaSubtitle: 'কোনো কার্ড লাগবে না, কোনো ট্রায়াল নেই। শুধু শেখা।',
-    ctaButton: '🚀 এখনই শুরু করুন',
+    ctaButton: 'এখনই শুরু করুন',
   },
 
   // ── ReviewForm (components/ReviewForm.tsx) — Part 9k ──
@@ -928,7 +928,7 @@ const bn = {
     searching: 'খুঁজছি...',
     tutorialsLabel: 'টিউটোরিয়াল',
     referencesLabel: 'রেফারেন্স',
-    emptyMsg: 'কিছু পাওয়া যায়নি 😕 — অন্য কীওয়ার্ড দিয়ে চেষ্টা করুন',
+    emptyMsg: 'কিছু পাওয়া যায়নি — অন্য কীওয়ার্ড দিয়ে চেষ্টা করুন',
   },
 
   // ── ThemeToggle (components/ThemeToggle.tsx) ──

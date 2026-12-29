@@ -16,12 +16,27 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params
   const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
+  const isEn = locale === 'en'
+  const title = isEn ? 'Support — DevSchool' : 'সাপোর্ট করুন — DevSchool'
+  const description = isEn
+    ? 'Support DevSchool and explore the tools we use.'
+    : 'DevSchool-কে সাপোর্ট করুন এবং আমাদের ব্যবহৃত tools দেখুন।'
   return {
-    title: locale === 'bn' ? 'সাপোর্ট করুন - DevSchool' : 'Support - DevSchool',
-    description:
-      locale === 'bn'
-        ? 'DevSchool-কে সাপোর্ট করুন এবং আমাদের ব্যবহৃত tools দেখুন।'
-        : 'Support DevSchool and explore the tools we use.',
+    title,
+    description,
+    alternates: {
+      canonical: `/${locale}/donate`,
+      languages: { bn: '/bn/donate', en: '/en/donate', 'x-default': '/bn/donate' },
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: `/${locale}/donate`,
+      siteName: 'DevSchool',
+      locale: isEn ? 'en_US' : 'bn_BD',
+    },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 
@@ -167,6 +182,7 @@ export default async function DonatePage({ params }: { params: Promise<{ locale:
           categories={categories}
           donationEnabled={donationSettings.enabled}
           shopEnabled={shopSettings.enabled}
+          donationSettings={donationSettings}
         />
 
         {/* Affiliate transparency note */}

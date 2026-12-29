@@ -8,7 +8,9 @@ import {
   TIMEOUT_CHALLENGE_MS,
   TIMEOUT_CHALLENGE_TOTAL_MS,
 } from '@/lib/sandbox-runner'
-import { runChallenge, buildPreviewDoc } from '@/lib/challenge-runner'
+import { runChallenge, buildPreviewDoc, stripTypeScriptTypes } from '@/lib/challenge-runner'
+import { runInJudge0, isRemoteLanguage, type SupportedLanguage } from '@/lib/judge0-api'
+import { getDeviceId } from '@/lib/device'
 import { useDict, useLocale } from '@/lib/i18n/I18nProvider'
 import { localeHref } from '@/lib/i18n/link'
 
@@ -231,23 +233,25 @@ type TestCase = { id: string; input: string; expectedOutput: string; isHidden: b
 type TestResult = { id: string; passed: boolean; output: string; expected: string; error?: string }
 
 export default function ChallengeWorkspace({
+  challengeId,
   starterCode,
-  solution,
   testCases,
+  hiddenCount = 0,
   tutorialSlug,
   tutorialTitle,
   language = 'js',
 }: {
   challengeId: string
   starterCode: string
-  solution: string | null
   testCases: TestCase[]
+  hiddenCount?: number
   tutorialSlug: string
   tutorialTitle: string
   language?: string
 }) {
   const t = useDict().challengeWorkspace
   const locale = useLocale()
+  const isBn = locale === 'bn'
 
   // ── Filename per language ──
   const editorFilename =
@@ -287,6 +291,8 @@ export default function ChallengeWorkspace({
   const [running, setRunning] = useState(false)
   const [runningCustom, setRunningCustom] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
+  const [solutionText, setSolutionText] = useState<string | null>(null)
+  const [loadingSolution, setLoadingSolution] = useState(false)
   const [activeTab, setActiveTab] = useState<'tests' | 'output' | 'preview'>('tests')
   const [customOutput, setCustomOutput] = useState('')
   const [orientation, setOrientation] = useState<'h' | 'v'>('h')
@@ -337,7 +343,9 @@ export default function ChallengeWorkspace({
       setSplitPct(Math.min(80, Math.max(20, pct)))
     }
     const onMouseMove = (e: MouseEvent) => onMove(e.clientX)
-    const onTouchMove = (e: TouchEvent) => onMove(e.touches[0].clientX)
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) onMove(e.touches[0].clientX)
+    }
     const stop = () => {
       draggingRef.current = false
       document.body.style.cursor = ''
@@ -370,20 +378,111 @@ export default function ChallengeWorkspace({
     return () => window.removeEventListener('keydown', handler)
   }, [])
 
-  // ── Run all tests ──
+  // ── Toggle Solution (fetched on demand — never leaked in SSR props) ──
+  const toggleSolution = useCallback(async () => {
+    if (showSolution) {
+      setShowSolution(false)
+      return
+    }
+    if (solutionText !== null) {
+      setShowSolution(true)
+      return
+    }
+    setLoadingSolution(true)
+    try {
+      const res = await fetch(`/api/challenges/${challengeId}/solution`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale }),
+      })
+      if (res.ok) {
+        const data = (await res.json()) as { solution?: string | null }
+        setSolutionText(data.solution ?? '')
+        setShowSolution(true)
+      }
+    } catch {
+      /* ignore network failure */
+    } finally {
+      setLoadingSolution(false)
+    }
+  }, [showSolution, solutionText, challengeId, locale])
+
+  // ── Run all tests (visible locally + hidden remote server-side + save attempt) ──
   const runTests = useCallback(async () => {
     setRunning(true)
     setActiveTab('tests')
     const start = Date.now()
 
     try {
-      const list = await runChallenge(language, code, testCases, solution)
+      const visibleList = await runChallenge(language, code, testCases)
 
-      if (Date.now() - start > TIMEOUT_CHALLENGE_TOTAL_MS) {
+      let combined: Array<TestResult & { isHidden?: boolean }> = visibleList.map((r) => ({
+        ...r,
+        isHidden: false,
+      }))
+
+      // Check hidden tests server-side for remote languages without exposing inputs/outputs
+      if (hiddenCount > 0 && isRemoteLanguage(language)) {
+        try {
+          const checkRes = await fetch(`/api/challenges/${challengeId}/check`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code }),
+          })
+          if (checkRes.ok) {
+            const checkData = (await checkRes.json()) as {
+              supported?: boolean
+              results?: Array<{ id: string; passed: boolean; error?: string }>
+            }
+            if (checkData.supported && Array.isArray(checkData.results)) {
+              combined = [
+                ...combined,
+                ...checkData.results.map((r) => ({
+                  id: r.id,
+                  passed: r.passed,
+                  output: '',
+                  expected: '',
+                  error: r.error,
+                  isHidden: true,
+                })),
+              ]
+            }
+          }
+        } catch {
+          /* keep visible results even if remote check fails */
+        }
+      }
+
+      const elapsedMs = Date.now() - start
+      if (elapsedMs > TIMEOUT_CHALLENGE_TOTAL_MS) {
         console.warn('Challenge took too long overall')
       }
 
-      setResults(list)
+      setResults(combined)
+
+      // Persist challenge attempt for /progress
+      const passedCountLocal = combined.filter((r) => r.passed).length
+      const totalCountLocal = combined.length
+      const allPassedLocal = totalCountLocal > 0 && passedCountLocal === totalCountLocal
+      const deviceId = getDeviceId()
+      if (deviceId && totalCountLocal > 0) {
+        fetch('/api/attempts', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-device-id': deviceId,
+          },
+          body: JSON.stringify({
+            type: 'challenge',
+            challengeId,
+            passed: allPassedLocal,
+            passedCount: passedCountLocal,
+            totalCount: totalCountLocal,
+            codeSubmitted: code,
+            timeTakenSec: Math.round(elapsedMs / 1000),
+          }),
+        }).catch(() => {})
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
       setResults(
@@ -399,16 +498,28 @@ export default function ChallengeWorkspace({
       setRuntime(Date.now() - start)
       setRunning(false)
     }
-  }, [code, testCases, language, solution])
+  }, [code, testCases, language, hiddenCount, challengeId])
 
-  // ── Run custom (single output) ──
+  // ── Run custom (single output — all languages) ──
   const runCustom = useCallback(async () => {
+    const start = Date.now()
+    if (language === 'html' || language === 'css') {
+      setActiveTab('preview')
+      setRuntime(Date.now() - start)
+      return
+    }
     setActiveTab('output')
     setRunningCustom(true)
-    const start = Date.now()
     try {
-      const r = await runInSandbox(code, '', 'challenge', TIMEOUT_CHALLENGE_MS)
-      setCustomOutput(r.error ? `✗ ${r.error}` : r.output || '(no output)')
+      if (isRemoteLanguage(language)) {
+        setCustomOutput(isBn ? 'রিমোট সার্ভারে রান হচ্ছে...' : 'Running on remote server...')
+        const r = await runInJudge0(language as SupportedLanguage, code, '', 5000)
+        setCustomOutput(r.error ? `✗ ${r.error}` : r.output || (isBn ? '(কোনো আউটপুট নেই)' : '(no output)'))
+      } else {
+        const runnable = language === 'ts' ? stripTypeScriptTypes(code) : code
+        const r = await runInSandbox(runnable, '', 'playground', TIMEOUT_CHALLENGE_MS)
+        setCustomOutput(r.error ? `✗ ${r.error}` : r.output || (isBn ? '(কোনো আউটপুট নেই)' : '(no output)'))
+      }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
       setCustomOutput(`✗ ${msg}`)
@@ -416,7 +527,7 @@ export default function ChallengeWorkspace({
       setRuntime(Date.now() - start)
       setRunningCustom(false)
     }
-  }, [code])
+  }, [code, language, isBn])
 
   // ── Stale closure ref for Ctrl+Enter ──
   const runTestsRef = useRef(runTests)
@@ -435,14 +546,14 @@ export default function ChallengeWorkspace({
     return () => window.removeEventListener('keydown', handler)
   }, [])
 
-  const totalCount = testCases.length
-  const hiddenCount = testCases.filter((tc) => tc.isHidden).length
+  const totalCount = results ? results.length : testCases.length + (isRemoteLanguage(language) ? hiddenCount : 0)
   const passedCount = results?.filter((r) => r.passed).length ?? 0
   const allPassed = results !== null && passedCount === totalCount && totalCount > 0
 
   const resultsWithMeta = results?.map((r) => {
+    const existing = r as TestResult & { isHidden?: boolean }
     const tc = testCases.find((tc) => tc.id === r.id)
-    return { ...r, isHidden: tc?.isHidden ?? false }
+    return { ...r, isHidden: existing.isHidden ?? tc?.isHidden ?? false }
   }) ?? null
 
   const isHorizontal = orientation === 'h'
@@ -499,21 +610,21 @@ export default function ChallengeWorkspace({
             <IconReset />
           </button>
 
-          {/* Show solution */}
-          {solution && (
-            <button
-              onClick={() => setShowSolution((s) => !s)}
-              className={`p-1.5 rounded-md border transition-colors ${
-                showSolution
-                  ? 'border-amber-500 text-amber-500 bg-amber-500/10'
-                  : 'border-emerald-300/70 dark:border-emerald-800/70 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-500'
-              }`}
-              title={showSolution ? t.btnHideSolution : t.btnShowSolution}
-              aria-label={showSolution ? t.btnHideSolution : t.btnShowSolution}
-            >
-              <IconEye />
-            </button>
-          )}
+          {/* Show solution (on-demand fetch) */}
+          <button
+            type="button"
+            onClick={toggleSolution}
+            disabled={loadingSolution}
+            className={`p-1.5 rounded-md border transition-colors ${
+              showSolution
+                ? 'border-amber-500 text-amber-500 bg-amber-500/10'
+                : 'border-emerald-300/70 dark:border-emerald-800/70 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-500'
+            } disabled:opacity-60`}
+            title={showSolution ? t.btnHideSolution : t.btnShowSolution}
+            aria-label={showSolution ? t.btnHideSolution : t.btnShowSolution}
+          >
+            {loadingSolution ? <IconSpinner className="w-4 h-4" /> : <IconEye />}
+          </button>
 
           <span className="w-px h-5 bg-emerald-300/70 dark:bg-emerald-800/70 mx-0.5" aria-hidden />
 
@@ -610,12 +721,14 @@ export default function ChallengeWorkspace({
           </div>
 
           {/* Solution reveal (in editor panel bottom) */}
-          {showSolution && solution && (
+          {showSolution && (
             <div className="shrink-0 border-t border-amber-500/40 bg-[#080c0a] max-h-[40%] overflow-auto ds-scroll">
               <div className="px-3 py-1.5 border-b border-amber-500/30 bg-amber-500/10 text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider">
                 {editorFilename} — {t.solutionWarning}
               </div>
-              <pre className="p-3 text-[12px] text-amber-200 font-mono"><code>{solution}</code></pre>
+              <pre className="p-3 text-[12px] text-amber-200 font-mono">
+                <code>{solutionText || (isBn ? 'এই চ্যালেঞ্জের জন্য কোনো সমাধান যুক্ত নেই।' : 'No solution available for this challenge.')}</code>
+              </pre>
             </div>
           )}
         </div>
@@ -667,7 +780,7 @@ export default function ChallengeWorkspace({
                     : 'text-slate-500 dark:text-slate-400 hover:text-[#22C55E] dark:hover:text-[#4ADE80] hover:bg-emerald-50/70 dark:hover:bg-emerald-900/20'
                 }`}
               >
-                Preview
+                {isBn ? 'প্রিভিউ' : 'Preview'}
               </button>
             )}
           </div>
@@ -810,7 +923,9 @@ export default function ChallengeWorkspace({
         <div className="flex items-center gap-3 shrink-0">
           {results !== null && (
             <>
-              <span className="font-bold">{passedCount}/{totalCount} passed</span>
+              <span className="font-bold">
+                {passedCount}/{totalCount} {isBn ? 'পাস' : 'passed'}
+              </span>
               <span className="opacity-70" aria-hidden>|</span>
             </>
           )}
@@ -820,7 +935,7 @@ export default function ChallengeWorkspace({
               <span className="opacity-70" aria-hidden>|</span>
             </>
           )}
-          <span>{running ? 'Running…' : 'Ready'}</span>
+          <span>{running ? (isBn ? 'চলছে…' : 'Running…') : (isBn ? 'প্রস্তুত' : 'Ready')}</span>
         </div>
       </div>
     </div>

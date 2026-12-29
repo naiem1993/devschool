@@ -17,10 +17,8 @@ import { DEFAULT_SHOP, SHOP_SETTINGS_KEY, mergeShop, type ShopSettings } from '@
 
 /**
  * DB থেকে hero settings পড়ে — locale-নির্ভর।
- *  - locale='bn' → 'hero' key পড়ে; না থাকলে DEFAULT_HERO_BN (কখনো null নয়)
- *  - locale='en' → 'hero_en' key পড়ে; না থাকলে null
- *                   (null মানে: এখনো admin ইংরেজি hero লেখেননি — PHASE C-তে
- *                    home এলে ContentComingSoon দেখাবে)
+ *  - locale='bn' → 'hero' key পড়ে; না থাকলে DEFAULT_HERO_BN
+ *  - locale='en' → 'hero_en' key পড়ে; না থাকলে DEFAULT_HERO_EN
  */
 export async function getHeroSettings(
   locale: Locale = 'bn'
@@ -30,11 +28,11 @@ export async function getHeroSettings(
       const row = await prisma.siteSettings.findUnique({
         where: { key: HERO_EN_SETTINGS_KEY },
       })
-      if (!row) return null
+      if (!row) return DEFAULT_HERO_EN
       return mergeHero(row.value, DEFAULT_HERO_EN)
     } catch (e) {
-      console.warn('[site-settings] getHeroSettings(en) failed:', getDbErrorSummary(e))
-      return null
+      console.warn('[site-settings] getHeroSettings(en) failed — using defaults:', getDbErrorSummary(e))
+      return DEFAULT_HERO_EN
     }
   }
 

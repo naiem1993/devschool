@@ -5,7 +5,7 @@
  * • JS/TS      → ব্রাউজার sandbox (sandbox-runner.ts)
  * • HTML       → ব্রাউজার DOM sandbox (html-css-sandbox.ts)
  * • CSS        → ব্রাউজার DOM sandbox (html-css-sandbox.ts)
- * • Python/Java/C++/ইত্যাদি → Piston API (piston-api.ts)
+ * • Python/Java/C++/ইত্যাদি → Judge0 CE API (judge0-api.ts)
  */
 
 'use client'
@@ -40,6 +40,34 @@ export type ChallengeResult = {
   error?: string
 }
 
+const DEFAULT_CSS_HTML_FIXTURE = '<h1>Hello</h1><p>Preview</p><div class="box">Box</div>'
+
+/**
+ * Lightweight TypeScript annotation stripper for simple browser-sandbox challenges.
+ * Removes `interface`/`type` blocks, parameter/return/variable annotations, and `as Type`.
+ */
+export function stripTypeScriptTypes(src: string): string {
+  return src
+    .replace(/^\s*(?:export\s+)?interface\s+\w+[^{]*\{[^}]*\}\s*$/gm, '')
+    .replace(/^\s*(?:export\s+)?type\s+\w+\s*=\s*[^;\n]+;?\s*$/gm, '')
+    .replace(/\b(function\s+\w+\s*)\(([^)]*)\)\s*:\s*[^\{]+(?=\{)/g, (_m, fnHead: string, params: string) => {
+      const cleanedParams = params
+        .split(',')
+        .map((p) => p.replace(/\s*\??:\s*[^,=]+(?=\s*(?:=|$))/g, '').trim())
+        .join(', ')
+      return `${fnHead}(${cleanedParams}) `
+    })
+    .replace(/\(([^()]*)\)\s*:\s*[A-Za-z0-9_<>\[\]|&\s.]+(?=\s*=>)/g, (_m, params: string) => {
+      const cleanedParams = params
+        .split(',')
+        .map((p) => p.replace(/\s*\??:\s*[^,=]+(?=\s*(?:=|$))/g, '').trim())
+        .join(', ')
+      return `(${cleanedParams})`
+    })
+    .replace(/\b(const|let|var)\s+(\w+)\s*:\s*[^=;\n]+(?=\s*=)/g, '$1 $2')
+    .replace(/\s+as\s+[A-Za-z0-9_<>\[\]|&.]+/g, '')
+}
+
 /**
  * সব ভাষার জন্য একটি unified entry-point
  */
@@ -47,7 +75,7 @@ export async function runChallenge(
   language: string,
   code: string,
   testCases: ChallengeTestCase[],
-  solutionCode?: string | null
+  htmlFixture?: string | null
 ): Promise<ChallengeResult[]> {
   // ── HTML ──
   if (language === 'html') {
@@ -56,12 +84,13 @@ export async function runChallenge(
 
   // ── CSS ──
   if (language === 'css') {
-    return runHtmlCssChallenge(code, testCases, 'css', solutionCode)
+    return runHtmlCssChallenge(code, testCases, 'css', htmlFixture || DEFAULT_CSS_HTML_FIXTURE)
   }
 
   // ── JS / TS (browser) ──
   if (isBrowserLanguage(language)) {
-    return runJsLikeChallenge(code, testCases)
+    const runnable = language === 'ts' ? stripTypeScriptTypes(code) : code
+    return runJsLikeChallenge(runnable, testCases)
   }
 
   // ── Remote (Python, Java, C++, etc.) ──
@@ -120,7 +149,7 @@ async function runHtmlCssChallenge(
   code: string,
   testCases: ChallengeTestCase[],
   kind: 'html' | 'css',
-  cssCode?: string | null
+  htmlFixture?: string | null
 ): Promise<ChallengeResult[]> {
   if (typeof window === 'undefined') {
     return testCases.map((tc) => ({
@@ -132,8 +161,8 @@ async function runHtmlCssChallenge(
     }))
   }
 
-  // CSS চ্যালেঞ্জের ক্ষেত্রে code = HTML part, cssCode = CSS part
-  const htmlPart = kind === 'css' ? (cssCode || '') : code
+  // CSS চ্যালেঞ্জের ক্ষেত্রে code = CSS, htmlFixture = HTML markup
+  const htmlPart = kind === 'css' ? (htmlFixture || DEFAULT_CSS_HTML_FIXTURE) : code
   const cssPart = kind === 'css' ? code : ''
 
   // iframe তৈরি করি — allow-same-origin, কিন্তু allow-scripts নয়

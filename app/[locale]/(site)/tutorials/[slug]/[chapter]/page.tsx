@@ -53,7 +53,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
     })
     if (!ch) {
-      return { title: 'পাওয়া যায়নি | DevSchool', robots: { index: false, follow: false } }
+      return {
+        title: locale === 'en' ? 'Not Found | DevSchool' : 'পাওয়া যায়নি | DevSchool',
+        robots: { index: false, follow: false },
+      }
     }
     const loc = locale as Locale
     const chapterTitle = pickText(loc, ch.titleBn, ch.titleEn)
@@ -65,8 +68,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!displayTitle) {
       return { title: 'DevSchool' }
     }
+    const pageTitle = `${displayTitle} — ${tutorialTitle ?? 'DevSchool'} | DevSchool`
     return {
-      title: `${displayTitle} — ${tutorialTitle ?? 'DevSchool'} | DevSchool`,
+      title: pageTitle,
       alternates: {
         canonical: `/${locale}/tutorials/${slug}/${chapter}`,
         languages: {
@@ -74,6 +78,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           en: `/en/tutorials/${slug}/${chapter}`,
           'x-default': `/bn/tutorials/${slug}/${chapter}`,
         },
+      },
+      openGraph: {
+        title: pageTitle,
+        type: 'article',
+        url: `/${locale}/tutorials/${slug}/${chapter}`,
+        siteName: 'DevSchool',
+        locale: loc === 'en' ? 'en_US' : 'bn_BD',
       },
     }
   } catch {
@@ -115,6 +126,7 @@ export default async function ChapterPage({ params }: PageProps) {
       codeExampleBn: true,
       codeExampleEn: true,
       sortOrder: true,
+      groupId: true,
       lessons: {
         orderBy: { sortOrder: 'asc' },
         select: {
@@ -135,6 +147,7 @@ export default async function ChapterPage({ params }: PageProps) {
   if (!ch) notFound()
 
   const nav = await getTutorialNav(tutorial.id, loc)
+  if (ch.groupId && !nav.groups.some((g) => g.id === ch.groupId)) notFound()
 
   // প্রথম lesson (nested হলে) অথবা chapter নিজেই (single-page)
   const firstLesson = ch.lessons[0] ?? null
@@ -208,17 +221,6 @@ export default async function ChapterPage({ params }: PageProps) {
             locale={loc}
             quizGroups={quizGroups}
           />
-        </div>
-      )}
-
-      {displayCode && (
-        <div className="mt-6 rounded-lg overflow-hidden border border-emerald-200/60 dark:border-emerald-900/40">
-          <div className="px-3 py-2 bg-[#0a0f0c] text-[11px] text-slate-500 font-mono border-b border-emerald-900/30">
-            example.html
-          </div>
-          <pre className="bg-[#050806] text-[#4ADE80] p-4 overflow-x-auto text-sm font-mono">
-            <code>{displayCode}</code>
-          </pre>
         </div>
       )}
 

@@ -26,7 +26,7 @@ export async function generateMetadata({
       title: dict.tools.metaOgTitle,
       description: dict.tools.metaOgDesc,
       type: 'website',
-      url: '/tools',
+      url: `/${locale}/tools`,
       siteName: 'DevSchool',
       locale: isEn ? 'en_US' : 'bn_BD',
     },

@@ -69,7 +69,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
     })
     if (!ls) {
-      return { title: 'পাওয়া যায়নি | DevSchool', robots: { index: false, follow: false } }
+      return {
+        title: locale === 'en' ? 'Not Found | DevSchool' : 'পাওয়া যায়নি | DevSchool',
+        robots: { index: false, follow: false },
+      }
     }
     const loc = locale as Locale
     const lessonTitle = pickText(loc, ls.titleBn, ls.titleEn)
@@ -79,8 +82,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       return { title: 'DevSchool' }
     }
     const parts = [lessonTitle, chapterTitle, tutorialTitle].filter(Boolean)
+    const pageTitle = `${parts.join(' — ')} | DevSchool`
     return {
-      title: `${parts.join(' — ')} | DevSchool`,
+      title: pageTitle,
       alternates: {
         canonical: `/${locale}/tutorials/${slug}/${chapter}/${lesson}`,
         languages: {
@@ -88,6 +92,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           en: `/en/tutorials/${slug}/${chapter}/${lesson}`,
           'x-default': `/bn/tutorials/${slug}/${chapter}/${lesson}`,
         },
+      },
+      openGraph: {
+        title: pageTitle,
+        type: 'article',
+        url: `/${locale}/tutorials/${slug}/${chapter}/${lesson}`,
+        siteName: 'DevSchool',
+        locale: loc === 'en' ? 'en_US' : 'bn_BD',
       },
     }
   } catch {
@@ -235,21 +246,10 @@ export default async function LessonPage({ params }: PageProps) {
       )}
 
       {currentL.codeExample && (
-        <div className="mt-6 rounded-lg overflow-hidden border border-emerald-200/60 dark:border-emerald-900/40">
-          <div className="px-3 py-2 bg-[#0a0f0c] text-[11px] text-slate-500 font-mono border-b border-emerald-900/30">
-            example.html
-          </div>
-          <pre className="bg-[#050806] text-[#4ADE80] p-4 overflow-x-auto text-sm font-mono">
-            <code>{currentL.codeExample}</code>
-          </pre>
-        </div>
-      )}
-
-      {currentL.codeExample && (
-        <TryIt 
-          code={currentL.codeExample} 
-          lessonPath={lessonPath} 
-          slug={tutorial.slug} 
+        <TryIt
+          code={currentL.codeExample}
+          lessonPath={lessonPath}
+          slug={tutorial.slug}
         />
       )}
 

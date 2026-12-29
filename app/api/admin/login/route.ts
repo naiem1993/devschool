@@ -31,12 +31,9 @@ export async function POST(req: NextRequest) {
       where: { email },
     })
 
-    if (!user || !user.isActive) {
-      return NextResponse.json({ error: 'ACCESS DENIED' }, { status: 401 })
-    }
-
-    const ok = await bcrypt.compare(String(password), user.passwordHash)
-    if (!ok) {
+    const DUMMY_HASH = '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'
+    const ok = await bcrypt.compare(String(password), user?.passwordHash ?? DUMMY_HASH)
+    if (!user || !user.isActive || !ok) {
       return NextResponse.json({ error: 'ACCESS DENIED' }, { status: 401 })
     }
 

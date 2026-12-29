@@ -7,27 +7,16 @@ import { useDict, useLocale } from '@/lib/i18n/I18nProvider';
 import { stripLocale } from '@/lib/i18n/link';
 
 /**
- * হেডারে 'বাং | EN' ভাষা টগল।
- *
- * দুইটা আলাদা <form> — একটা 'bn', একটা 'en'।
- * JS বন্ধ থাকলেও form submit হয়ে server action চলবে।
- * JS চালু থাকলে useEffect window.location.search পড়ে query ধরে রাখে;
- * JS বন্ধ থাকলে শুধু path নিয়ে যাবে (গ্রহণযোগ্য ফলব্যাক)।
- *
- * ⚠️ useSearchParams() ব্যবহার করা হয়নি — Next.js build-এ
- *    Suspense boundary error দেয়। বদলে window.location.search।
+ * Compact segmented language toggle ('বাং' | 'EN').
+ * Fits comfortably on 360px mobile headers without wrapping or collision.
  */
 export default function LanguageSwitcher() {
-  const locale = useLocale();          // 'bn' | 'en'
+  const locale = useLocale();
   const dict = useDict();
-  const pathname = usePathname();      // '/bn/tutorials'
-  const { path } = stripLocale(pathname || '/');  // '/tutorials'
+  const pathname = usePathname();
+  const { path } = stripLocale(pathname || '/');
 
-  // JS চালু থাকলে query ধরে রাখি
   const [search, setSearch] = useState('');
-  // INTENTIONAL: window.location.search is unavailable during SSR —
-  // reading it after pathname change is the only way to preserve query.
-   
   useEffect(() => {
     setSearch(window.location.search || '');
   }, [pathname]);
@@ -36,22 +25,19 @@ export default function LanguageSwitcher() {
   const isEn = locale === 'en';
 
   const btnBase =
-    'px-2 sm:px-2.5 py-1.5 text-xs sm:text-sm rounded-full font-medium ' +
-    'transition-colors focus:outline-none focus-visible:ring-2 ' +
-    'focus-visible:ring-emerald-500/40';
+    'px-2.5 h-7 inline-flex items-center justify-center rounded-md text-xs font-semibold whitespace-nowrap shrink-0 ' +
+    'transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40';
   const btnActive =
-    'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold';
+    'bg-emerald-500/15 text-[#15803D] dark:text-[#4ADE80] cursor-default';
   const btnIdle =
-    'text-slate-600 dark:text-slate-300 ' +
-    'hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300';
+    'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
 
   return (
     <div
-      className="flex items-center gap-0.5 select-none"
+      className="inline-flex items-center p-0.5 rounded-lg border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] select-none shrink-0"
       role="group"
       aria-label={dict.language.switchTo}
     >
-      {/* ── বাংলা ── */}
       <form action={setLocale} className="contents">
         <input type="hidden" name="locale" value="bn" />
         <input type="hidden" name="path" value={path} />
@@ -61,22 +47,12 @@ export default function LanguageSwitcher() {
           disabled={isBn}
           aria-label={dict.languageSwitcher.switchToBn}
           aria-current={isBn ? 'true' : undefined}
-          className={`${btnBase} ${isBn ? btnActive : btnIdle} ${
-            isBn ? 'cursor-default' : ''
-          }`}
+          className={`${btnBase} ${isBn ? btnActive : btnIdle}`}
         >
           বাং
         </button>
       </form>
 
-      <span
-        aria-hidden="true"
-        className="text-slate-300 dark:text-slate-600 text-xs"
-      >
-        |
-      </span>
-
-      {/* ── English ── */}
       <form action={setLocale} className="contents">
         <input type="hidden" name="locale" value="en" />
         <input type="hidden" name="path" value={path} />
@@ -86,9 +62,7 @@ export default function LanguageSwitcher() {
           disabled={isEn}
           aria-label={dict.languageSwitcher.switchToEn}
           aria-current={isEn ? 'true' : undefined}
-          className={`${btnBase} ${isEn ? btnActive : btnIdle} ${
-            isEn ? 'cursor-default' : ''
-          }`}
+          className={`${btnBase} ${isEn ? btnActive : btnIdle}`}
         >
           EN
         </button>

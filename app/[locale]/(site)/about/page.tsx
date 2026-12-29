@@ -24,7 +24,7 @@ export async function generateMetadata({
       title: dict.about.metaTitle,
       description: dict.about.metaDesc,
       type: 'website',
-      url: '/about',
+      url: `/${locale}/about`,
       siteName: 'DevSchool',
       locale: isEn ? 'en_US' : 'bn_BD',
     },
@@ -47,7 +47,7 @@ export default async function AboutPage({
     '@type': 'AboutPage',
     name: dict.about.heroTitle,
     inLanguage: isEn ? 'en' : 'bn-BD',
-    url: '/about',
+    url: `/${locale}/about`,
   }
 
   return (

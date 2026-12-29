@@ -32,7 +32,7 @@ export default function ProgressClient() {
     try {
       const id = getDeviceId()
       if (!id) throw new Error('device id unavailable')
-      const res = await fetch(`/api/attempts/${id}`)
+      const res = await fetch(`/api/attempts/${encodeURIComponent(id)}?locale=${locale}`)
       if (!res.ok) throw new Error('load failed')
       setData(await res.json())
     } catch (e: unknown) {
@@ -45,7 +45,7 @@ export default function ProgressClient() {
     } finally {
       setLoading(false)
     }
-  }, [t])
+  }, [t, locale])
 
   useEffect(() => {
     load()

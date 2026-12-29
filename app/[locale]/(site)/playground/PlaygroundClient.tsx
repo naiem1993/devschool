@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import { runInSandbox } from '@/lib/sandbox-runner'
 import { runInJudge0 } from '@/lib/judge0-api'
-import { useDict } from '@/lib/i18n/I18nProvider'
+import { useDict, useLocale } from '@/lib/i18n/I18nProvider'
 
 type CursorPos = { lineNumber: number; column: number }
 
@@ -269,6 +269,8 @@ const REMOTE_LANGS_META = LANGUAGES.filter((l) => l.remote)
 
 export default function PlaygroundClient() {
   const t = useDict()
+  const locale = useLocale()
+  const isBn = locale === 'bn'
   const [lang, setLang] = useState<Lang>('javascript')
   const [code, setCode] = useState(SAMPLES.javascript)
   const [output, setOutput] = useState('')
@@ -340,16 +342,16 @@ export default function PlaygroundClient() {
         setOutput('__CSS_PREVIEW__')
       } else if (lang === 'python' || lang === 'java' || lang === 'cpp') {
         // Remote execution via Judge0 CE
-        setOutput('⏳ Running on remote server...')
+        setOutput(isBn ? 'রিমোট সার্ভারে রান হচ্ছে...' : 'Running on remote server...')
         const r = await runInJudge0(lang, code, '', 5000)
-        setOutput(r.error ? `✗ ${r.error}` : r.output || '(no output)')
+        setOutput(r.error ? `✗ ${r.error}` : r.output || (isBn ? '(কোনো আউটপুট নেই)' : '(no output)'))
       }
     } finally {
       const ms = performance.now() - started
       setRuntime(ms)
       setRunning(false)
     }
-  }, [code, lang])
+  }, [code, lang, isBn])
 
   const runRef = useRef(run)
   useEffect(() => {
@@ -391,7 +393,9 @@ export default function PlaygroundClient() {
       setSplitPct(Math.min(80, Math.max(20, pct)))
     }
     const onMouseMove = (e: MouseEvent) => onMove(e.clientX)
-    const onTouchMove = (e: TouchEvent) => onMove(e.touches[0].clientX)
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) onMove(e.touches[0].clientX)
+    }
     const stop = () => { draggingRef.current = false; document.body.style.cursor = ''; document.body.style.userSelect = '' }
     window.addEventListener('mousemove', onMouseMove)
     window.addEventListener('mouseup', stop)
@@ -659,7 +663,7 @@ export default function PlaygroundClient() {
           <div className="flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2 bg-[#f6f8f7] dark:bg-[#080c0a] border-t border-emerald-200/70 dark:border-emerald-900/50 shrink-0 min-h-[44px]">
             <span className="flex items-center gap-2 text-[10.5px] font-extrabold tracking-widest uppercase text-slate-500 dark:text-slate-400">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" aria-hidden />
-              {previewKind ? 'Preview' : 'Output'}
+              {previewKind ? (isBn ? 'প্রিভিউ' : 'Preview') : (isBn ? 'আউটপুট' : 'Output')}
             </span>
             <span className="text-[11px] text-[#5b6b62] dark:text-[#8b9a90] font-mono">
               {runtime !== null ? `${runtime.toFixed(0)} ms` : '—'}
@@ -684,7 +688,7 @@ export default function PlaygroundClient() {
               <span className="opacity-70" aria-hidden>|</span>
             </>
           )}
-          <span className="opacity-90">{running ? 'Running…' : 'Ready'}</span>
+          <span className="opacity-90">{running ? (isBn ? 'চলছে…' : 'Running…') : (isBn ? 'প্রস্তুত' : 'Ready')}</span>
         </div>
       </div>
     </div>

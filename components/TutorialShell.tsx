@@ -43,7 +43,7 @@ export default function TutorialShell({
           </main>
 
           {/* ── RIGHT: Promo — ডেস্কটপে sticky (w3schools-এর মতো) ── */}
-          <div className="px-4 lg:px-6 py-6 lg:sticky lg:top-[105px] lg:self-start lg:max-h-[calc(100vh-105px)] lg:overflow-y-auto sidebar-scroll">
+          <div className="px-4 lg:px-6 py-6 lg:sticky lg:top-16 lg:self-start lg:max-h-[calc(100vh-64px)] lg:overflow-y-auto sidebar-scroll">
             <TutorialPromo
               chapterCount={nav.chapters.length}
               currentChapter={currentChapterOrder}

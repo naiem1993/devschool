@@ -59,7 +59,7 @@ export async function generateMetadata({
         title: fallback,
         description,
         type: 'website',
-        url: '/tutorials',
+        url: `/${locale}/tutorials`,
         siteName: 'DevSchool',
         locale: isEn ? 'en_US' : 'bn_BD',
       },
@@ -189,7 +189,7 @@ export default async function TutorialsListingPage({
     hasPart: tutorials.slice(0, 20).map((t) => ({
       '@type': 'Course',
       name: t.title,
-      url: absoluteUrl(`/tutorials/${t.slug}`),
+      url: absoluteUrl(`/${locale}/tutorials/${t.slug}`),
     })),
   }
 

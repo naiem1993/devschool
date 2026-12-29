@@ -60,7 +60,7 @@ export default async function SiteLayout({
 
   return (
     <>
-      <Header donationEnabled={donationSettings.enabled} />
+      <Header />
       {/* w3schools-style language tabs — Header-এর ঠিক নিচে second row।
           sticky + top value LanguageTabs নিজেই handle করে (home-এ pill nav-এর
           জন্য আলাদা top দরকার), তাই এখানে কোনো wrapper div নেই। */}

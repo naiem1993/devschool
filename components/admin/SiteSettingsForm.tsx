@@ -267,7 +267,7 @@ export default function SiteSettingsForm({
             type="checkbox"
             checked={donation.enabled}
             onChange={(e) => {
-              setDonation({ enabled: e.target.checked })
+              setDonation((prev) => ({ ...prev, enabled: e.target.checked }))
               setSaved(false)
             }}
             className="mt-0.5 w-5 h-5 accent-emerald-500 cursor-pointer"
@@ -277,10 +277,74 @@ export default function SiteSettingsForm({
               ডোনেট পেজে donation সেকশন দেখাও
             </span>
             <span className="block mt-1 text-xs text-slate-500 dark:text-slate-400">
-              বন্ধ করলে donate পেজ থেকে bKash/Nagad/Rocket কার্ডগুলো (এবং সাথে Donate ট্যাব) লুকিয়ে যাবে। Shop ট্যাব আলাদা — সেটা আগের মতোই থাকবে। ডেটা ডিলিট হবে না।
+              বন্ধ করলে donate পেজ থেকে bKash/Nagad/Rocket কার্ডগুলো লুকিয়ে যাবে। Shop ট্যাব আলাদা — সেটা আগের মতোই থাকবে।
             </span>
           </span>
         </label>
+
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              bKash Personal Number
+            </label>
+            <input
+              type="text"
+              value={donation.bkashNumber ?? ''}
+              onChange={(e) => {
+                setDonation((prev) => ({ ...prev, bkashNumber: e.target.value }))
+                setSaved(false)
+              }}
+              placeholder="01XXXXXXXXX"
+              className="admin-input w-full"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              Nagad Personal Number
+            </label>
+            <input
+              type="text"
+              value={donation.nagadNumber ?? ''}
+              onChange={(e) => {
+                setDonation((prev) => ({ ...prev, nagadNumber: e.target.value }))
+                setSaved(false)
+              }}
+              placeholder="01XXXXXXXXX"
+              className="admin-input w-full"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              Rocket Personal Number
+            </label>
+            <input
+              type="text"
+              value={donation.rocketNumber ?? ''}
+              onChange={(e) => {
+                setDonation((prev) => ({ ...prev, rocketNumber: e.target.value }))
+                setSaved(false)
+              }}
+              placeholder="01XXXXXXXXX-X"
+              className="admin-input w-full"
+            />
+          </div>
+        </div>
+
+        <div className="mt-3">
+          <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+            Transaction ID Contact (Email or URL)
+          </label>
+          <input
+            type="text"
+            value={donation.contactInfo ?? ''}
+            onChange={(e) => {
+              setDonation((prev) => ({ ...prev, contactInfo: e.target.value }))
+              setSaved(false)
+            }}
+            placeholder="support@yourdomain.com or https://..."
+            className="admin-input w-full"
+          />
+        </div>
       </section>
 
       {/* ═══ SHOP SECTION ═══ */}

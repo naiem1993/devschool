@@ -59,7 +59,31 @@ const icons = {
 }
 
 export default async function DashboardPage() {
-  const stats = await getStats()
+  let stats: Awaited<ReturnType<typeof getStats>> | null = null
+  let dbError = false
+  try {
+    stats = await getStats()
+  } catch (err) {
+    console.warn('[admin/dashboard] DB error:', err)
+    dbError = true
+  }
+
+  if (dbError || !stats) {
+    return (
+      <div className='space-y-6'>
+        <AdminHeader
+          title='Dashboard'
+          subtitle='Overview of your platform at a glance'
+        />
+        <div className='rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 text-sm text-amber-800 dark:text-amber-300'>
+          <p className='font-semibold mb-1'>ডেটাবেসের সাথে সংযোগ স্থাপন করা যায়নি।</p>
+          <p className='text-xs opacity-90'>
+            অনুগ্রহ করে <code>DATABASE_URL</code> সেটিংস ও Supabase প্রজেক্ট স্ট্যাটাস পরীক্ষা করুন এবং পেজটি রিফ্রেশ করুন।
+          </p>
+        </div>
+      </div>
+    )
+  }
 
   const cards = [
     { label: 'Tutorials', value: stats.totals.tutorials, href: '/admin/tutorials', icon: <Icon d={icons.tutorials} />, trend: stats.trends.tutorials, accent: 'emerald' as const },

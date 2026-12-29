@@ -13,6 +13,8 @@ type PageProps = {
   params: Promise<{ locale: string; slug: string }>
 }
 
+export const revalidate = 300
+
 export async function generateStaticParams() {
   try {
     const refs = await prisma.reference.findMany({
@@ -47,7 +49,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     })
 
     if (!ref) {
-      return { title: 'রেফারেন্স পাওয়া যায়নি | DevSchool', robots: { index: false } }
+      return {
+        title: locale === 'en' ? 'Reference Not Found | DevSchool' : 'রেফারেন্স পাওয়া যায়নি | DevSchool',
+        robots: { index: false },
+      }
     }
 
     // locale-সঠিক title — না থাকলে general fallback (পেজ নিজেই notFound() দেবে)
@@ -57,10 +62,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
 
     const description =
-      localized.description || `${localized.title} — syntax ও উদাহরণ।`
+      localized.description ||
+      (locale === 'en'
+        ? `${localized.title} — syntax and examples.`
+        : `${localized.title} — syntax ও উদাহরণ।`)
 
     return {
-      title: `${localized.title} — Syntax ও উদাহরণ | DevSchool`,
+      title:
+        locale === 'en'
+          ? `${localized.title} — Syntax & Examples | DevSchool`
+          : `${localized.title} — Syntax ও উদাহরণ | DevSchool`,
       description,
       keywords: [localized.title, 'reference', 'syntax'],
       alternates: {
@@ -117,11 +128,13 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
     pickText(locale as Locale, reference.tutorial.titleBn, reference.tutorial.titleEn) ||
     reference.tutorial.slug
 
+  const isEn = locale === 'en'
   const related = await prisma.reference
     .findMany({
       where: {
         tutorialId: reference.tutorialId,
         id: { not: reference.id },
+        ...(isEn ? { titleEn: { not: null } } : {}),
       },
       select: {
         id: true,
@@ -132,7 +145,7 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
         syntaxEn: true,
         language: true,
       },
-      orderBy: { titleBn: 'asc' },
+      orderBy: isEn ? { titleEn: 'asc' } : { titleBn: 'asc' },
       take: 6,
     })
     .catch(() => [])
@@ -162,8 +175,11 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
           >
             <ol className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
               <li>
-                <Link href="/" className="hover:text-[#22C55E] dark:hover:text-[#4ADE80] transition">
-                  হোম
+                <Link
+                  href={localeHref(locale as Locale, '/')}
+                  className="hover:text-[#22C55E] dark:hover:text-[#4ADE80] transition"
+                >
+                  {dict.listing.breadcrumbHome}
                 </Link>
               </li>
               <li aria-hidden>/</li>
@@ -249,7 +265,7 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
           {loc.example && (
             <section className="mb-8">
               <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">
-                উদাহরণ
+                {isEn ? 'Example' : 'উদাহরণ'}
               </h2>
               <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 dark:bg-black">
                 <div className="flex items-center justify-between px-4 py-2 bg-slate-900 dark:bg-slate-950 border-b border-slate-800">
@@ -274,7 +290,7 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
           {reference.tags.length > 0 && (
             <section className="mb-10">
               <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">
-                ট্যাগ
+                {isEn ? 'Tags' : 'ট্যাগ'}
               </h2>
               <div className="flex flex-wrap gap-2">
                 {reference.tags.map((t) => (
@@ -293,7 +309,7 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
           {related.length > 0 && (
             <section className="pt-8 border-t border-slate-200 dark:border-slate-800">
               <h2 className="text-xl font-bold mb-5 tracking-tight">
-                🔗 একই ক্যাটাগরির আরো রেফারেন্স
+                {isEn ? 'More references in this category' : 'একই ক্যাটাগরির আরো রেফারেন্স'}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {related.map((r) => (

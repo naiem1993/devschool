@@ -45,7 +45,7 @@ export default function ReviewForm({
       const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept-Language': locale, ...getDeviceHeaders() },
-        body: JSON.stringify({ name, role: role || null, stars, text, website }),
+        body: JSON.stringify({ name, role: role || null, stars, text, website, locale }),
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok) {

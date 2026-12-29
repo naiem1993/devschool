@@ -6,6 +6,7 @@ import type { AffiliateItem } from './AffiliateGrid'
 import ShopView, { type ShopCategory } from './ShopView'
 import DonateCard from './DonateCard'
 import ShopCard from './ShopCard'
+import type { DonationSettings } from '@/lib/donation-content'
 
 export default function SupportTabs({
   locale,
@@ -13,12 +14,14 @@ export default function SupportTabs({
   categories,
   donationEnabled = true,
   shopEnabled = true,
+  donationSettings,
 }: {
   locale: Locale
   affiliates: AffiliateItem[]
   categories: ShopCategory[]
   donationEnabled?: boolean
   shopEnabled?: boolean
+  donationSettings?: DonationSettings
 }) {
   const isBn = locale === 'bn'
   const [view, setView] = useState<'main' | 'shop'>('main')
@@ -76,7 +79,7 @@ export default function SupportTabs({
         {shopEnabled && (
           <ShopCard locale={locale} products={affiliates} onBrowseAll={() => setView('shop')} />
         )}
-        {donationEnabled && <DonateCard locale={locale} />}
+        {donationEnabled && <DonateCard locale={locale} donationSettings={donationSettings} />}
       </div>
 
       {/* ── Trust strip ── */}

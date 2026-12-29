@@ -116,7 +116,7 @@ export default function LessonContent({
       const trimmedCode = codeContent.replace(/\n$/, '')
 
       if (['html', 'css', 'javascript', 'js'].includes(lang.toLowerCase())) {
-        return <TryIt code={trimmedCode} slug={slug} lessonPath={lessonPath} />
+        return <TryIt code={trimmedCode} slug={slug} lessonPath={lessonPath} language={lang} />
       }
 
       return (

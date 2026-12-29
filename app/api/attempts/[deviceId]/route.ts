@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { getClientIp, rateLimit } from '@/lib/auth'
+import { pickText } from '@/lib/i18n/localize'
+import type { Locale } from '@/lib/i18n/config'
+
+const DEVICE_ID_RE = /^[A-Za-z0-9_-]{8,64}$/
 
 /**
- * GET /api/attempts/[deviceId]
+ * GET /api/attempts/[deviceId]?locale=bn|en
  *
  * Returns aggregated progress for the given anonymous device:
  *   {
@@ -12,13 +17,22 @@ import prisma from '@/lib/prisma'
  *   }
  */
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ deviceId: string }> }
 ) {
+  const ip = getClientIp(request)
+  const rl = rateLimit(`attempt-get:${ip}`, 60, 60_000)
+  if (!rl.ok) {
+    return NextResponse.json({ error: 'too many requests' }, { status: 429 })
+  }
+
   const { deviceId } = await params
-  if (!deviceId || deviceId.length < 8) {
+  if (!deviceId || !DEVICE_ID_RE.test(deviceId)) {
     return NextResponse.json({ error: 'invalid device id' }, { status: 400 })
   }
+
+  const rawLocale = request.nextUrl.searchParams.get('locale')
+  const locale: Locale = rawLocale === 'en' ? 'en' : 'bn'
 
   try {
     const [quizTotal, quizCorrect, challengeAttempts, quizRecent, challengeRecent] =
@@ -34,7 +48,14 @@ export async function GET(
           orderBy: { createdAt: 'desc' },
           take: 10,
           include: {
-            question: { select: { id: true, questionBn: true, tutorial: { select: { titleBn: true, slug: true } } } },
+            question: {
+              select: {
+                id: true,
+                questionBn: true,
+                questionEn: true,
+                tutorial: { select: { titleBn: true, titleEn: true, slug: true } },
+              },
+            },
           },
         }),
         prisma.challengeAttempt.findMany({
@@ -42,7 +63,9 @@ export async function GET(
           orderBy: { createdAt: 'desc' },
           take: 10,
           include: {
-            challenge: { select: { id: true, titleBn: true, points: true, difficulty: true } },
+            challenge: {
+              select: { id: true, titleBn: true, titleEn: true, points: true, difficulty: true },
+            },
           },
         }),
       ])
@@ -62,7 +85,7 @@ export async function GET(
         id: a.id,
         at: a.createdAt,
         passed: a.isCorrect,
-        title: a.question.questionBn,
+        title: pickText(locale, a.question.questionBn, a.question.questionEn) || a.question.questionBn,
         href: `/tutorials/${a.question.tutorial.slug}`,
       })),
       ...challengeRecent.map((a) => ({
@@ -70,7 +93,7 @@ export async function GET(
         id: a.id,
         at: a.createdAt,
         passed: a.passed,
-        title: a.challenge.titleBn,
+        title: pickText(locale, a.challenge.titleBn, a.challenge.titleEn) || a.challenge.titleBn,
         href: `/challenges/${a.challenge.id}`,
       })),
     ]

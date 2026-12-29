@@ -11,18 +11,28 @@ type Props = {
   title?: string
   slug?: string
   lessonPath?: string
+  language?: string
 }
 
 export default function TryIt({
   code,
   label,
-  title = 'index.html',
+  title,
   slug,
   lessonPath,
+  language,
 }: Props) {
   const pathname = usePathname() || ''
   const locale: 'bn' | 'en' = pathname.startsWith('/en') ? 'en' : 'bn'
   const t = TRYIT_TEXT[locale]
+  const normalizedLang = (language || '').toLowerCase()
+  const displayTitle =
+    title ??
+    (normalizedLang === 'css'
+      ? 'style.css'
+      : normalizedLang === 'js' || normalizedLang === 'javascript'
+      ? 'script.js'
+      : 'index.html')
 
   const btnLabel = label ?? t.run
   const [src, setSrc] = useState(code)
@@ -53,7 +63,7 @@ export default function TryIt({
     autoResize()
   }, [src, autoResize])
 
-  /* ── iframe render ── */
+  /* ── iframe render (sandboxed — no same-origin parent access) ── */
   const run = useCallback(() => {
     const bg = isDark ? '#0a0f0c' : '#ffffff'
     const fg = isDark ? '#e6f4ea' : '#0f1a14'
@@ -62,8 +72,7 @@ export default function TryIt({
     const border = isDark ? 'rgba(255,255,255,.12)' : '#cfd8d3'
     const codeBg = isDark ? '#050806' : '#f3f7f4'
 
-    const doc =
-      '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+    const baseStyle =
       '*{box-sizing:border-box}' +
       'html,body{margin:0;min-height:100%}' +
       'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;' +
@@ -81,15 +90,44 @@ export default function TryIt({
       'td,th{border:1px solid ' + border + ';padding:6px}' +
       'pre{background:' + codeBg + ';border:1px solid ' + border + ';border-radius:8px;' +
       'padding:12px;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;' +
-      'font-size:13.5px;white-space:pre;color:' + fg + '}' +
+      'font-size:13.5px;white-space:pre-wrap;color:' + fg + '}' +
       'code{font-family:ui-monospace,Menlo,Consolas,monospace;color:' + accent + '}' +
-      'blockquote{border-left:3px solid ' + accent + ';margin:10px 0;padding:2px 0 2px 12px;color:' + muted + '}' +
-      '</style></head><body>' +
-      src +
-      '</body></html>'
+      'blockquote{border-left:3px solid ' + accent + ';margin:10px 0;padding:2px 0 2px 12px;color:' + muted + '}'
+
+    let doc: string
+    if (normalizedLang === 'css') {
+      const safeCss = src.replace(/<\/style/gi, '<\\/style')
+      doc =
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+        baseStyle +
+        '</style><style>' +
+        safeCss +
+        '</style></head><body><h1>Heading Preview</h1><p>Sample paragraph text.</p><div class="box">Box</div><button type="button">Button</button></body></html>'
+    } else if (normalizedLang === 'js' || normalizedLang === 'javascript') {
+      const safeJs = src.replace(/<\/script/gi, '<\\/script')
+      doc =
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+        baseStyle +
+        '</style></head><body><pre id="out" style="margin:0;min-height:48px"></pre><script>' +
+        'var __out=document.getElementById("out");' +
+        'function __fmt(v){try{return typeof v==="string"?v:JSON.stringify(v,null,2)}catch(e){return String(v)}}' +
+        'function __write(line,isErr){var d=document.createElement("div");if(isErr)d.style.color="#f87171";d.textContent=line;__out.appendChild(d)}' +
+        'var __origLog=console.log;console.log=function(){var a=Array.prototype.slice.call(arguments).map(__fmt);__write(a.join(" "),false);__origLog.apply(console,arguments)};' +
+        'var __origErr=console.error;console.error=function(){var a=Array.prototype.slice.call(arguments).map(__fmt);__write(a.join(" "),true);__origErr.apply(console,arguments)};' +
+        'window.onerror=function(m){__write("Error: "+m,true)};' +
+        'try{\n' + safeJs + '\n}catch(e){__write(String(e),true)}' +
+        '</script></body></html>'
+    } else {
+      doc =
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+        baseStyle +
+        '</style></head><body>' +
+        src +
+        '</body></html>'
+    }
 
     if (frameRef.current) frameRef.current.srcdoc = doc
-  }, [src, isDark])
+  }, [src, isDark, normalizedLang])
 
   useEffect(() => {
     run()
@@ -157,7 +195,7 @@ export default function TryIt({
           {/* Editor */}
           <div className="flex flex-col min-w-0 md:border-r border-emerald-200/70 dark:border-emerald-900/50">
             <div className="px-3.5 py-2 text-[10.5px] font-extrabold tracking-widest uppercase text-slate-500 dark:text-slate-400 border-b border-emerald-200/70 dark:border-emerald-900/50">
-              {title}
+              {displayTitle}
             </div>
             <textarea
               ref={textareaRef}
@@ -184,7 +222,8 @@ export default function TryIt({
             <iframe
               ref={frameRef}
               title="Try it result"
-              className="flex-1 w-full h-full min-h-0 bg-white dark:bg-[#0a0f0c]"
+              sandbox="allow-scripts"
+              className="flex-1 w-full h-full min-h-[120px] bg-white dark:bg-[#0a0f0c]"
             />
           </div>
         </div>

@@ -4,8 +4,9 @@ import { createReviewSchema, validateBody } from '@/lib/validators'
 import { getClientIp, rateLimit } from '@/lib/auth'
 
 const COOLDOWN_DAYS = 30
+const DEVICE_ID_RE = /^[A-Za-z0-9_-]{8,64}$/
 
-/** Locale-aware error messages — Accept-Language header থেকে detect করে */
+/** Locale-aware error messages — explicit body.locale or Accept-Language header */
 const ERRORS = {
   bn: {
     tooMany: 'অনেকবার চেষ্টা করেছেন — একটু পরে আবার দিন।',
@@ -19,7 +20,8 @@ const ERRORS = {
   },
 } as const
 
-function getErrorLang(req: NextRequest): 'bn' | 'en' {
+function getErrorLang(req: NextRequest, bodyLocale?: unknown): 'bn' | 'en' {
+  if (bodyLocale === 'en' || bodyLocale === 'bn') return bodyLocale
   const accept = (req.headers.get('accept-language') || '').toLowerCase()
   return accept.startsWith('en') ? 'en' : 'bn'
 }
@@ -42,7 +44,8 @@ export async function GET() {
 
 /** Public POST — ইউজার feedback submit করে (status = pending, admin approve করবে)। */
 export async function POST(req: NextRequest) {
-  const lang = getErrorLang(req)
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>
+  const lang = getErrorLang(req, body?.locale)
   const E = ERRORS[lang]
 
   // 1) Simple burst rate-limit per IP (cooldown আলাদা, DB-তে)
@@ -55,14 +58,14 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const body = await req.json().catch(() => ({}))
   const { data, error } = validateBody(createReviewSchema, body)
   if (error || !data) return NextResponse.json({ error: error || 'Invalid data' }, { status: 400 })
 
   // 2) honeypot — bot হলে চুপচাপ success দেখাই, DB-তে লিখি না
   if (data.website) return NextResponse.json({ success: true, pending: true })
 
-  const deviceId = (req.headers.get('x-device-id') || '').trim()
+  const rawDeviceId = (req.headers.get('x-device-id') || '').trim()
+  const deviceId = DEVICE_ID_RE.test(rawDeviceId) ? rawDeviceId : ''
 
   // 3) ৩০ দিনের cooldown — ১ device ১বার
   try {
