@@ -11,6 +11,8 @@ import { pickText, localizeChapter, localizeLesson } from '@/lib/i18n/localize'
 import { TRYIT_TEXT } from '@/lib/i18n/tryit-text'
 import { localeHref } from '@/lib/i18n/link'
 import { getLessonQuiz, getChapterQuiz } from '@/lib/quiz-data'
+import { extractMetaDescription, safeJsonLd } from '@/lib/seo-text'
+import { absoluteUrl } from '@/lib/site-url'
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string; chapter: string }>
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         lessons: {
           orderBy: { sortOrder: 'asc' },
           take: 1,
-          select: { titleBn: true, titleEn: true },
+          select: { titleBn: true, titleEn: true, contentBn: true, contentEn: true },
         },
         tutorial: { select: { titleBn: true, titleEn: true } },
       },
@@ -63,14 +65,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const firstLesson = ch.lessons[0]
     const lessonTitle = firstLesson ? pickText(loc, firstLesson.titleBn, firstLesson.titleEn) : null
     const contentL = pickText(loc, ch.contentBn, ch.contentEn)
+    const firstLessonContentL = firstLesson
+      ? pickText(loc, firstLesson.contentBn, firstLesson.contentEn)
+      : null
     const displayTitle = contentL ? chapterTitle : (lessonTitle ?? chapterTitle)
     const tutorialTitle = pickText(loc, ch.tutorial.titleBn, ch.tutorial.titleEn)
     if (!displayTitle) {
       return { title: 'DevSchool' }
     }
     const pageTitle = `${displayTitle} — ${tutorialTitle ?? 'DevSchool'} | DevSchool`
+    const description = extractMetaDescription(
+      contentL ?? firstLessonContentL,
+      loc === 'en'
+        ? `${displayTitle} tutorial with live TryIt examples and quizzes on DevSchool.`
+        : `${displayTitle} শিখুন লাইভ উদাহরণ ও কুইজসহ — DevSchool।`,
+    )
     return {
       title: pageTitle,
+      description,
       alternates: {
         canonical: `/${locale}/tutorials/${slug}/${chapter}`,
         languages: {
@@ -81,10 +93,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
       openGraph: {
         title: pageTitle,
+        description,
         type: 'article',
         url: `/${locale}/tutorials/${slug}/${chapter}`,
         siteName: 'DevSchool',
         locale: loc === 'en' ? 'en_US' : 'bn_BD',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: pageTitle,
+        description,
       },
     }
   } catch {
@@ -185,6 +203,42 @@ export default async function ChapterPage({ params }: PageProps) {
       ? await getLessonQuiz(firstLesson.id, loc)
       : []
 
+  const pageUrl = absoluteUrl(`/${locale}/tutorials/${tutorial.slug}/${ch.slug}`)
+  const description = extractMetaDescription(
+    displayContent,
+    `${displayTitle} — ${tutorialTitle} | DevSchool`,
+  )
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: displayTitle,
+        description,
+        url: pageUrl,
+        inLanguage: loc === 'en' ? 'en' : 'bn',
+        isPartOf: {
+          '@type': 'Course',
+          name: tutorialTitle,
+          url: absoluteUrl(`/${locale}/tutorials/${tutorial.slug}`),
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'DevSchool',
+          url: absoluteUrl(`/${locale}`),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t.homeCrumb, item: absoluteUrl(`/${locale}`) },
+          { '@type': 'ListItem', position: 2, name: tutorialTitle, item: absoluteUrl(`/${locale}/tutorials/${tutorial.slug}`) },
+          { '@type': 'ListItem', position: 3, name: displayTitle, item: pageUrl },
+        ],
+      },
+    ],
+  }
+
   return (
     <TutorialShell
       tutorialSlug={tutorial.slug}
@@ -193,6 +247,10 @@ export default async function ChapterPage({ params }: PageProps) {
       active={{ chapterSlug: ch.slug, lessonSlug: null }}
       locale={loc === 'bn' ? 'bn' : 'en'}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
       {/* Breadcrumb */}
       <nav className="mb-6 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
         <Link href={localeHref(loc as Locale, "/")} className="hover:text-[#22C55E]">{t.homeCrumb}</Link>

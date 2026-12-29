@@ -283,9 +283,9 @@ Right-click almost any website and hit **View Page Source**. Even messy billion-
     sortOrder: 3,
     titleBn: 'HTML এডিটর',
     titleEn: 'HTML Editors',
-    contentBn: `শুরুতেই দশটা সফটওয়্যার আর বিশটা এক্সটেনশন ইনস্টল করার কোনো দরকার নেই। HTML আসলে একদম সাধারণ প্লেইন টেক্সট—তাই **Notepad** দিয়েও লেখা যায়, আবার **VS Code** দিয়েও লেখা যায়।
+    contentBn: `**HTML লেখার এডিটর** বাছতে গিয়ে শুরুতেই দশটা সফটওয়্যার আর বিশটা এক্সটেনশন ইনস্টল করার কোনো দরকার নেই। HTML আসলে একদম সাধারণ প্লেইন টেক্সট—তাই **Notepad** দিয়েও লেখা যায়, আবার **VS Code** দিয়েও লেখা যায়।
 
-## তোমার এখন কী ব্যবহার করা উচিত?
+## HTML কোড লেখার জন্য সেরা এডিটর কোনটি?
 
 | অপশন | কখন ভালো |
 | --- | --- |
@@ -293,7 +293,7 @@ Right-click almost any website and hit **View Page Source**. Even messy billion-
 | **VS Code (Visual Studio Code)** | সিরিয়াসভাবে কোড শিখতে চাইলে। ফ্রি, হালকা, রঙিন হাইলাইট আর অটো-সাজেশন আছে। |
 | **Notepad (Windows) / TextEdit (Mac)** | শুধু একবার পরীক্ষা করে দেখতে যে সাধারণ টেক্সট ফাইলও ব্রাউজারে চলে। |
 
-## নিজের কম্পিউটারে প্রথম ফাইল বানানোর ৩ ধাপ
+## নিজের কম্পিউটারে প্রথম HTML ফাইল বানানোর ৩ ধাপ
 
 1. এডিটর খুলে নিচের ছোট্ট কোডটা পেস্ট করো।
 2. ফাইলটা সেভ করো এই নামে: \`index.html\` *(শেষে অবশ্যই \`.html\` থাকতে হবে)*।
@@ -328,9 +328,9 @@ VS Code ইনস্টল করলে **Live Server** নামের এক�
 ## ছোট্ট যাচাই
 
 [[quiz]]`,
-    contentEn: `You do **not** need a heavy IDE, a terminal setup, or fifteen plugins to write HTML. Under the hood, an HTML file is just plain text—which means anything from bare Notepad to a pro editor works.
+    contentEn: `Choosing an **HTML editor** shouldn't take an afternoon of installing plugins. Under the hood, an HTML file is just plain text—which means anything from bare Notepad to **VS Code** works right away.
 
-## Pick the setup that gets you coding fastest
+## Best free HTML editors (and when to use each)
 
 | Editor | Good for |
 | --- | --- |
@@ -338,7 +338,7 @@ VS Code ইনস্টল করলে **Live Server** নামের এক�
 | **VS Code** | The default choice for most web devs. Free, syntax highlighting, smart autocomplete, works everywhere. |
 | **Notepad / TextEdit** | Proof once in your life that HTML really is just text. (Switch TextEdit to *Plain Text* first.) |
 
-## The 3-step local file ritual
+## How to save and open a local HTML file in 3 steps
 
 1. Paste the snippet below into a fresh file.
 2. Save it as \`index.html\` (notice **no spaces** and the \`.html\` extension).
@@ -412,7 +412,7 @@ Don't fall into "tool shopping" on week one. VS Code + a modern browser is all y
     sortOrder: 4,
     titleBn: 'HTML বেসিক',
     titleEn: 'HTML Basic',
-    contentBn: `বাস্তব দুনিয়ার ৮০–৯০% ওয়েব পেজের মূল কাঠামো দাঁড়িয়ে থাকে হাতেগোনা **৫টা জিনিসের** ওপর। আজ আমরা সেই ৫টার সাথে এক নজরে পরিচিত হবো (প্রতিটি নিয়ে সামনে আলাদা বিস্তারিত লেসন আছে)।
+    contentBn: `বাস্তব দুনিয়ার বেশিরভাগ ওয়েব পেজের **HTML বেসিক** কাঠামো দাঁড়িয়ে থাকে হাতেগোনা ৫টা মূল অংশের ওপর—\`<!DOCTYPE html>\`, হেডিং (\`<h1>–<h6>\`), প্যারাগ্রাফ (\`<p>\`), লিংক (\`<a>\`) আর ছবি (\`<img>\`)। আজ আমরা এই ৫টার সাথে এক নজরে পরিচিত হবো।
 
 ## ১. ডকুমেন্টের ঘোষণা ও মূল কাঠামো
 
@@ -471,7 +471,7 @@ Don't fall into "tool shopping" on week one. VS Code + a modern browser is all y
 ## ছোট্ট যাচাই
 
 [[quiz]]`,
-    contentEn: `Forget memorizing a hundred obscure tags right now. Most everyday web pages are built out of just **five staples**. Here's a quick lap through all of them before we zoom into each one in upcoming lessons.
+    contentEn: `Forget memorizing a hundred obscure tags right now. Most **basic HTML** pages rely on five everyday staples: the \`<!DOCTYPE html>\` wrapper, headings (\`<h1>–<h6>\`), paragraphs (\`<p>\`), links (\`<a>\`), and images (\`<img>\`).
 
 ## 1. The document wrapper
 

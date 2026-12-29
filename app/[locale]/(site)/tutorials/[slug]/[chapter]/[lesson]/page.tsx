@@ -11,6 +11,8 @@ import { pickText, localizeLesson } from '@/lib/i18n/localize'
 import { TRYIT_TEXT } from '@/lib/i18n/tryit-text'
 import { localeHref } from '@/lib/i18n/link'
 import { getLessonQuiz } from '@/lib/quiz-data'
+import { extractMetaDescription, safeJsonLd } from '@/lib/seo-text'
+import { absoluteUrl } from '@/lib/site-url'
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string; chapter: string; lesson: string }>
@@ -59,6 +61,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       select: {
         titleBn: true,
         titleEn: true,
+        contentBn: true,
+        contentEn: true,
         chapter: {
           select: {
             titleBn: true,
@@ -83,8 +87,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
     const parts = [lessonTitle, chapterTitle, tutorialTitle].filter(Boolean)
     const pageTitle = `${parts.join(' — ')} | DevSchool`
+    const contentL = pickText(loc, ls.contentBn, ls.contentEn)
+    const description = extractMetaDescription(
+      contentL,
+      loc === 'en'
+        ? `${lessonTitle} tutorial with live TryIt examples and quizzes on DevSchool.`
+        : `${lessonTitle} শিখুন লাইভ উদাহরণ ও কুইজসহ — DevSchool।`,
+    )
     return {
       title: pageTitle,
+      description,
       alternates: {
         canonical: `/${locale}/tutorials/${slug}/${chapter}/${lesson}`,
         languages: {
@@ -95,10 +107,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
       openGraph: {
         title: pageTitle,
+        description,
         type: 'article',
         url: `/${locale}/tutorials/${slug}/${chapter}/${lesson}`,
         siteName: 'DevSchool',
         locale: loc === 'en' ? 'en_US' : 'bn_BD',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: pageTitle,
+        description,
       },
     }
   } catch {
@@ -206,6 +224,43 @@ export default async function LessonPage({ params }: PageProps) {
   // server-side quiz fetch (localized, correct answer ছাড়া)
   const quizGroups = await getLessonQuiz(current.id, loc)
 
+  const pageUrl = absoluteUrl(`/${locale}/tutorials/${tutorial.slug}/${chapter}/${current.slug}`)
+  const description = extractMetaDescription(
+    currentL.content,
+    `${currentL.title} — ${tutorialTitle} | DevSchool`,
+  )
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TechArticle',
+        headline: currentL.title,
+        description,
+        url: pageUrl,
+        inLanguage: loc === 'en' ? 'en' : 'bn',
+        isPartOf: {
+          '@type': 'Course',
+          name: tutorialTitle,
+          url: absoluteUrl(`/${locale}/tutorials/${tutorial.slug}`),
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'DevSchool',
+          url: absoluteUrl(`/${locale}`),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t.homeCrumb, item: absoluteUrl(`/${locale}`) },
+          { '@type': 'ListItem', position: 2, name: tutorialTitle, item: absoluteUrl(`/${locale}/tutorials/${tutorial.slug}`) },
+          { '@type': 'ListItem', position: 3, name: chapterTitle ?? chapter, item: absoluteUrl(`/${locale}/tutorials/${tutorial.slug}/${chapter}`) },
+          { '@type': 'ListItem', position: 4, name: currentL.title, item: pageUrl },
+        ],
+      },
+    ],
+  }
+
   return (
     <TutorialShell
       tutorialSlug={tutorial.slug}
@@ -214,6 +269,10 @@ export default async function LessonPage({ params }: PageProps) {
       active={{ chapterSlug: chapter, lessonSlug: current.slug }}
       locale={loc === 'bn' ? 'bn' : 'en'}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
       <nav className="mb-6 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
         <Link href={localeHref(loc as Locale, "/")} className="hover:text-[#22C55E]">{t.homeCrumb}</Link>
         <span>/</span>

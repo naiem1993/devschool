@@ -64,7 +64,11 @@ These rules come directly from `components/LessonContent.tsx`, `components/Callo
    - All `quizzes` entries for that chapter with `orderIndex: 1` appear inside that single interactive quiz card.
    - Aim for **2 sharp questions per lesson** that test actual understanding (not lazy trivia). Always write clear `explanationBn` and `explanationEn`.
 5. **Tables:** GitHub-Flavored Markdown tables (`remark-gfm`) are supported and great for quick cheat-sheets. Keep tables narrow (2–3 columns) so they look clean on mobile.
-6. **Slugs & Order:**
+6. **Search-Friendly Without Robot Stuffing (SEO):**
+   - **First 1–2 sentences matter most:** `extractMetaDescription` pulls the opening prose for `<meta name="description">`, `og:description`, and `TechArticle` JSON-LD. Answer the core topic directly and naturally right away (including the real topic phrase in BN/EN) so Google snippets hook human readers.
+   - **Intent-driven `<h2>` subheadings:** Write subheadings that mirror what real learners/devs actually search (e.g., *"HTML-এ রঙ লেখার ৪ উপায়: HEX, RGB, HSL"*, *"How to link an external CSS file"*), never vague poetic headers.
+   - **Never skip heading levels:** Page template renders `<h1>`, so use `<h2>` and `<h3>` cleanly. Use compact comparison tables for rich-snippet clarity, and descriptive link text (never *"click here"*).
+7. **Slugs & Order:**
    - Canonical Tutorial slug: `'html'`.
    - Every `ChapterGroup` and `Chapter` must have **both** `titleBn` and `titleEn` non-empty (so `/bn` and `/en` never 404).
    - `sortOrder` is strictly ascending across the entire HTML tutorial (`1, 2, 3, ...`) so Previous / Next buttons flow smoothly in exact W3Schools order.
@@ -109,26 +113,26 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - [x] **03.** `editors` — HTML Editors *(Batch 1)*
 - [x] **04.** `basic` — HTML Basic *(Batch 1)*
 - [x] **05.** `elements` — HTML Elements *(Batch 1)*
-- [ ] **06.** `attributes` — HTML Attributes *(Batch 2)*
-- [ ] **07.** `headings` — HTML Headings *(Batch 2)*
-- [ ] **08.** `paragraphs` — HTML Paragraphs *(Batch 2)*
-- [ ] **09.** `styles` — HTML Styles *(Batch 2)*
-- [ ] **10.** `formatting` — HTML Formatting *(Batch 2)*
-- [ ] **11.** `quotations` — HTML Quotations *(Batch 3)*
-- [ ] **12.** `comments` — HTML Comments *(Batch 3)*
-- [ ] **13.** `colors` — HTML Colors *(Batch 3)*
-- [ ] **14.** `css` — HTML CSS *(Batch 3)*
-- [ ] **15.** `links` — HTML Links *(Batch 3)*
-- [ ] **16.** `images` — HTML Images *(Batch 4)*
-- [ ] **17.** `favicon` — HTML Favicon *(Batch 4)*
-- [ ] **18.** `page-title` — HTML Page Title *(Batch 4)*
-- [ ] **19.** `tables` — HTML Tables *(Batch 4)*
-- [ ] **20.** `lists` — HTML Lists *(Batch 4)*
-- [ ] **21.** `block-inline` — HTML Block & Inline *(Batch 5)*
-- [ ] **22.** `div` — HTML Div *(Batch 5)*
-- [ ] **23.** `classes` — HTML Classes *(Batch 5)*
-- [ ] **24.** `id` — HTML Id *(Batch 5)*
-- [ ] **25.** `iframes` — HTML Iframes *(Batch 5)*
+- [x] **06.** `attributes` — HTML Attributes *(Batch 2)*
+- [x] **07.** `headings` — HTML Headings *(Batch 2)*
+- [x] **08.** `paragraphs` — HTML Paragraphs *(Batch 2)*
+- [x] **09.** `styles` — HTML Styles *(Batch 2)*
+- [x] **10.** `formatting` — HTML Formatting *(Batch 2)*
+- [x] **11.** `quotations` — HTML Quotations *(Batch 3)*
+- [x] **12.** `comments` — HTML Comments *(Batch 3)*
+- [x] **13.** `colors` — HTML Colors *(Batch 3)*
+- [x] **14.** `css` — HTML CSS *(Batch 3)*
+- [x] **15.** `links` — HTML Links *(Batch 3)*
+- [x] **16.** `images` — HTML Images *(Batch 4)*
+- [x] **17.** `favicon` — HTML Favicon *(Batch 4)*
+- [x] **18.** `page-title` — HTML Page Title *(Batch 4)*
+- [x] **19.** `tables` — HTML Tables *(Batch 4)*
+- [x] **20.** `lists` — HTML Lists *(Batch 4)*
+- [x] **21.** `block-inline` — HTML Block & Inline *(Batch 5)*
+- [x] **22.** `div` — HTML Div *(Batch 5)*
+- [x] **23.** `classes` — HTML Classes *(Batch 5)*
+- [x] **24.** `id` — HTML Id *(Batch 5)*
+- [x] **25.** `iframes` — HTML Iframes *(Batch 5)*
 - [ ] **26.** `javascript` — HTML JavaScript *(Batch 6)*
 - [ ] **27.** `file-paths` — HTML File Paths *(Batch 6)*
 - [ ] **28.** `head` — HTML Head *(Batch 6)*
@@ -174,3 +178,7 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 
 ## 6. Completed Batch Log
 - **Batch 1 (Lessons 01–05):** `home`, `introduction`, `editors`, `basic`, `elements` — written in `content/html-w3/batch-01.ts`.
+- **Batch 2 (Lessons 06–10):** `attributes`, `headings`, `paragraphs`, `styles`, `formatting` — written in `content/html-w3/batch-02.ts`.
+- **Batch 3 (Lessons 11–15):** `quotations`, `comments`, `colors`, `css`, `links` — written in `content/html-w3/batch-03.ts` (plus automatic `extractMetaDescription` + `TechArticle` / `BreadcrumbList` JSON-LD on tutorial lesson pages).
+- **Batch 4 (Lessons 16–20):** `images`, `favicon`, `page-title`, `tables`, `lists` — written in `content/html-w3/batch-04.ts`.
+- **Batch 5 (Lessons 21–25):** `block-inline`, `div`, `classes`, `id`, `iframes` — written in `content/html-w3/batch-05.ts`.
