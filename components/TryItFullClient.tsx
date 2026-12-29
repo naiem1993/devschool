@@ -204,7 +204,7 @@ export default function TryItFullClient({
             <iframe
               ref={frameRef}
               title="Try it result"
-              sandbox="allow-scripts"
+              sandbox="allow-scripts allow-forms"
               className="flex-1 min-h-[340px] lg:min-h-[calc(100vh-190px)] w-full bg-white dark:bg-[#0a0f0c]"
             />
           </section>

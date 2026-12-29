@@ -15,9 +15,11 @@ import { BATCH_04 } from './batch-04'
 import { BATCH_05 } from './batch-05'
 import { BATCH_06 } from './batch-06'
 import { BATCH_07 } from './batch-07'
+import { BATCH_08 } from './batch-08'
 import { HTML_PROJECTS } from './projects'
 import { PRACTICE_B1_04 } from './practice-b1-04'
 import { PRACTICE_B5_07 } from './practice-b5-07'
+import { PRACTICE_B8_12 } from './practice-b8-12'
 import { buildChapterSubLessons } from './sublessons'
 import type { HtmlChapterDef, HtmlPracticeDef, HtmlSubLessonDef } from './types'
 
@@ -26,6 +28,7 @@ const SINGLE_PAGE_SLUGS = new Set(['home', 'editors', 'project-1', 'project-2'])
 export const HTML_PRACTICE: Record<string, HtmlPracticeDef> = {
   ...PRACTICE_B1_04,
   ...PRACTICE_B5_07,
+  ...PRACTICE_B8_12,
 }
 
 function insertAfterSlug(
@@ -46,6 +49,7 @@ const rawChapters: HtmlChapterDef[] = [
   ...BATCH_05,
   ...BATCH_06,
   ...BATCH_07,
+  ...BATCH_08,
 ]
 
 const [project1, project2] = HTML_PROJECTS

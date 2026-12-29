@@ -155,13 +155,13 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - [x] **33.** `style-guide` — HTML Style Guide *(Batch 7)*
 - [x] **34.** `entities` — HTML Entities *(Batch 7)*
 - [x] **35.** `symbols` — HTML Symbols *(Batch 7)*
-- [ ] **36.** `emojis` — HTML Emojis *(Batch 8)*
-- [ ] **37.** `charsets` — HTML Charsets *(Batch 8)*
-- [ ] **38.** `url-encode` — HTML URL Encode *(Batch 8)*
-- [ ] **39.** `vs-xhtml` — HTML vs. XHTML *(Batch 8)*
+- [x] **36.** `emojis` — HTML Emojis *(Batch 8)*
+- [x] **37.** `charsets` — HTML Charsets *(Batch 8)*
+- [x] **38.** `url-encode` — HTML URL Encode *(Batch 8)*
+- [x] **39.** `vs-xhtml` — HTML vs. XHTML *(Batch 8)*
 
 ### Group 2: HTML Forms (`html-forms`) — 6 lessons
-- [ ] **40.** `forms` — HTML Forms *(Batch 8)*
+- [x] **40.** `forms` — HTML Forms *(Batch 8)*
 - [ ] **41.** `form-attributes` — HTML Form Attributes *(Batch 9)*
 - [ ] **42.** `form-elements` — HTML Form Elements *(Batch 9)*
 - [ ] **43.** `input-types` — HTML Input Types *(Batch 9)*
@@ -197,3 +197,4 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - **Batch 6 (Lessons 26–30):** `javascript`, `file-paths`, `head`, `layout`, `responsive` — written in `content/html-w3/batch-06.ts`.
 - **Batch 7 (Lessons 31–35):** `computercode`, `semantics`, `style-guide`, `entities`, `symbols` — written in `content/html-w3/batch-07.ts`.
 - **W3Schools Sidebar & Practice Upgrade (Lessons 01–35):** Added `project-1` & `project-2` (`content/html-w3/projects.ts`), nested `Topic / Exercises / Code Challenge` sub-lessons (`content/html-w3/practice-b1-04.ts`, `practice-b5-07.ts`, `sublessons.ts`), `[[solution]]` toggle marker, and W3Schools-style dropdown sidebar + mobile drawer positioning (`LessonSidebar.tsx`, `LanguageTabs.tsx`).
+- **Batch 8 (Lessons 36–40):** `emojis`, `charsets`, `url-encode`, `vs-xhtml`, `forms` — written in `content/html-w3/batch-08.ts` with Exercises & Code Challenges in `content/html-w3/practice-b8-12.ts` (+ `allow-forms` enabled in `TryIt` sandbox).

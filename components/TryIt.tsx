@@ -222,7 +222,7 @@ export default function TryIt({
             <iframe
               ref={frameRef}
               title="Try it result"
-              sandbox="allow-scripts"
+              sandbox="allow-scripts allow-forms"
               className="flex-1 w-full h-full min-h-[120px] bg-white dark:bg-[#0a0f0c]"
             />
           </div>
