@@ -43,9 +43,9 @@ export const DEFAULT_FOOTER: FooterContent = {
   socialLinks: [
     { platform: 'github', url: 'https://github.com' },
     { platform: 'twitter', url: 'https://twitter.com' },
-    { platform: 'youtube', url: 'https://youtube.com' },
+    { platform: 'youtube', url: 'https://youtube.com/@DevSchool-dev' },
     { platform: 'discord', url: 'https://discord.com' },
-    { platform: 'facebook', url: 'https://facebook.com' },
+    { platform: 'facebook', url: 'https://facebook.com/DevSchool.dev' },
   ],
   creditText: 'Black_Zone',
 }

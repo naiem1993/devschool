@@ -183,19 +183,19 @@ const en: Dictionary = {
     metaDescTpl:
       'Learn programming for free. {count} tutorials, interactive quizzes and practice challenges.',
     metaOgDesc: 'A completely free learning platform with {count} tutorials',
-    trackTitle: 'Career Learning Tracks',
+    trackTitle: 'Learning Paths',
     trackSubtitle:
-      'A step-by-step roadmap from zero to professional developer',
+      'A practical, step-by-step roadmap from beginner to confident developer',
     frontendTitle: 'Frontend Master',
     frontendDesc:
-      'Learn HTML, CSS, JavaScript, React and Next.js, and build modern user interfaces.',
+      'Master HTML, CSS, JavaScript, React, and Next.js to craft polished user interfaces.',
     backendTitle: 'Backend Engineer',
     backendDesc:
-      'Master Node.js, Express, Python, Databases, API design and server architecture.',
+      'Handle server logic, databases, APIs, and backend architecture with Node.js and Python.',
     fullstackTitle: 'Full Stack Developer',
     fullstackDesc:
-      'Become skilled on both frontend and backend. Learn databases, deployment and authentication.',
-    startTrack: 'Start this track',
+      'Connect front to back — learn how to build and deploy complete production web apps.',
+    startTrack: 'Start path',
     errNoConn: 'Cannot connect to the database server. Please check your network.',
     errNoTable: 'Database table not found. Please run migrations.',
     errUnknown: 'An unknown problem occurred. We are working on a fix.',
@@ -329,34 +329,34 @@ const en: Dictionary = {
   playground: {
     metaTitle: 'Code Playground — Write, Run, Learn | DevSchool',
     metaDesc:
-      'Write and run JavaScript, TypeScript, HTML and CSS right in your browser. No setup, no install.',
+      'Test your JavaScript, HTML, and CSS instantly right in your browser. No installs or complicated setups needed.',
     metaOgTitle: 'Code Playground | DevSchool',
-    metaOgDesc: 'Write and run code right in your browser.',
+    metaOgDesc: 'Write and test code right in your browser.',
     heroTitle: 'Code Playground',
-    heroSubtitlePre: 'Write and run code right in your browser. No setup, no install.',
-    heroSubtitleHighlight: 'Just write, run, learn.',
+    heroSubtitlePre: 'Experiment with code instantly in your browser with zero setup.',
+    heroSubtitleHighlight: 'Just type, run, and build stuff.',
   },
 
   // ── Progress page (app/[locale]/(site)/progress/*) ──
   progress: {
     metaTitle: 'My Progress — DevSchool',
-    metaDesc: 'See your quiz and challenge progress. All data is stored on your device.',
+    metaDesc: 'Track your quiz and challenge achievements saved right on your device.',
     breadcrumbDashboard: 'Dashboard',
     heroTitle: 'My Progress',
     heroSubtitle:
-      'See your quiz and challenge progress. All data is stored safely in your browser — no login required. Clearing your browser resets the data.',
+      'See how far you have come with your quizzes and challenges. Everything stays safely saved in your browser — no account needed.',
   },
 
   // ── Tools page (app/[locale]/(site)/tools/*) ──
   tools: {
-    metaTitle: 'Developer Tools — DevSchool',
+    metaTitle: 'Handy Dev Tools — DevSchool',
     metaDesc:
-      'Handy little tools for developers — JSON formatter, Base64, color picker, UUID generator and more.',
+      'Everyday utilities for developers — JSON formatter, Base64 encoder, color picker, UUID generator and more.',
     metaOgTitle: 'Developer Tools | DevSchool',
-    metaOgDesc: 'Handy little tools for developers.',
+    metaOgDesc: 'Useful everyday tools for developers.',
     heroTitle: 'Developer Tools',
     heroSubtitle:
-      'Handy little tools for developers — all in one place. New tools will be added over time.',
+      'All the little helper tools you need while coding, gathered in one place and running instantly in your browser.',
     searchPlaceholder: 'Search tools... (e.g. json, base64, color)',
     searchAria: 'Search tools',
     allCategory: 'All',
