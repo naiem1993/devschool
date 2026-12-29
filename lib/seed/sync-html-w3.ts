@@ -1,17 +1,17 @@
 import prisma from '@/lib/prisma'
-import { HTML_GROUPS, HTML_CHAPTERS } from '@/content/html-w3'
+import { HTML_GROUPS, HTML_CHAPTERS, getChapterSubLessons } from '@/content/html-w3'
 
 const TUTORIAL_SLUG = 'html'
 const TUTORIAL_DATA = {
   titleBn: 'HTML টিউটোরিয়াল',
   titleEn: 'HTML Tutorial',
   descriptionBn:
-    'শূন্য থেকে HTML শিখুন ছোট ছোট ধাপে — W3Schools-এর সিরিয়ালে, লাইভ TryIt কোড, বাস্তব উদাহরণ ও কুইজসহ।',
+    'শূন্য থেকে HTML শিখুন ছোট ছোট ধাপে — W3Schools-এর সিরিয়ালে, লাইভ TryIt কোড, অনুশীলনী ও কোড চ্যালেঞ্জসহ।',
   descriptionEn:
-    'Learn HTML from scratch in short, practical lessons — ordered the W3Schools way with live TryIt examples and quick quizzes.',
+    'Learn HTML from scratch in short, practical lessons — ordered the W3Schools way with live TryIt examples, exercises, and code challenges.',
   icon: '🌐',
   difficulty: 'beginner',
-  duration: 180,
+  duration: 240,
   isPublished: true,
   isActive: true,
 }
@@ -21,10 +21,25 @@ export type SyncHtmlW3Result = {
   tutorialSlug: string
   groupsCount: number
   chaptersCount: number
+  lessonsCount: number
   quizzesCount: number
   removedChaptersCount: number
   removedGroupsCount: number
   syncedSlugs: string[]
+}
+
+async function runInChunks<T, R>(
+  items: T[],
+  chunkSize: number,
+  fn: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results: R[] = []
+  for (let i = 0; i < items.length; i += chunkSize) {
+    const chunk = items.slice(i, i + chunkSize)
+    const chunkRes = await Promise.all(chunk.map(fn))
+    results.push(...chunkRes)
+  }
+  return results
 }
 
 export async function syncHtmlW3Course(options?: {
@@ -110,12 +125,16 @@ export async function syncHtmlW3Course(options?: {
     removedGroupsCount = removedGroups.count
   }
 
-  // 3. Upsert each Chapter and cleanly sync its QuizQuestions
-  let quizzesCount = 0
-  const syncedSlugs: string[] = []
-
-  for (const ch of targetChapters) {
+  // 3. Upsert each Chapter, its sub-lessons (if nested), and quizzes in concurrent chunks
+  const perChapterResults = await runInChunks(targetChapters, 6, async (ch) => {
     const groupId = groupIdByKey.get(ch.groupKey) ?? null
+    const subLessons = getChapterSubLessons(ch)
+    const isSinglePage = subLessons.length === 0
+
+    const chapterContentBn = isSinglePage ? ch.contentBn : null
+    const chapterContentEn = isSinglePage ? ch.contentEn : null
+    const chapterCodeBn = isSinglePage ? (ch.codeExampleBn ?? null) : null
+    const chapterCodeEn = isSinglePage ? (ch.codeExampleEn ?? null) : null
 
     const savedChapter = await prisma.chapter.upsert({
       where: {
@@ -129,10 +148,10 @@ export async function syncHtmlW3Course(options?: {
         titleBn: ch.titleBn,
         titleEn: ch.titleEn,
         sortOrder: ch.sortOrder,
-        contentBn: ch.contentBn,
-        contentEn: ch.contentEn,
-        codeExampleBn: ch.codeExampleBn ?? null,
-        codeExampleEn: ch.codeExampleEn ?? null,
+        contentBn: chapterContentBn,
+        contentEn: chapterContentEn,
+        codeExampleBn: chapterCodeBn,
+        codeExampleEn: chapterCodeEn,
       },
       create: {
         tutorialId: tutorial.id,
@@ -141,61 +160,152 @@ export async function syncHtmlW3Course(options?: {
         titleBn: ch.titleBn,
         titleEn: ch.titleEn,
         sortOrder: ch.sortOrder,
-        contentBn: ch.contentBn,
-        contentEn: ch.contentEn,
-        codeExampleBn: ch.codeExampleBn ?? null,
-        codeExampleEn: ch.codeExampleEn ?? null,
+        contentBn: chapterContentBn,
+        contentEn: chapterContentEn,
+        codeExampleBn: chapterCodeBn,
+        codeExampleEn: chapterCodeEn,
       },
     })
 
-    // All W3 chapters are single-page; remove any legacy nested Lessons on this chapter
-    await prisma.lesson.deleteMany({
-      where: { chapterId: savedChapter.id },
-    })
+    let chapterQuizzes = 0
 
-    // Sync quizzes idempotently for this chapter (single-page chapter → lessonId: null)
-    await prisma.quizQuestion.deleteMany({
-      where: {
-        tutorialId: tutorial.id,
-        chapterId: savedChapter.id,
-        lessonId: null,
-      },
-    })
-
-    for (const q of ch.quizzes) {
-      await prisma.quizQuestion.create({
-        data: {
-          tutorialId: tutorial.id,
-          chapterId: savedChapter.id,
-          orderIndex: q.orderIndex,
-          questionBn: q.questionBn,
-          questionEn: q.questionEn,
-          explanationBn: q.explanationBn,
-          explanationEn: q.explanationEn,
-          options: {
-            create: q.options.map((opt, idx) => ({
-              textBn: opt.textBn,
-              textEn: opt.textEn,
-              isCorrect: opt.isCorrect,
-              optionOrder: idx + 1,
-            })),
+    if (isSinglePage) {
+      await Promise.all([
+        prisma.lesson.deleteMany({ where: { chapterId: savedChapter.id } }),
+        prisma.quizQuestion.deleteMany({
+          where: {
+            tutorialId: tutorial.id,
+            chapterId: savedChapter.id,
+            lessonId: null,
           },
-        },
-      })
-      quizzesCount += 1
+        }),
+      ])
+
+      await Promise.all(
+        ch.quizzes.map((q) =>
+          prisma.quizQuestion.create({
+            data: {
+              tutorialId: tutorial.id,
+              chapterId: savedChapter.id,
+              orderIndex: q.orderIndex,
+              questionBn: q.questionBn,
+              questionEn: q.questionEn,
+              explanationBn: q.explanationBn,
+              explanationEn: q.explanationEn,
+              options: {
+                create: q.options.map((opt, idx) => ({
+                  textBn: opt.textBn,
+                  textEn: opt.textEn,
+                  isCorrect: opt.isCorrect,
+                  optionOrder: idx + 1,
+                })),
+              },
+            },
+          })
+        )
+      )
+      chapterQuizzes = ch.quizzes.length
+      return { slug: ch.slug, lessonsCount: 0, quizzesCount: chapterQuizzes }
     }
 
-    syncedSlugs.push(ch.slug)
-  }
+    // Nested chapter: clean chapter-level quizzes & stale sub-lesson slugs
+    const keepLessonSlugs = subLessons.map((l) => l.slug)
+    await Promise.all([
+      prisma.quizQuestion.deleteMany({
+        where: {
+          tutorialId: tutorial.id,
+          chapterId: savedChapter.id,
+          lessonId: null,
+        },
+      }),
+      prisma.lesson.deleteMany({
+        where: {
+          chapterId: savedChapter.id,
+          slug: { notIn: keepLessonSlugs },
+        },
+      }),
+    ])
+
+    const lessonResults = await Promise.all(
+      subLessons.map(async (sub) => {
+        const savedLesson = await prisma.lesson.upsert({
+          where: {
+            chapterId_slug: {
+              chapterId: savedChapter.id,
+              slug: sub.slug,
+            },
+          },
+          update: {
+            titleBn: sub.titleBn,
+            titleEn: sub.titleEn,
+            sortOrder: sub.sortOrder,
+            contentBn: sub.contentBn,
+            contentEn: sub.contentEn,
+            codeExampleBn: sub.codeExampleBn ?? null,
+            codeExampleEn: sub.codeExampleEn ?? null,
+          },
+          create: {
+            chapterId: savedChapter.id,
+            slug: sub.slug,
+            titleBn: sub.titleBn,
+            titleEn: sub.titleEn,
+            sortOrder: sub.sortOrder,
+            contentBn: sub.contentBn,
+            contentEn: sub.contentEn,
+            codeExampleBn: sub.codeExampleBn ?? null,
+            codeExampleEn: sub.codeExampleEn ?? null,
+          },
+        })
+
+        await prisma.quizQuestion.deleteMany({
+          where: {
+            tutorialId: tutorial.id,
+            lessonId: savedLesson.id,
+          },
+        })
+
+        await Promise.all(
+          sub.quizzes.map((q) =>
+            prisma.quizQuestion.create({
+              data: {
+                tutorialId: tutorial.id,
+                chapterId: savedChapter.id,
+                lessonId: savedLesson.id,
+                orderIndex: q.orderIndex,
+                questionBn: q.questionBn,
+                questionEn: q.questionEn,
+                explanationBn: q.explanationBn,
+                explanationEn: q.explanationEn,
+                options: {
+                  create: q.options.map((opt, idx) => ({
+                    textBn: opt.textBn,
+                    textEn: opt.textEn,
+                    isCorrect: opt.isCorrect,
+                    optionOrder: idx + 1,
+                  })),
+                },
+              },
+            })
+          )
+        )
+
+        return sub.quizzes.length
+      })
+    )
+
+    chapterQuizzes = lessonResults.reduce((sum, n) => sum + n, 0)
+    return { slug: ch.slug, lessonsCount: subLessons.length, quizzesCount: chapterQuizzes }
+  })
 
   return {
     tutorialId: tutorial.id,
     tutorialSlug: tutorial.slug,
     groupsCount: HTML_GROUPS.length,
     chaptersCount: targetChapters.length,
-    quizzesCount,
+    lessonsCount: perChapterResults.reduce((s, r) => s + r.lessonsCount, 0),
+    quizzesCount: perChapterResults.reduce((s, r) => s + r.quizzesCount, 0),
     removedChaptersCount,
     removedGroupsCount,
-    syncedSlugs,
+    syncedSlugs: perChapterResults.map((r) => r.slug),
   }
 }

@@ -13,6 +13,21 @@ import {
 } from '@/lib/tutorial-types'
 import { useDict } from '@/lib/i18n/I18nProvider'
 
+function DropdownTriangle({ expanded }: { expanded: boolean }) {
+  return (
+    <svg
+      width="10"
+      height="10"
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      aria-hidden="true"
+      className={`transition-transform duration-150 ${expanded ? 'rotate-180' : 'rotate-0'}`}
+    >
+      <path d="M2 4l4 5 4-5H2z" />
+    </svg>
+  )
+}
+
 export default function LessonSidebar({
   tutorialSlug,
   nav,
@@ -30,10 +45,23 @@ export default function LessonSidebar({
     const s = new Set<string>()
     if (active.chapterSlug) {
       const ch = nav.chapters.find((c) => c.slug === active.chapterSlug)
-      if (ch && ch.lessons.length > 1) s.add(ch.id)
+      if (ch && ch.lessons.length > 0) s.add(ch.id)
     }
     return s
   })
+
+  useEffect(() => {
+    if (!active.chapterSlug) return
+    const ch = nav.chapters.find((c) => c.slug === active.chapterSlug)
+    if (ch && ch.lessons.length > 0) {
+      setExpanded((prev) => {
+        if (prev.has(ch.id)) return prev
+        const next = new Set(prev)
+        next.add(ch.id)
+        return next
+      })
+    }
+  }, [active.chapterSlug, nav.chapters])
 
   const toggleChapter = (id: string) =>
     setExpanded((prev) => {
@@ -72,8 +100,7 @@ export default function LessonSidebar({
         onClick={() => setOpen(false)}
         aria-hidden="true"
         className={[
-          'fixed inset-0 z-[55] lg:hidden',
-          // Option C — হালকা black + subtle blur (mobile-এ smooth, background পড়া যায়)
+          'fixed inset-x-0 top-[110px] bottom-0 z-[55] lg:hidden',
           'bg-black/40 backdrop-blur-[2px]',
           'transition-opacity duration-200',
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none',
@@ -83,34 +110,34 @@ export default function LessonSidebar({
       <aside
         className={[
           'w-[270px] lg:w-[250px] flex-shrink-0',
-          // Mobile: top-0 + bottom-0 = full-height drawer; Desktop: sticky, header+tabs-এর নিচে
-          'fixed lg:sticky top-0 lg:top-16 bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
-          // self-start জরুরি: flexbox-এর align-stretch বন্ধ করে, নাহলে sticky কাজ করে না
+          // Mobile starts directly below Header (65px) + LanguageTabs (45px) = 110px
+          // Desktop sticky under Header (64px)
+          'fixed lg:sticky top-[110px] lg:top-16 bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
           'lg:self-start',
-          // Mobile: full viewport height; Desktop: viewport-এ cap + scroll
           'overflow-y-auto sidebar-scroll lg:max-h-[calc(100vh-64px)]',
-          // Mobile: content header-এর নিচে নামানোর জন্য pt-16 (header z-100, drawer z-60)
-          'pt-16 lg:pt-0',
           'bg-gradient-to-b from-white to-[#F2FBF4]',
           'dark:from-[#080c0a] dark:to-[#050806]',
           'border-r border-slate-200 dark:border-emerald-900/40',
-          'transition-transform duration-300 ease-out',
+          'transition-transform duration-200 ease-out',
           open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
         ].join(' ')}
       >
-        <nav aria-label={dict.tutorial.navLabel} className="py-2 pb-6">
-          {/* Empty state — ০ chapter হলে (যেমন CSS tutorial) ফাঁকা drawer-এর বদলে মেসেজ */}
+        <nav aria-label={dict.tutorial.navLabel} className="pt-2 pb-8">
           {sections.length === 0 && (
             <p className="px-5 py-4 text-[13px] text-slate-500 dark:text-slate-400">
               {dict.tutorial.emptyChapters}
             </p>
           )}
           <ul>
-            {sections.map((section) => {
+            {sections.map((section, idx) => {
               if (section.type === 'group') {
+                const isFirst = idx === 0
                 return (
-                  <li key={'g-' + section.group.id} className="mt-5 mb-1.5 px-3">
-                    <span className="block text-[11px] font-bold tracking-widest uppercase text-slate-400 dark:text-slate-500">
+                  <li
+                    key={'g-' + section.group.id}
+                    className={`${isFirst ? 'mt-2' : 'mt-5'} mb-1.5 px-4`}
+                  >
+                    <span className="block text-[12px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-300">
                       {section.group.title}
                     </span>
                   </li>
@@ -124,7 +151,14 @@ export default function LessonSidebar({
               const chapterUrl = chapterTargetUrl(tutorialSlug, ch)
 
               return (
-                <li key={'c-' + ch.id}>
+                <li
+                  key={'c-' + ch.id}
+                  className={
+                    hasLessons && isExpanded
+                      ? 'bg-slate-900/[0.03] dark:bg-white/[0.03]'
+                      : undefined
+                  }
+                >
                   <div className="flex items-stretch">
                     <Link
                       href={chapterUrl}
@@ -133,41 +167,45 @@ export default function LessonSidebar({
                         if (hasLessons && onFirstLesson) {
                           e.preventDefault()
                           toggleChapter(ch.id)
-                        } else if (hasLessons) {
+                          return
+                        }
+                        if (hasLessons) {
                           setExpanded((p) => new Set(p).add(ch.id))
                         }
                         setOpen(false)
                       }}
                       className={[
-                        'flex-1 block px-5 py-2 text-[13.5px] border-l-[3px] transition-all',
-                        isActiveChapter
-                          ? 'bg-gradient-to-r from-[#22C55E]/20 to-[#22C55E]/5 border-[#22C55E] text-[#15803d] dark:text-[#4ADE80] font-bold'
-                          : 'border-transparent text-slate-700 dark:text-slate-200 hover:bg-[#22C55E]/10 dark:hover:bg-[#22C55E]/5 hover:border-[#22C55E]/40 dark:hover:border-[#4ADE80]/40',
+                        'flex-1 flex items-center pl-4 pr-2 py-2 text-[13.5px] leading-snug transition-colors',
+                        isActiveChapter && !hasLessons
+                          ? 'bg-[#22C55E] text-[#050806] font-bold'
+                          : isActiveChapter
+                          ? 'text-[#15803d] dark:text-[#4ADE80] font-bold'
+                          : 'text-slate-700 dark:text-slate-200 hover:bg-[#22C55E]/10 hover:text-slate-900 dark:hover:text-white',
                       ].join(' ')}
                     >
-                      {ch.title}
+                      <span className="truncate">{ch.title}</span>
                     </Link>
 
                     {hasLessons && (
                       <button
                         type="button"
-                        aria-label={isExpanded ? dict.tutorial.collapse : dict.tutorial.expand}
+                        aria-label={`${isExpanded ? dict.tutorial.collapse : dict.tutorial.expand} ${ch.title}`}
                         aria-expanded={isExpanded}
                         onClick={() => toggleChapter(ch.id)}
-                        className="px-3 text-slate-400 dark:text-slate-500 hover:text-[#22C55E] transition-colors"
+                        className={[
+                          'w-10 shrink-0 flex items-center justify-center transition-colors cursor-pointer',
+                          isActiveChapter || isExpanded
+                            ? 'text-[#15803d] dark:text-[#4ADE80]'
+                            : 'text-slate-400 dark:text-slate-500 hover:text-[#15803d] dark:hover:text-[#4ADE80]',
+                        ].join(' ')}
                       >
-                        <span
-                          className="inline-block text-[10px] transition-transform"
-                          style={{ transform: isExpanded ? 'rotate(90deg)' : 'rotate(0deg)' }}
-                        >
-                          {'\u25B8'}
-                        </span>
+                        <DropdownTriangle expanded={isExpanded} />
                       </button>
                     )}
                   </div>
 
                   {hasLessons && isExpanded && (
-                    <ul className="mt-0.5 mb-1">
+                    <ul className="pb-1">
                       {[...ch.lessons]
                         .sort((a, b) => a.sortOrder - b.sortOrder)
                         .map((lesson) => {
@@ -182,10 +220,10 @@ export default function LessonSidebar({
                                 href={href}
                                 onClick={() => setOpen(false)}
                                 className={[
-                                  'block pl-9 pr-4 py-1.5 text-[12.5px] border-l-[3px] transition-all',
+                                  'block pl-8 pr-4 py-1.5 text-[13px] transition-colors',
                                   isActiveLesson
-                                    ? 'bg-[#22C55E]/15 border-[#22C55E] text-[#15803d] dark:text-[#4ADE80] font-semibold'
-                                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-[#22C55E]/10 hover:text-[#15803d] dark:hover:text-[#4ADE80]',
+                                    ? 'bg-[#22C55E] text-[#050806] font-bold'
+                                    : 'text-slate-600 dark:text-slate-300 hover:bg-[#22C55E]/10 hover:text-[#15803d] dark:hover:text-[#4ADE80]',
                                 ].join(' ')}
                               >
                                 {lesson.title}

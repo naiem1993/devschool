@@ -54,11 +54,12 @@ These rules come directly from `components/LessonContent.tsx`, `components/Callo
    The page template already renders `<h1>{chapter.title}</h1>`. Start directly with your opening paragraph, and use `##` / `###` for sections inside the lesson.
 2. **Leave `codeExampleBn` / `codeExampleEn` as `null`.**
    The page template renders `codeExample` as an extra `<TryIt>` box at the very bottom. Instead, embed runnable examples inline with fenced blocks (` ```html `, ` ```css `, ` ```js `, ` ```javascript `) — `LessonContent` automatically turns them into interactive `<TryIt>` editors right where the reader needs them!
-3. **Supported callout markers** (Markdown works inside them):
+3. **Supported callout & toggle markers** (Markdown works inside them):
    - `[[note]] ... [[/note]]` — yellow W3Schools-style note box (quick facts, context)
    - `[[tip]] ... [[/tip]]` — green tip box (shortcuts, pro habits)
    - `[[warn]] ... [[/warn]]` — red warning box (real beginner traps & subtle bugs)
    - `[[important]] ... [[/important]]` — blue box (must-know rules)
+   - `[[solution]] ... [[/solution]]` — collapsible `<details>` solution toggle (for Projects, Exercises, Code Challenges)
 4. **Quizzes:**
    - Place `[[quiz]]` once near the bottom of the lesson content (both `bn` and `en`).
    - All `quizzes` entries for that chapter with `orderIndex: 1` appear inside that single interactive quiz card.
@@ -80,26 +81,35 @@ These rules come directly from `components/LessonContent.tsx`, `components/Callo
 
 ```text
 content/html-w3/
-  types.ts        # Shared TypeScript interfaces
-  groups.ts       # 5 W3Schools ChapterGroups
-  batch-01.ts     # Lessons 1–5
-  batch-02.ts     # Lessons 6–10 (next)
-  ...
-  index.ts        # Combines all groups + batches
+  types.ts          # Shared TypeScript interfaces (incl. HtmlPracticeDef & HtmlSubLessonDef)
+  groups.ts         # 5 W3Schools ChapterGroups
+  projects.ts       # HTML Project I & Project II (single-page builds)
+  practice-*.ts     # Tailored Exercises + Code Challenges per nested chapter
+  sublessons.ts     # Generates [Topic, Exercises, Code Challenge] for nested chapters
+  batch-01.ts ...   # Core W3Schools lessons (5 per batch)
+  index.ts          # Combines groups, batches, projects & practice specs
 scripts/seed-html-w3.ts
 ```
+
+**Sidebar & Sub-Lesson Rule (W3Schools match):**
+- `home`, `editors`, `project-1`, `project-2` stay **single-page** (no dropdown chevron in sidebar).
+- Every concept chapter has **3 nested sub-lessons** rendered with a sidebar dropdown chevron:
+  1. `{shortTitle}` (canonical `/tutorials/html/{chapter}`)
+  2. `Exercises` (`/tutorials/html/{chapter}/exercises`) — interactive TryIt drill + practice `[[quiz]]`
+  3. `Code Challenge` (`/tutorials/html/{chapter}/code-challenge`) — hands-on build brief + `[[solution]]`
+- Add matching `HtmlPracticeDef` entries whenever adding a new batch (`practice-b8-12.ts` or inline `practice:` on each chapter).
 
 **Push to live Supabase DB (zero PC terminal needed — 1 tap from phone OR CLI):**
 1. **Option A (From Admin Panel — recommended):** Push to GitHub → Vercel auto-deploys → open `/admin/tutorials` → tap **`Sync HTML (N)`** (check *"Clean old/test HTML chapters"* on first run, verify PIN). Immediately updates Supabase and clears live cache.
 2. **Option B (CLI):**
 ```bash
-npm run seed:html:w3            # Add/update chapters from content/html-w3/
+npm run seed:html:w3            # Add/update chapters & sub-lessons from content/html-w3/
 npm run seed:html:w3 -- --clean # Same + delete old/test chapters & groups inside 'html'
 ```
 - Upserts Tutorial (`slug: 'html'`, `isPublished: true`)
 - Upserts all 5 `ChapterGroup`s
-- Upserts every `Chapter` by `(tutorialId, slug)`
-- Safely replaces each chapter's `QuizQuestion`s + `QuizOption`s so re-running never creates duplicates.
+- Upserts every `Chapter` and its nested `Lesson`s (`[Topic, Exercises, Code Challenge]`)
+- Safely replaces `QuizQuestion`s + `QuizOption`s so re-running never creates duplicates.
 
 ---
 
@@ -117,11 +127,13 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - [x] **07.** `headings` — HTML Headings *(Batch 2)*
 - [x] **08.** `paragraphs` — HTML Paragraphs *(Batch 2)*
 - [x] **09.** `styles` — HTML Styles *(Batch 2)*
+- [x] **Bonus:** `project-1` — HTML Project I *(after Styles)*
 - [x] **10.** `formatting` — HTML Formatting *(Batch 2)*
 - [x] **11.** `quotations` — HTML Quotations *(Batch 3)*
 - [x] **12.** `comments` — HTML Comments *(Batch 3)*
 - [x] **13.** `colors` — HTML Colors *(Batch 3)*
 - [x] **14.** `css` — HTML CSS *(Batch 3)*
+- [x] **Bonus:** `project-2` — HTML Project II *(after CSS)*
 - [x] **15.** `links` — HTML Links *(Batch 3)*
 - [x] **16.** `images` — HTML Images *(Batch 4)*
 - [x] **17.** `favicon` — HTML Favicon *(Batch 4)*
@@ -133,16 +145,16 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - [x] **23.** `classes` — HTML Classes *(Batch 5)*
 - [x] **24.** `id` — HTML Id *(Batch 5)*
 - [x] **25.** `iframes` — HTML Iframes *(Batch 5)*
-- [ ] **26.** `javascript` — HTML JavaScript *(Batch 6)*
-- [ ] **27.** `file-paths` — HTML File Paths *(Batch 6)*
-- [ ] **28.** `head` — HTML Head *(Batch 6)*
-- [ ] **29.** `layout` — HTML Layout *(Batch 6)*
-- [ ] **30.** `responsive` — HTML Responsive *(Batch 6)*
-- [ ] **31.** `computercode` — HTML Computercode *(Batch 7)*
-- [ ] **32.** `semantics` — HTML Semantics *(Batch 7)*
-- [ ] **33.** `style-guide` — HTML Style Guide *(Batch 7)*
-- [ ] **34.** `entities` — HTML Entities *(Batch 7)*
-- [ ] **35.** `symbols` — HTML Symbols *(Batch 7)*
+- [x] **26.** `javascript` — HTML JavaScript *(Batch 6)*
+- [x] **27.** `file-paths` — HTML File Paths *(Batch 6)*
+- [x] **28.** `head` — HTML Head *(Batch 6)*
+- [x] **29.** `layout` — HTML Layout *(Batch 6)*
+- [x] **30.** `responsive` — HTML Responsive *(Batch 6)*
+- [x] **31.** `computercode` — HTML Computercode *(Batch 7)*
+- [x] **32.** `semantics` — HTML Semantics *(Batch 7)*
+- [x] **33.** `style-guide` — HTML Style Guide *(Batch 7)*
+- [x] **34.** `entities` — HTML Entities *(Batch 7)*
+- [x] **35.** `symbols` — HTML Symbols *(Batch 7)*
 - [ ] **36.** `emojis` — HTML Emojis *(Batch 8)*
 - [ ] **37.** `charsets` — HTML Charsets *(Batch 8)*
 - [ ] **38.** `url-encode` — HTML URL Encode *(Batch 8)*
@@ -182,3 +194,6 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - **Batch 3 (Lessons 11–15):** `quotations`, `comments`, `colors`, `css`, `links` — written in `content/html-w3/batch-03.ts` (plus automatic `extractMetaDescription` + `TechArticle` / `BreadcrumbList` JSON-LD on tutorial lesson pages).
 - **Batch 4 (Lessons 16–20):** `images`, `favicon`, `page-title`, `tables`, `lists` — written in `content/html-w3/batch-04.ts`.
 - **Batch 5 (Lessons 21–25):** `block-inline`, `div`, `classes`, `id`, `iframes` — written in `content/html-w3/batch-05.ts`.
+- **Batch 6 (Lessons 26–30):** `javascript`, `file-paths`, `head`, `layout`, `responsive` — written in `content/html-w3/batch-06.ts`.
+- **Batch 7 (Lessons 31–35):** `computercode`, `semantics`, `style-guide`, `entities`, `symbols` — written in `content/html-w3/batch-07.ts`.
+- **W3Schools Sidebar & Practice Upgrade (Lessons 01–35):** Added `project-1` & `project-2` (`content/html-w3/projects.ts`), nested `Topic / Exercises / Code Challenge` sub-lessons (`content/html-w3/practice-b1-04.ts`, `practice-b5-07.ts`, `sublessons.ts`), `[[solution]]` toggle marker, and W3Schools-style dropdown sidebar + mobile drawer positioning (`LessonSidebar.tsx`, `LanguageTabs.tsx`).

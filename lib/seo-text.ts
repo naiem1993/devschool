@@ -13,7 +13,7 @@ export function extractMetaDescription(
   // Remove fenced code blocks, custom callout/quiz blocks, and markdown tables
   let clean = markdown
     .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/\[\[\s*(?:tryit|note|warn|tip|important)\s*\]\][\s\S]*?\[\[\s*\/\s*(?:tryit|note|warn|tip|important)\s*\]\]/gi, ' ')
+    .replace(/\[\[\s*(?:tryit|note|warn|tip|important|solution)\s*\]\][\s\S]*?\[\[\s*\/\s*(?:tryit|note|warn|tip|important|solution)\s*\]\]/gi, ' ')
     .replace(/\[\[\s*(?:quiz|link:[^\]]+)\s*\]\]/gi, ' ')
     .replace(/^\|.*\|$/gm, ' ')
     .replace(/^#{1,6}\s+.*$/gm, ' ')

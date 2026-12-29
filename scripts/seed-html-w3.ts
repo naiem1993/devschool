@@ -38,7 +38,7 @@ async function main() {
   }
 
   console.log(
-    `\nDone! Upserted ${res.groupsCount} group(s), ${res.chaptersCount} chapter(s), ${res.quizzesCount} quiz question(s).\n`,
+    `\nDone! Upserted ${res.groupsCount} group(s), ${res.chaptersCount} chapter(s), ${res.lessonsCount} sub-lesson(s), ${res.quizzesCount} quiz question(s).\n`,
   )
 }
 

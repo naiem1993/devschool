@@ -19,11 +19,12 @@ type Token =
   | { kind: 'md'; value: string }
   | { kind: 'tryit'; code: string }
   | { kind: 'callout'; variant: 'note' | 'warn' | 'tip' | 'important'; body: string }
+  | { kind: 'solution'; body: string }
   | { kind: 'link'; href: string; label: string; color: 'green' | 'blue' | 'gray' }
   | { kind: 'quiz' }
 
 const MARKER_RE =
-  /\[\[\s*(tryit|note|warn|tip|important)\s*\]\]\s*([\s\S]*?)\s*\[\[\s*\/\s*\1\s*\]\]|\[\[\s*link\s*:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)\s*(?:\|\s*(\w+)\s*)?\]\]|\[\[\s*quiz\s*\]\]/gi
+  /\[\[\s*(tryit|note|warn|tip|important|solution)\s*\]\]\s*([\s\S]*?)\s*\[\[\s*\/\s*\1\s*\]\]|\[\[\s*link\s*:\s*([^|\]]+?)\s*\|\s*([^|\]]+?)\s*(?:\|\s*(\w+)\s*)?\]\]|\[\[\s*quiz\s*\]\]/gi
 
 function tokenize(raw: string): Token[] {
   const tokens: Token[] = []
@@ -43,6 +44,8 @@ function tokenize(raw: string): Token[] {
       const body = (m[2] || '').trim()
       if (name === 'tryit') {
         if (body) tokens.push({ kind: 'tryit', code: body })
+      } else if (name === 'solution') {
+        if (body) tokens.push({ kind: 'solution', body })
       } else {
         tokens.push({
           kind: 'callout',
@@ -155,6 +158,26 @@ export default function LessonContent({
             </CalloutBox>
           )
         }
+        if (t.kind === 'solution') {
+          return (
+            <details
+              key={i}
+              className="my-6 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 bg-white/80 dark:bg-[#0a0f0c] overflow-hidden"
+            >
+              <summary className="cursor-pointer select-none px-4 py-3 text-sm font-bold text-[#15803d] dark:text-[#4ADE80] hover:bg-emerald-500/[0.06] transition-colors flex items-center justify-between gap-2">
+                <span>{locale === 'bn' ? 'সমাধান দেখো (View Solution)' : 'View Solution'}</span>
+                <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
+                  {locale === 'bn' ? 'ক্লিক করো' : 'Click to toggle'}
+                </span>
+              </summary>
+              <div className="px-4 pb-4 pt-2 border-t border-emerald-200/60 dark:border-emerald-900/40 lesson-md prose prose-sm max-w-none dark:prose-invert">
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                  {t.body}
+                </ReactMarkdown>
+              </div>
+            </details>
+          )
+        }
         if (t.kind === 'link') {
           return <LessonLink key={i} href={t.href} label={t.label} color={t.color} />
         }
@@ -165,7 +188,7 @@ export default function LessonContent({
           return (
             <QuizWidget
               key={`quiz-${group.orderIndex}-${i}`}
-              lessonId={`${group.orderIndex}`}
+              lessonId={`${lessonPath || 'ch'}-${group.orderIndex}`}
               questions={group.questions}
             />
           )

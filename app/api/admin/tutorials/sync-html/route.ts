@@ -6,6 +6,8 @@ import { syncHtmlW3Course } from '@/lib/seed/sync-html-w3'
 import { revalidateTutorialPaths, revalidateTutorialListPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
+export const maxDuration = 60
+
 const bodySchema = z.object({
   clean: z.boolean().optional().default(false),
 })

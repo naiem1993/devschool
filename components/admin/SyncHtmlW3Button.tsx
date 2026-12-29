@@ -7,6 +7,7 @@ import PinModal from './PinModal'
 type SyncResult = {
   groupsCount: number
   chaptersCount: number
+  lessonsCount: number
   quizzesCount: number
   removedChaptersCount: number
   removedGroupsCount: number
@@ -41,6 +42,7 @@ export default function SyncHtmlW3Button({ totalCount }: { totalCount: number })
       setResult({
         groupsCount: data.groupsCount ?? 0,
         chaptersCount: data.chaptersCount ?? 0,
+        lessonsCount: data.lessonsCount ?? 0,
         quizzesCount: data.quizzesCount ?? 0,
         removedChaptersCount: data.removedChaptersCount ?? 0,
         removedGroupsCount: data.removedGroupsCount ?? 0,
@@ -126,7 +128,7 @@ export default function SyncHtmlW3Button({ totalCount }: { totalCount: number })
               <div className='rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-xs text-emerald-700 dark:text-emerald-300 space-y-1'>
                 <div className='font-semibold'>Live sync complete!</div>
                 <div>
-                  Synced {result.chaptersCount} chapter(s), {result.groupsCount} group(s), {result.quizzesCount} quiz(zes).
+                  Synced {result.chaptersCount} chapter(s), {result.lessonsCount} sub-lesson(s), {result.groupsCount} group(s), {result.quizzesCount} quiz(zes).
                 </div>
                 {(result.removedChaptersCount > 0 || result.removedGroupsCount > 0) && (
                   <div>

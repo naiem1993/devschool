@@ -28,12 +28,51 @@ export type HtmlQuizDef = {
   options: HtmlQuizOptionDef[]
 }
 
+export type HtmlPracticeDef = {
+  shortTitleBn: string
+  shortTitleEn: string
+  exercise: {
+    promptBn: string
+    promptEn: string
+    starterCode: string
+    solutionCode: string
+    quizzes: HtmlQuizDef[]
+  }
+  challenge: {
+    briefBn: string
+    briefEn: string
+    tasksBn: string[]
+    tasksEn: string[]
+    starterCode: string
+    solutionCode: string
+    hintBn: string
+    hintEn: string
+  }
+}
+
+export type HtmlSubLessonDef = {
+  slug: string
+  sortOrder: number
+  titleBn: string
+  titleEn: string
+  contentBn: string
+  contentEn: string
+  codeExampleBn?: string | null
+  codeExampleEn?: string | null
+  quizzes: HtmlQuizDef[]
+}
+
 export type HtmlChapterDef = {
   slug: string
   groupKey: HtmlGroupKey
   sortOrder: number
   titleBn: string
   titleEn: string
+  /** True for single-page chapters (Home, Editors, Projects — no dropdown arrow in sidebar). */
+  isSinglePage?: boolean
+  /** Short title used for Lesson 1 inside nested chapters (e.g. "Basic", "Paragraphs"). */
+  shortTitleBn?: string
+  shortTitleEn?: string
   /** Markdown content — NO leading H1 (page template renders title). */
   contentBn: string
   contentEn: string
@@ -41,4 +80,5 @@ export type HtmlChapterDef = {
   codeExampleBn?: string | null
   codeExampleEn?: string | null
   quizzes: HtmlQuizDef[]
+  practice?: HtmlPracticeDef
 }
