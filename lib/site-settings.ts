@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { getDbErrorSummary } from '@/lib/api-error'
 import {
   DEFAULT_HERO_BN,
   DEFAULT_HERO_EN,
@@ -32,7 +33,7 @@ export async function getHeroSettings(
       if (!row) return null
       return mergeHero(row.value, DEFAULT_HERO_EN)
     } catch (e) {
-      console.error('[site-settings] getHeroSettings(en) failed:', e)
+      console.warn('[site-settings] getHeroSettings(en) failed:', getDbErrorSummary(e))
       return null
     }
   }
@@ -45,7 +46,7 @@ export async function getHeroSettings(
     if (!row) return DEFAULT_HERO_BN
     return mergeHero(row.value, DEFAULT_HERO_BN)
   } catch (e) {
-    console.error('[site-settings] getHeroSettings(bn) failed — using defaults:', e)
+    console.warn('[site-settings] getHeroSettings(bn) failed — using defaults:', getDbErrorSummary(e))
     return DEFAULT_HERO_BN
   }
 }
@@ -74,7 +75,7 @@ export async function getFooterSettings(
     // socialLinks bn-এর সাথে share — social links ভাষা-নিরপেক্ষ
     return { ...enFooter, socialLinks: bnFooter.socialLinks }
   } catch (e) {
-    console.error('[site-settings] getFooterSettings failed — using defaults:', e)
+    console.warn('[site-settings] getFooterSettings failed — using defaults:', getDbErrorSummary(e))
     return locale === 'en'
       ? { ...DEFAULT_FOOTER_EN, socialLinks: DEFAULT_FOOTER.socialLinks }
       : DEFAULT_FOOTER
@@ -88,7 +89,7 @@ export async function getShopSettings(): Promise<ShopSettings> {
     if (!row) return DEFAULT_SHOP
     return mergeShop(row.value)
   } catch (e) {
-    console.error('[site-settings] getShopSettings failed — using defaults:', e)
+    console.warn('[site-settings] getShopSettings failed — using defaults:', getDbErrorSummary(e))
     return DEFAULT_SHOP
   }
 }
@@ -100,7 +101,7 @@ export async function getDonationSettings(): Promise<DonationSettings> {
     if (!row) return DEFAULT_DONATION
     return mergeDonation(row.value)
   } catch (e) {
-    console.error('[site-settings] getDonationSettings failed — using defaults:', e)
+    console.warn('[site-settings] getDonationSettings failed — using defaults:', getDbErrorSummary(e))
     return DEFAULT_DONATION
   }
 }
@@ -112,7 +113,7 @@ export async function getReviewsSettings(): Promise<ReviewsSettings> {
     if (!row) return DEFAULT_REVIEWS
     return mergeReviews(row.value)
   } catch (e) {
-    console.error('[site-settings] getReviewsSettings failed — using defaults:', e)
+    console.warn('[site-settings] getReviewsSettings failed — using defaults:', getDbErrorSummary(e))
     return DEFAULT_REVIEWS
   }
 }
@@ -147,7 +148,7 @@ export async function getFaqSettings(
     }
     return { items: full.items.map((it) => ({ q: it.q, a: it.a })) }
   } catch (e) {
-    console.error('[site-settings] getFaqSettings failed — using defaults:', e)
+    console.warn('[site-settings] getFaqSettings failed — using defaults:', getDbErrorSummary(e))
     return locale === 'en'
       ? DEFAULT_FAQ_EN
       : { items: DEFAULT_FAQ.items.map((it) => ({ q: it.q, a: it.a })) }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localeHref } from '@/lib/i18n/link'
 import { prisma } from '@/lib/prisma'
+import { getDbErrorSummary } from '@/lib/api-error'
 import { getDonationSettings, getShopSettings } from '@/lib/site-settings'
 import { DEFAULT_DONATION } from '@/lib/donation-content'
 import { DEFAULT_SHOP } from '@/lib/shop-content'
@@ -81,7 +82,7 @@ export default async function DonatePage({ params }: { params: Promise<{ locale:
       count: countMap.get(c.slug) ?? 0,
     }))
   } catch (err) {
-    console.error('[donate page] DB error:', err)
+    console.warn('[donate page] DB error:', getDbErrorSummary(err))
   }
 
   return (

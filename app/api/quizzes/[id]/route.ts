@@ -125,7 +125,7 @@ export async function POST(
     return NextResponse.json({
       score,
       total: questions.length,
-      percentage: Math.round((score / questions.length) * 100),
+      percentage: questions.length > 0 ? Math.round((score / questions.length) * 100) : 0,
       results,
     })
   } catch (error) {

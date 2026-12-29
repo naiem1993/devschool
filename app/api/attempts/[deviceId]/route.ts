@@ -27,7 +27,7 @@ export async function GET(
         prisma.quizAttempt.count({ where: { deviceId, isCorrect: true } }),
         prisma.challengeAttempt.findMany({
           where: { deviceId },
-          select: { passed: true, passedCount: true, challenge: { select: { points: true } } },
+          select: { challengeId: true, passed: true, passedCount: true, challenge: { select: { points: true } } },
         }),
         prisma.quizAttempt.findMany({
           where: { deviceId },
@@ -47,10 +47,14 @@ export async function GET(
         }),
       ])
 
-    const passedChallenges = challengeAttempts.filter((c) => c.passed).length
-    const totalPoints = challengeAttempts
-      .filter((c) => c.passed)
-      .reduce((sum, c) => sum + (c.challenge.points || 0), 0)
+    const uniquePassed = new Map<string, number>()
+    for (const attempt of challengeAttempts) {
+      if (attempt.passed && !uniquePassed.has(attempt.challengeId)) {
+        uniquePassed.set(attempt.challengeId, attempt.challenge.points || 0)
+      }
+    }
+    const passedChallenges = uniquePassed.size
+    const totalPoints = Array.from(uniquePassed.values()).reduce((sum, pts) => sum + pts, 0)
 
     const recent = [
       ...quizRecent.map((a) => ({

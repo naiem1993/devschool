@@ -35,23 +35,25 @@ export async function POST(request: NextRequest) {
       if (!questionId || typeof isCorrect !== 'boolean') {
         return NextResponse.json({ error: 'questionId & isCorrect required' }, { status: 400 })
       }
+      const safeSelectedId = typeof selectedId === 'string' && selectedId.trim() ? selectedId.trim() : null
       let verifiedIsCorrect = isCorrect
-      if (selectedId) {
+      if (safeSelectedId) {
         const opt = await prisma.quizOption.findUnique({
-          where: { id: String(selectedId) },
+          where: { id: safeSelectedId },
           select: { questionId: true, isCorrect: true },
         })
         if (opt && opt.questionId === String(questionId)) {
           verifiedIsCorrect = opt.isCorrect
         }
       }
+      const safeTime = Number.isFinite(timeTakenSec) ? Math.max(0, Math.round(Number(timeTakenSec))) : null
       const attempt = await prisma.quizAttempt.create({
         data: {
           deviceId,
           questionId: String(questionId),
-          selectedId: selectedId ? String(selectedId) : null,
+          selectedId: safeSelectedId,
           isCorrect: verifiedIsCorrect,
-          timeTakenSec: Number.isFinite(timeTakenSec) ? Number(timeTakenSec) : null,
+          timeTakenSec: safeTime,
         },
       })
       return NextResponse.json({ ok: true, attemptId: attempt.id })
@@ -62,15 +64,18 @@ export async function POST(request: NextRequest) {
       if (!challengeId || typeof passed !== 'boolean') {
         return NextResponse.json({ error: 'challengeId & passed required' }, { status: 400 })
       }
+      const safePassedCount = Number.isFinite(passedCount) ? Math.max(0, Math.round(Number(passedCount))) : 0
+      const safeTotalCount = Number.isFinite(totalCount) ? Math.max(0, Math.round(Number(totalCount))) : 0
+      const safeTime = Number.isFinite(timeTakenSec) ? Math.max(0, Math.round(Number(timeTakenSec))) : null
       const attempt = await prisma.challengeAttempt.create({
         data: {
           deviceId,
           challengeId: String(challengeId),
           passed,
-          passedCount: Number.isFinite(passedCount) ? Number(passedCount) : 0,
-          totalCount: Number.isFinite(totalCount) ? Number(totalCount) : 0,
-          codeSubmitted: codeSubmitted ? String(codeSubmitted).slice(0, 20000) : null,
-          timeTakenSec: Number.isFinite(timeTakenSec) ? Number(timeTakenSec) : null,
+          passedCount: safePassedCount,
+          totalCount: safeTotalCount,
+          codeSubmitted: typeof codeSubmitted === 'string' ? codeSubmitted.slice(0, 20000) : null,
+          timeTakenSec: safeTime,
         },
       })
       return NextResponse.json({ ok: true, attemptId: attempt.id })

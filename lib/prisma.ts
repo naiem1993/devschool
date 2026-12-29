@@ -75,6 +75,31 @@ function createMockPrisma(): PrismaClient {
   return proxyClient
 }
 
+function isPlaceholderDatabaseUrl(parsed: URL): boolean {
+  const host = parsed.hostname.toLowerCase()
+  if (
+    host.includes('region.pooler.supabase.com') ||
+    host.includes('project-ref') ||
+    host.includes('your-project') ||
+    host.includes('example.com') ||
+    host.includes('[') ||
+    host.includes(']')
+  ) {
+    return true
+  }
+  const user = decodeURIComponent(parsed.username || '').toUpperCase()
+  const pass = decodeURIComponent(parsed.password || '').toUpperCase()
+  if (
+    user.includes('YOUR_') ||
+    user.includes('[PROJECT') ||
+    pass.includes('[YOUR-') ||
+    pass.includes('YOUR_PASSWORD')
+  ) {
+    return true
+  }
+  return false
+}
+
 function normalizeDatabaseUrl(raw: string | undefined): string | undefined {
   if (!raw) return undefined
   let url = raw.trim()
@@ -88,6 +113,15 @@ function normalizeDatabaseUrl(raw: string | undefined): string | undefined {
 
   try {
     const parsed = new URL(url)
+    if (parsed.protocol !== 'postgres:' && parsed.protocol !== 'postgresql:') {
+      return undefined
+    }
+    if (isPlaceholderDatabaseUrl(parsed)) {
+      console.warn(
+        '[prisma] DATABASE_URL contains a placeholder host/credential (e.g. "REGION"). Replace it with your real Supabase Connection String.'
+      )
+      return undefined
+    }
     const isPooler =
       parsed.port === '6543' || parsed.hostname.includes('pooler.supabase.com')
     if (isPooler && !parsed.searchParams.has('pgbouncer')) {
@@ -98,6 +132,17 @@ function normalizeDatabaseUrl(raw: string | undefined): string | undefined {
     }
     return parsed.toString()
   } catch {
+    if (!/^postgres(ql)?:\/\//i.test(url)) {
+      return undefined
+    }
+    if (
+      /region\.pooler\.supabase\.com|project-ref|your-project|\[your-/i.test(url)
+    ) {
+      console.warn(
+        '[prisma] DATABASE_URL contains a placeholder host/credential. Replace it with your real Supabase Connection String.'
+      )
+      return undefined
+    }
     if (
       (url.includes(':6543') || url.includes('pooler.supabase.com')) &&
       !url.includes('pgbouncer=')
@@ -108,16 +153,19 @@ function normalizeDatabaseUrl(raw: string | undefined): string | undefined {
   }
 }
 
+const normalizedDatabaseUrl = normalizeDatabaseUrl(process.env.DATABASE_URL)
+
+export const isDatabaseConfigured = Boolean(normalizedDatabaseUrl)
+
 function initPrisma(): PrismaClient {
-  const databaseUrl = normalizeDatabaseUrl(process.env.DATABASE_URL)
-  if (!databaseUrl) {
+  if (!normalizedDatabaseUrl) {
     return createMockPrisma()
   }
   try {
     return new PrismaClient({
       datasources: {
         db: {
-          url: databaseUrl,
+          url: normalizedDatabaseUrl,
         },
       },
     })

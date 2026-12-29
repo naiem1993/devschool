@@ -21,7 +21,7 @@ export default function LoadMoreTutorials({ initialTutorials }: { initialTutoria
   const [tutorials, setTutorials] = useState(initialTutorials)
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(false)
-  const [hasMore, setHasMore] = useState(true)
+  const [hasMore, setHasMore] = useState(initialTutorials.length >= 6)
 
   const loadMore = async () => {
     setLoading(true)
@@ -32,7 +32,11 @@ export default function LoadMoreTutorials({ initialTutorials }: { initialTutoria
       const data = await res.json()
 
       if (Array.isArray(data.tutorials) && data.tutorials.length > 0) {
-        setTutorials([...tutorials, ...data.tutorials])
+        setTutorials((prev) => {
+          const seen = new Set(prev.map((item) => item.id))
+          const fresh = (data.tutorials as Tutorial[]).filter((item) => !seen.has(item.id))
+          return [...prev, ...fresh]
+        })
         setPage(nextPage)
         setHasMore(nextPage < (data.pagination?.totalPages ?? 0))
       } else {

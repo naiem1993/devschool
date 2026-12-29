@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localeHref } from '@/lib/i18n/link'
 import { prisma } from '@/lib/prisma'
+import { getDbErrorSummary } from '@/lib/api-error'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,7 +33,7 @@ export default async function SupportersPage({ params }: { params: Promise<{ loc
       take: 100,
     })
   } catch (err) {
-    console.error('[supporters page] DB error:', err)
+    console.warn('[supporters page] DB error:', getDbErrorSummary(err))
   }
 
   const totalAmount = donations.reduce((sum, d) => sum + d.amount, 0)

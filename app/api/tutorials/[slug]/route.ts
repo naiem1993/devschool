@@ -24,7 +24,7 @@ export async function GET(
   try {
     // ─── Query optimization: Select only what's needed ───────────────────────
     const tutorial = await prisma.tutorial.findUnique({
-      where: { slug },
+      where: { slug, isPublished: true },
       select: {
         id: true,
         titleBn: true,
@@ -92,10 +92,11 @@ export async function GET(
             starterCodeEn: true,
             language: true,
             testCases: {
+              where: { isHidden: false },
               select: {
                 id: true,
                 input: true,
-                // Don't expose expectedOutput for hidden tests
+                // Don't expose expectedOutput or hidden test inputs
               },
             },
           },
@@ -110,11 +111,15 @@ export async function GET(
       )
     }
     
-    // ─── Increment view count using optimized increment ──────────────────────
-    await prisma.tutorial.update({
-      where: { id: tutorial.id },
-      data: { viewCount: { increment: 1 } },
-    })
+    // ─── Increment view count without failing the GET response ───────────────
+    await prisma.tutorial
+      .update({
+        where: { id: tutorial.id },
+        data: { viewCount: { increment: 1 } },
+      })
+      .catch((err) => {
+        console.error('[api/tutorials/[slug]] viewCount increment failed:', err)
+      })
     
     return NextResponse.json(tutorial)
   } catch (error) {

@@ -34,8 +34,8 @@ export async function GET(
       return NextResponse.redirect(new URL('/', req.url), 302)
     }
 
-    // Click counter — failure redirect আটকাবে না
-    prisma.affiliateLink
+    // Await click counter before returning redirect so serverless runtimes don't drop it
+    await prisma.affiliateLink
       .update({ where: { id }, data: { clicks: { increment: 1 } } })
       .catch(() => {})
 

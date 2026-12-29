@@ -26,7 +26,7 @@ export async function PUT(req: NextRequest) {
   const denied = await requireAdmin(req)
   if (denied) return denied
 
-  const body = await req.json()
+  const body = await req.json().catch(() => ({}))
 
   const heroRes = validateBody(heroSettingsSchema, body?.hero)
   if (heroRes.error) return NextResponse.json({ error: 'hero: ' + heroRes.error }, { status: 400 })

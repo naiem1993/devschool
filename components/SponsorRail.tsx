@@ -79,7 +79,17 @@ export default function SponsorRail({ sponsors }: { sponsors: PublicSponsor[] })
               tierStyle[s.tier] || tierStyle.partner
             } hover:scale-105 transition`
 
-            return s.websiteUrl ? (
+            const hasSafeUrl = (() => {
+              if (!s.websiteUrl) return false
+              try {
+                const u = new URL(s.websiteUrl)
+                return u.protocol === 'https:' || u.protocol === 'http:'
+              } catch {
+                return false
+              }
+            })()
+
+            return hasSafeUrl && s.websiteUrl ? (
               <a
                 key={s.id}
                 href={s.websiteUrl}

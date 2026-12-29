@@ -63,8 +63,8 @@ export async function POST(req: NextRequest) {
       scope: String(scope).trim(),
       count: numCount,
       difficulty: String(difficulty).trim(),
-      visibleTests: Number(visibleTests) || 2,
-      hiddenTests: Number(hiddenTests) || 1,
+      visibleTests: Math.min(Math.max(Math.round(Number(visibleTests) || 2), 1), 10),
+      hiddenTests: Math.min(Math.max(Math.round(Number(hiddenTests) || 1), 0), 10),
       extraInstructions: extraInstructions ? String(extraInstructions).trim() : undefined,
     })
 

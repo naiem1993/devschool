@@ -12,6 +12,7 @@
  *    token via the `x-pin-token` header, so bypassing the modal won't work.
  */
 
+import { createHash, timingSafeEqual } from 'crypto'
 import prisma from '@/lib/prisma'
 import { signToken, verifyToken } from '@/lib/auth-token'
 
@@ -84,11 +85,13 @@ export async function clearLockout(): Promise<void> {
   })
 }
 
-/** Plain string compare against ADMIN_PIN env var. Empty/missing env = never matches. */
+/** Constant-time compare against ADMIN_PIN env var. Empty/missing env = never matches. */
 export function verifyPin(pin: string): boolean {
   const expected = process.env.ADMIN_PIN
-  if (!expected) return false
-  return pin === expected
+  if (!expected || !pin) return false
+  const a = createHash('sha256').update(pin).digest()
+  const b = createHash('sha256').update(expected).digest()
+  return timingSafeEqual(a, b)
 }
 
 /** Issue a short-lived signed token proving PIN was just verified for this admin. */

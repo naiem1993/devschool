@@ -75,9 +75,9 @@ export default function SearchClient({ languages }: { languages: string[] }) {
         if (v) sp.set(k, v)
       })
       const qs = sp.toString()
-      router.replace(qs ? `/search?${qs}` : '/search', { scroll: false })
+      router.replace(qs ? `/${locale}/search?${qs}` : `/${locale}/search`, { scroll: false })
     },
-    [router]
+    [locale, router]
   )
 
   // ─── Debounced server-side FTS ───

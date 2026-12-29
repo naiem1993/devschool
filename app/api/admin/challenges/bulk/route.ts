@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
             solutionBn: c.solutionBn ? String(c.solutionBn) : null,
             solutionEn: c.solutionEn ? String(c.solutionEn) : null,
             difficulty: c.difficulty || 'Easy',
-            points: Number(c.points) || 0,
+            points: Number.isFinite(Number(c.points)) ? Math.max(0, Math.round(Number(c.points))) : 0,
             testCases: {
               create: c.testCases.map((t: TestCaseInput, idx: number) => ({
                 input: String(t.input),

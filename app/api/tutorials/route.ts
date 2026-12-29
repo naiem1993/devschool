@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { searchSchema, validateQuery } from '@/lib/validators'
 import { requireAdmin } from '@/lib/auth'
+import { revalidateTutorialListPaths } from '@/lib/revalidate-tutorial'
 
 import { pickText } from '@/lib/i18n/localize'
 import { isLocale, DEFAULT_LOCALE } from '@/lib/i18n/config'
@@ -49,10 +50,10 @@ export async function GET(request: NextRequest) {
               ],
             }
           : { titleBn: { contains: q, mode: 'insensitive' } },
-        ...(difficulty ? [{ difficulty }] : []),
+        ...(difficulty ? [{ difficulty: { equals: difficulty, mode: 'insensitive' } }] : []),
       ]
     } else {
-      if (difficulty) where.difficulty = difficulty
+      if (difficulty) where.difficulty = { equals: difficulty, mode: 'insensitive' }
     }
 
     const [rows, total] = await Promise.all([
@@ -119,7 +120,12 @@ export async function POST(request: NextRequest) {
   const denied = await requireAdmin(request)
   if (denied) return denied
 
-  const body = await request.json()
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+  }
 
   const result = await import('@/lib/validators').then((m) =>
     m.createTutorialSchema.safeParse(body)
@@ -144,6 +150,7 @@ export async function POST(request: NextRequest) {
       data: tutorialData,
     })
 
+    revalidateTutorialListPaths()
     return NextResponse.json(tutorial, { status: 201 })
   } catch (error) {
     console.error('Tutorial create error:', error)

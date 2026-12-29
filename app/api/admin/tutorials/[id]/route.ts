@@ -32,10 +32,11 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   if (denied) return denied
 
   const { id } = await params
-  const body = await req.json()
-  // Nested structure (v3): contents আর inline আপডেট হয় না।
-  // Chapter/Lesson আলাদা admin API route থেকে ম্যানেজ হয়।
-  const { contents: _contents, ...rest } = body
+  const rawBody: unknown = await req.json().catch(() => null)
+  if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+  }
+  const { contents: _contents, ...rest } = rawBody as Record<string, unknown>
   void _contents
   const { data, error } = validateBody(updateTutorialSchema, rest)
   if (error) return NextResponse.json({ error }, { status: 400 })

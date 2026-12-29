@@ -60,7 +60,11 @@ export async function POST(req: NextRequest) {
     }
 
     // ── ইউনিক slug জেনারেট ──
-    const ensureUniqueSlug = async (baseSlug: string, usedInBatch: Set<string>): Promise<string> => {
+    const ensureUniqueSlug = async (
+      tx: Pick<typeof prisma, 'reference'>,
+      baseSlug: string,
+      usedInBatch: Set<string>
+    ): Promise<string> => {
       const slug = baseSlug || 'reference'
       let counter = 0
       while (true) {
@@ -69,7 +73,7 @@ export async function POST(req: NextRequest) {
           counter++
           continue
         }
-        const existing = await prisma.reference.findUnique({ where: { slug: candidate } })
+        const existing = await tx.reference.findUnique({ where: { slug: candidate } })
         if (!existing) {
           usedInBatch.add(candidate)
           return candidate
@@ -88,7 +92,7 @@ export async function POST(req: NextRequest) {
           ? String(r.slug).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
           : String(r.titleEn).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-        const slug = await ensureUniqueSlug(baseSlug, usedInBatch)
+        const slug = await ensureUniqueSlug(tx, baseSlug, usedInBatch)
 
         const ref = await tx.reference.create({
           data: {

@@ -78,14 +78,45 @@ const DB_CONNECTION_CODES = new Set([
 
 const DB_SCHEMA_CODES = new Set(['P2021', 'P2022', '42P01'])
 
+const DB_CONNECTION_MSG_RE =
+  /can't reach database server|authentication failed|password authentication failed|connection refused|timed out|timeout|server closed the connection|connection terminated|econnrefused|etimedout|enotfound|could not locate the query engine|max client connections|too many clients|ssl/i
+
+const DB_SCHEMA_MSG_RE =
+  /does not exist in the current database|relation .* does not exist|column .* does not exist|table .* does not exist/i
+
+function getErrorName(e: unknown): string | undefined {
+  if (e && typeof e === 'object' && 'name' in e) {
+    const name = (e as { name: unknown }).name
+    if (typeof name === 'string' && name.trim()) return name.trim()
+  }
+  return undefined
+}
+
 export function isDbConnectionError(e: unknown): boolean {
   const code = getErrorCode(e)
-  return code !== undefined && DB_CONNECTION_CODES.has(code)
+  if (code !== undefined && DB_CONNECTION_CODES.has(code)) return true
+  if (getErrorName(e) === 'PrismaClientInitializationError') return true
+  const msg = getErrorMessage(e)
+  return DB_CONNECTION_MSG_RE.test(msg)
 }
 
 export function isDbSchemaError(e: unknown): boolean {
   const code = getErrorCode(e)
-  return code !== undefined && DB_SCHEMA_CODES.has(code)
+  if (code !== undefined && DB_SCHEMA_CODES.has(code)) return true
+  const msg = getErrorMessage(e)
+  return DB_SCHEMA_MSG_RE.test(msg)
+}
+
+/**
+ * Safe, single-line summary for server logs (never leaks connection strings or secrets).
+ */
+export function getDbErrorSummary(e: unknown): string {
+  const name = getErrorName(e) || 'Error'
+  const code = getErrorCode(e)
+  if (code) return `${name} (${code})`
+  if (isDbConnectionError(e)) return `${name} (DB_UNREACHABLE)`
+  if (isDbSchemaError(e)) return `${name} (DB_SCHEMA_ERROR)`
+  return name
 }
 
 /**

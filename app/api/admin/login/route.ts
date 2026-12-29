@@ -19,14 +19,16 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { email, password } = await req.json()
+    const body = await req.json().catch(() => null)
+    const email = typeof body?.email === 'string' ? body.email.toLowerCase().trim() : ''
+    const password = typeof body?.password === 'string' ? body.password : ''
 
     if (!email || !password) {
       return NextResponse.json({ error: 'email and password required' }, { status: 400 })
     }
 
     const user = await prisma.adminUser.findUnique({
-      where: { email: String(email).toLowerCase().trim() },
+      where: { email },
     })
 
     if (!user || !user.isActive) {

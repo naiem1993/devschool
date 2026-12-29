@@ -62,8 +62,10 @@ export async function GET(request: NextRequest) {
   const difficulty = (url.searchParams.get('difficulty') || '').trim()
   const language = (url.searchParams.get('language') || '').trim()
   const isEn = (url.searchParams.get('locale') || 'bn') === 'en'
-  const limit = Math.min(Math.max(Number(url.searchParams.get('limit') || 12), 1), 30)
-  const offset = Math.max(Number(url.searchParams.get('offset') || 0), 0)
+  const rawLimit = Number.parseInt(url.searchParams.get('limit') || '12', 10)
+  const rawOffset = Number.parseInt(url.searchParams.get('offset') || '0', 10)
+  const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 30) : 12
+  const offset = Number.isFinite(rawOffset) ? Math.max(rawOffset, 0) : 0
 
   const emptyBody = {
     query: q,
@@ -108,7 +110,7 @@ export async function GET(request: NextRequest) {
                       { descriptionBn: { contains: q, mode: 'insensitive' } },
                     ],
               },
-              difficulty ? { difficulty } : {},
+              difficulty ? { difficulty: { equals: difficulty, mode: 'insensitive' } } : {},
             ],
           },
           select: {
@@ -192,7 +194,12 @@ export async function GET(request: NextRequest) {
   }
 
   if (!useFts) {
-    return runFallback()
+    try {
+      return await runFallback()
+    } catch (err: unknown) {
+      console.error('[api/search] fallback error:', err)
+      return NextResponse.json({ error: 'search failed' }, { status: 500 })
+    }
   }
 
   try {
@@ -220,7 +227,7 @@ export async function GET(request: NextRequest) {
         FROM "Tutorial" t
         WHERE t."isPublished" = true
           AND t."searchVec" @@ websearch_to_tsquery('simple', ${q})
-          AND (${difficulty} = '' OR t.difficulty = ${difficulty})
+          AND (${difficulty} = '' OR LOWER(t.difficulty) = LOWER(${difficulty}))
         ORDER BY rank DESC, t."viewCount" DESC
         LIMIT ${limit} OFFSET ${offset}
       `

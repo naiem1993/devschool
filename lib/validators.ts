@@ -241,7 +241,9 @@ export const paginationSchema = z.object({
 
 export const searchSchema = z.object({
   q: z.string().min(2).max(100).optional(),
-  difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional(),
+  difficulty: z
+    .enum(['Beginner', 'Intermediate', 'Advanced', 'beginner', 'intermediate', 'advanced'])
+    .optional(),
   ...paginationSchema.shape,
 })
 

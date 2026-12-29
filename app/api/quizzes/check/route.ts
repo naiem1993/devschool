@@ -84,12 +84,10 @@ export async function POST(req: NextRequest) {
     const explanation =
       pickText(locale, question.explanationBn, question.explanationEn) || null
 
-    // ── Attempt save (fire-and-forget) ────────────────────
-    // deviceId থাকলে attempt save করি — progress tracking-এর জন্য
+    // ── Attempt save (awaited safely so serverless doesn't drop it) ──
     const deviceId = (req.headers.get('x-device-id') || '').trim()
     if (deviceId) {
-      // non-blocking — response পাঠানোর পর save
-      prisma.quizAttempt
+      await prisma.quizAttempt
         .create({
           data: {
             deviceId,

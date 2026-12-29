@@ -55,16 +55,21 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    const width = form.get('width')
-    const height = form.get('height')
+    const parseDim = (v: FormDataEntryValue | null): number | null => {
+      if (typeof v !== 'string') return null
+      const n = Number.parseInt(v, 10)
+      return Number.isInteger(n) && n > 0 && n <= 10000 ? n : null
+    }
+    const width = parseDim(form.get('width'))
+    const height = parseDim(form.get('height'))
 
     const img = await prisma.sponsorImage.create({
       data: {
         hash,
         mimeType: detected.mimeType,
         sizeBytes: buf.length,
-        width: width ? Number(width) || null : null,
-        height: height ? Number(height) || null : null,
+        width,
+        height,
         data: buf,
       },
     })

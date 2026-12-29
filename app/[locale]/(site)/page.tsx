@@ -13,7 +13,7 @@ import { pickText } from '@/lib/i18n/localize';
 import { localeHref } from '@/lib/i18n/link';
 import type { ReviewItem } from '@/components/HomeExtras';
 import type { Tutorial as TutorialCard } from '@/components/LoadMoreTutorials';
-import { isDbConnectionError, isDbSchemaError } from '@/lib/api-error';
+import { getDbErrorSummary, isDbConnectionError, isDbSchemaError } from '@/lib/api-error';
 
 // ISR: ৫ মিনিট cache। Home-এ কোনো user-specific data নেই (শুধু public published tutorials),
 // তাই static-safe। প্রতিটা request-এ DB hit হবে না → multi-x fast।
@@ -207,7 +207,7 @@ export default async function HomePage({
       .map((t) => pickText(locale, t.titleBn, t.titleEn))
       .filter((v): v is string => v !== null);
   } catch (error: unknown) {
-    console.error('Database error:', error);
+    console.warn('[home page] DB error:', getDbErrorSummary(error));
     dbError = true;
 
     if (isDbConnectionError(error)) {

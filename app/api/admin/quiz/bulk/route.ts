@@ -65,7 +65,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const baseOrder = Number(startOrderIndex) || 1
+    const baseOrder = Number.isFinite(Number(startOrderIndex))
+      ? Math.max(1, Math.round(Number(startOrderIndex)))
+      : 1
 
     // ── Create all quizzes in one transaction ──
     const created = await prisma.$transaction(

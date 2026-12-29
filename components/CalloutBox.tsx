@@ -47,10 +47,10 @@ const CONFIG: Record<
 
 function sanitizeCalloutHtml(raw: string): string {
   return raw
-    .replace(/<(script|iframe|object|embed|style|link|meta)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/<(script|iframe|object|embed|style|link|meta)\b[^>]*\/?>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|src)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*'|javascript:[^\s>]+)/gi, '$1="#"')
+    .replace(/<(script|iframe|object|embed|style|link|meta|svg|math|form|base|template)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|iframe|object|embed|style|link|meta|svg|math|form|input|button|textarea|select|base|template)\b[^>]*\/?>/gi, '')
+    .replace(/\s(?:on[a-z]+|formaction|srcdoc|xlink:href)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src|action)\s*=\s*(?:"\s*(?:javascript|vbscript|data):[^"]*"|'\s*(?:javascript|vbscript|data):[^']*'|(?:javascript|vbscript|data):[^\s>]+)/gi, '$1="#"')
 }
 
 export default function CalloutBox({ variant, children, locale = 'en' }: Props) {

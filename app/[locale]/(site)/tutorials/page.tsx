@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/site-url'
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { getDictionarySync } from '@/lib/i18n/dictionaries'
 import { pickText } from '@/lib/i18n/localize'
-import { isDbConnectionError, isDbSchemaError } from '@/lib/api-error'
+import { getDbErrorSummary, isDbConnectionError, isDbSchemaError } from '@/lib/api-error'
 
 // ─────────────────────────────────────────────────────────────
 //  ISR — revalidate every 5 minutes
@@ -142,7 +142,7 @@ export default async function TutorialsListingPage({
     totalChapters = tutorials.reduce((sum, t) => sum + t.chapterCount, 0)
     totalReferences = refCount
   } catch (err: unknown) {
-    console.error('Tutorials listing error:', err)
+    console.warn('[tutorials page] DB error:', getDbErrorSummary(err))
     dbError = true
     if (isDbConnectionError(err)) {
       errorMessage = dict.listing.dbErrNoConn
