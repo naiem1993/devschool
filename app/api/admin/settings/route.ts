@@ -11,9 +11,13 @@ import { SHOP_SETTINGS_KEY } from '@/lib/shop-content'
 import { FAQ_SETTINGS_KEY } from '@/lib/faq-content'
 import { serverError } from '@/lib/api-error'
 import { requireAdmin } from '@/lib/auth'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import type { Prisma } from '@prisma/client'
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const settings = await getSiteSettings()
   return NextResponse.json(settings)
 }
@@ -140,8 +144,8 @@ export async function PUT(req: NextRequest) {
       }),
     ])
 
-    // footer সব site page-এ থাকে → root layout revalidate করলে সব page-এ আপডেট হয়
-    revalidatePath('/', 'layout')
+    // footer/header/donation সব site page-এ থাকে → সব locale layout revalidate
+    revalidateSiteLayoutPaths()
     revalidatePath('/admin/settings')
 
     return NextResponse.json({

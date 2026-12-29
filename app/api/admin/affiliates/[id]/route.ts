@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma'
 import { updateAffiliateLinkSchema, validateBody } from '@/lib/validators'
 import { requireAdmin, getAdminId } from '@/lib/auth'
 import { verifyPinToken } from '@/lib/pin'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export const runtime = 'nodejs'
@@ -38,6 +39,7 @@ export async function PUT(
         ...(d.priority !== undefined && { priority: d.priority }),
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'affiliates-update')
@@ -62,6 +64,7 @@ export async function DELETE(
   const { id } = await params
   try {
     await prisma.affiliateLink.delete({ where: { id } })
+    revalidateSiteLayoutPaths()
     return NextResponse.json({ ok: true })
   } catch (e: unknown) {
     return serverError(e, 'affiliates-delete')

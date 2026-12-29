@@ -35,12 +35,22 @@ export async function POST(request: NextRequest) {
       if (!questionId || typeof isCorrect !== 'boolean') {
         return NextResponse.json({ error: 'questionId & isCorrect required' }, { status: 400 })
       }
+      let verifiedIsCorrect = isCorrect
+      if (selectedId) {
+        const opt = await prisma.quizOption.findUnique({
+          where: { id: String(selectedId) },
+          select: { questionId: true, isCorrect: true },
+        })
+        if (opt && opt.questionId === String(questionId)) {
+          verifiedIsCorrect = opt.isCorrect
+        }
+      }
       const attempt = await prisma.quizAttempt.create({
         data: {
           deviceId,
           questionId: String(questionId),
           selectedId: selectedId ? String(selectedId) : null,
-          isCorrect,
+          isCorrect: verifiedIsCorrect,
           timeTakenSec: Number.isFinite(timeTakenSec) ? Number(timeTakenSec) : null,
         },
       })

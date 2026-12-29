@@ -14,7 +14,10 @@ import { createGroupSchema, reorderGroupsSchema, validateBody } from '@/lib/vali
  */
 
 // ─── GET ──────────────────────────────────────────────────────
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id } = await params
   try {
     const groups = await prisma.chapterGroup.findMany({
@@ -58,6 +61,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const created = await prisma.chapterGroup.create({
       data: { tutorialId: id, titleBn: data.titleBn, titleEn: data.titleEn ?? null, sortOrder: nextOrder },
     })
+    await revalidateTutorialPaths(id)
     return NextResponse.json(created, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'groups-create')

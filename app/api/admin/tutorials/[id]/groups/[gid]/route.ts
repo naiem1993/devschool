@@ -41,6 +41,7 @@ export async function PATCH(
       where: { id: gid },
       data: { titleBn: data.titleBn, ...(data.titleEn !== undefined ? { titleEn: data.titleEn } : {}) },
     })
+    await revalidateTutorialPaths(id)
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'group-update')

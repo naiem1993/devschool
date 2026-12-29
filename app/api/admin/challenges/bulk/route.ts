@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { requireAdmin } from '@/lib/auth'
+import { revalidateChallengePaths } from '@/lib/revalidate-tutorial'
 
 /** Test case shape as it arrives from the client (no id yet). */
 type TestCaseInput = {
@@ -13,6 +15,9 @@ type TestCaseInput = {
  * একসাথে অনেকগুলো CodeChallenge + TestCase সেভ করার জন্য
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
     const body = await req.json()
     const { tutorialId, challenges } = body
@@ -80,6 +85,8 @@ export async function POST(req: NextRequest) {
         })
       )
     )
+
+    revalidateChallengePaths()
 
     return NextResponse.json(
       { success: true, created: created.length, ids: created.map((c) => c.id) },

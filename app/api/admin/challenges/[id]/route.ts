@@ -2,22 +2,33 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { requireAdmin, getAdminId } from '@/lib/auth'
 import { verifyPinToken } from '@/lib/pin'
+import { revalidateChallengePaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 import { createChallengeSchema, validateBody } from '@/lib/validators'
 
 const updateChallengeSchema = createChallengeSchema.partial().omit({ tutorialId: true })
 
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id } = await params
-  const c = await prisma.codeChallenge.findUnique({
-    where: { id },
-    include: { testCases: { orderBy: { testCaseOrder: 'asc' } } },
-  })
-  if (!c) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-  return NextResponse.json(c)
+  try {
+    const c = await prisma.codeChallenge.findUnique({
+      where: { id },
+      include: { testCases: { orderBy: { testCaseOrder: 'asc' } } },
+    })
+    if (!c) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    return NextResponse.json(c)
+  } catch (e: unknown) {
+    return serverError(e, 'challenges-get')
+  }
 }
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id } = await params
   try {
     const body = await req.json()
@@ -50,6 +61,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       },
       include: { testCases: true },
     })
+    revalidateChallengePaths(id)
     return NextResponse.json(c)
   } catch (e: unknown) {
     return serverError(e, 'challenges-update')
@@ -70,6 +82,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   const { id } = await params
   try {
     await prisma.codeChallenge.delete({ where: { id } })
+    revalidateChallengePaths(id)
     return NextResponse.json({ success: true })
   } catch (e: unknown) {
     return serverError(e, 'challenges-delete')

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { createAffiliateCategorySchema, validateBody } from '@/lib/validators'
 import { requireAdmin } from '@/lib/auth'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export const runtime = 'nodejs'
@@ -43,6 +44,7 @@ export async function POST(req: NextRequest) {
         isActive: d.isActive,
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(cat, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'affiliate-categories-create')

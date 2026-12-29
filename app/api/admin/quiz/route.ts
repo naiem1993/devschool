@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { serverError } from '@/lib/api-error'
+import { requireAdmin } from '@/lib/auth'
+import { revalidateQuizPaths } from '@/lib/revalidate-tutorial'
 import { createQuizQuestionSchema, validateBody } from '@/lib/validators'
 
 // নতুন কুইজ প্রশ্ন (অপশনসহ)
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
-    const body = await req.json()
+    const body = await req.json().catch(() => ({}))
     const { tutorialId, lessonId, chapterId, questionBn, questionEn, options } = body
     if (!tutorialId || (!lessonId && !chapterId) || !questionBn || !questionEn || !Array.isArray(options) || options.length < 2) {
       return NextResponse.json({ error: 'tutorialId, (lessonId বা chapterId), questionBn, questionEn, এবং অন্তত ২টি option দরকার' }, { status: 400 })
@@ -42,6 +47,7 @@ export async function POST(req: NextRequest) {
       },
       include: { options: true },
     })
+    await revalidateQuizPaths(q.tutorialId)
     return NextResponse.json(q, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'quiz-create')

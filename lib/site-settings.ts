@@ -178,7 +178,7 @@ export async function getSiteSettings(): Promise<{
     getReviewsSettings(),
     getDonationSettings(),
     getShopSettings(),
-    prisma.siteSettings.findUnique({ where: { key: FAQ_SETTINGS_KEY } }),
+    prisma.siteSettings.findUnique({ where: { key: FAQ_SETTINGS_KEY } }).catch(() => null),
   ])
   // admin form-এ paired view দরকার (qEn/aEn সহ) — তাই mergeFaq সরাসরি
   const faq = faqRow ? mergeFaq(faqRow.value, DEFAULT_FAQ) : DEFAULT_FAQ

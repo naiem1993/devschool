@@ -28,12 +28,17 @@ export async function generateMetadata({
   const locale: Locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
   const dict = getDictionarySync(locale)
 
-  const tutorialCount = await prisma.tutorial.count({
-    where:
-      locale === 'en'
-        ? { isPublished: true, titleEn: { not: null } }
-        : { isPublished: true },
-  });
+  let tutorialCount = 0
+  try {
+    tutorialCount = await prisma.tutorial.count({
+      where:
+        locale === 'en'
+          ? { isPublished: true, titleEn: { not: null } }
+          : { isPublished: true },
+    });
+  } catch {
+    tutorialCount = 0
+  }
 
   const title = dict.home.metaTitleTpl.replace('{count}', String(tutorialCount))
   const description = dict.home.metaDescTpl.replace('{count}', String(tutorialCount))

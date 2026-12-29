@@ -103,10 +103,9 @@ export async function proxy(request: NextRequest) {
   return withSecurityHeaders(NextResponse.next())
 }
 
-// ছোট helper — নিরাপত্তা header দুটো যোগ করে
+// ছোট helper — নিরাপত্তা header যোগ করে
 function withSecurityHeaders(response: NextResponse): NextResponse {
   response.headers.set('X-Content-Type-Options', 'nosniff')
-  response.headers.set('X-Frame-Options', 'DENY')
   return response
 }
 

@@ -62,11 +62,15 @@ export async function verifyToken(token: string | undefined | null): Promise<str
   const exp = Number(expStr)
   if (!Number.isFinite(exp) || exp < Date.now()) return null // মেয়াদ শেষ
 
-  const expected = await hmac(`${userId}.${expStr}`)
-  if (expected.length !== sig.length) return null
+  try {
+    const expected = await hmac(`${userId}.${expStr}`)
+    if (expected.length !== sig.length) return null
 
-  // constant-time compare (timing attack ঠেকাতে)
-  let diff = 0
-  for (let i = 0; i < sig.length; i++) diff |= sig.charCodeAt(i) ^ expected.charCodeAt(i)
-  return diff === 0 ? userId : null
+    // constant-time compare (timing attack ঠেকাতে)
+    let diff = 0
+    for (let i = 0; i < sig.length; i++) diff |= sig.charCodeAt(i) ^ expected.charCodeAt(i)
+    return diff === 0 ? userId : null
+  } catch {
+    return null
+  }
 }

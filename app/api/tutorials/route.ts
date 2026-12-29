@@ -3,12 +3,17 @@ import prisma from '@/lib/prisma'
 import { searchSchema, validateQuery } from '@/lib/validators'
 import { requireAdmin } from '@/lib/auth'
 
+import { pickText } from '@/lib/i18n/localize'
+import { isLocale, DEFAULT_LOCALE } from '@/lib/i18n/config'
+
 /**
  * GET /api/tutorials
- * Query params: page, limit, sort, order, q, difficulty
+ * Query params: page, limit, sort, order, q, difficulty, locale
  */
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams
+  const rawLocale = searchParams.get('locale')
+  const locale = rawLocale && isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE
   const query = Object.fromEntries(searchParams.entries())
 
   const validated = validateQuery(searchSchema, query)
@@ -29,23 +34,34 @@ export async function GET(request: NextRequest) {
   const skip = (page - 1) * limit
 
   try {
-    const where: Record<string, unknown> = { isPublished: true }
+    const where: Record<string, unknown> =
+      locale === 'en'
+        ? { isPublished: true, titleEn: { not: null } }
+        : { isPublished: true }
 
     if (q) {
       where.AND = [
-        { titleBn: { contains: q, mode: 'insensitive' } },
+        locale === 'en'
+          ? {
+              OR: [
+                { titleEn: { contains: q, mode: 'insensitive' } },
+                { titleBn: { contains: q, mode: 'insensitive' } },
+              ],
+            }
+          : { titleBn: { contains: q, mode: 'insensitive' } },
         ...(difficulty ? [{ difficulty }] : []),
       ]
     } else {
       if (difficulty) where.difficulty = difficulty
     }
 
-    const [tutorials, total] = await Promise.all([
+    const [rows, total] = await Promise.all([
       prisma.tutorial.findMany({
         where,
         select: {
           id: true,
           titleBn: true,
+          titleEn: true,
           slug: true,
           difficulty: true,
           viewCount: true,
@@ -53,12 +69,25 @@ export async function GET(request: NextRequest) {
           rating: true,
           createdAt: true,
         },
-        orderBy: { [sort === 'title' ? 'titleBn' : sort]: order },
+        orderBy: { [sort === 'title' ? (locale === 'en' ? 'titleEn' : 'titleBn') : sort]: order },
         skip,
         take: limit,
       }),
       prisma.tutorial.count({ where }),
     ])
+
+    const tutorials = rows.map((t) => ({
+      id: t.id,
+      title: pickText(locale, t.titleBn, t.titleEn) ?? '',
+      titleBn: t.titleBn,
+      slug: t.slug,
+      difficulty: t.difficulty,
+      views: t.viewCount,
+      viewCount: t.viewCount,
+      duration: t.duration,
+      rating: t.rating,
+      createdAt: t.createdAt,
+    }))
 
     const totalPages = Math.ceil(total / limit)
 

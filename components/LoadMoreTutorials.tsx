@@ -25,18 +25,24 @@ export default function LoadMoreTutorials({ initialTutorials }: { initialTutoria
 
   const loadMore = async () => {
     setLoading(true)
-    const nextPage = page + 1
-    const res = await fetch(`/api/tutorials?page=${nextPage}&limit=6`)
-    const data = await res.json()
+    try {
+      const nextPage = page + 1
+      const res = await fetch(`/api/tutorials?page=${nextPage}&limit=6&locale=${locale}`)
+      if (!res.ok) return
+      const data = await res.json()
 
-    if (data.tutorials.length > 0) {
-      setTutorials([...tutorials, ...data.tutorials])
-      setPage(nextPage)
-      setHasMore(nextPage < data.pagination.totalPages)
-    } else {
-      setHasMore(false)
+      if (Array.isArray(data.tutorials) && data.tutorials.length > 0) {
+        setTutorials([...tutorials, ...data.tutorials])
+        setPage(nextPage)
+        setHasMore(nextPage < (data.pagination?.totalPages ?? 0))
+      } else {
+        setHasMore(false)
+      }
+    } catch {
+      // keep current state on transient network error
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   return (

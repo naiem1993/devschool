@@ -25,9 +25,12 @@ function normSlug(raw: unknown): string {
 
 // ─── GET ──────────────────────────────────────────────────────
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string; chId: string }> }
 ) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id, chId } = await params
   try {
     const chapter = await prisma.chapter.findUnique({ where: { id: chId }, select: { tutorialId: true } })
@@ -119,6 +122,7 @@ export async function POST(
       }
     }
 
+    await revalidateTutorialPaths(id)
     return NextResponse.json(created, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'lessons-create')

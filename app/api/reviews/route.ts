@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { createReviewSchema, validateBody } from '@/lib/validators'
-import { rateLimit } from '@/lib/auth'
+import { getClientIp, rateLimit } from '@/lib/auth'
 
 const COOLDOWN_DAYS = 30
 
@@ -26,13 +26,18 @@ function getErrorLang(req: NextRequest): 'bn' | 'en' {
 
 /** Public GET — শুধু approved review, newest first (homepage-এর জন্য)। */
 export async function GET() {
-  const reviews = await prisma.review.findMany({
-    where: { status: 'approved' },
-    orderBy: { createdAt: 'desc' },
-    take: 50,
-    select: { id: true, name: true, role: true, stars: true, text: true, createdAt: true },
-  })
-  return NextResponse.json(reviews)
+  try {
+    const reviews = await prisma.review.findMany({
+      where: { status: 'approved' },
+      orderBy: { createdAt: 'desc' },
+      take: 50,
+      select: { id: true, name: true, role: true, stars: true, text: true, createdAt: true },
+    })
+    return NextResponse.json(reviews)
+  } catch (e: unknown) {
+    console.error('[api/reviews GET] error:', e)
+    return NextResponse.json([], { status: 200 })
+  }
 }
 
 /** Public POST — ইউজার feedback submit করে (status = pending, admin approve করবে)। */
@@ -41,7 +46,7 @@ export async function POST(req: NextRequest) {
   const E = ERRORS[lang]
 
   // 1) Simple burst rate-limit per IP (cooldown আলাদা, DB-তে)
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  const ip = getClientIp(req)
   const rl = rateLimit(`review:${ip}`, 3, 60 * 60 * 1000) // ঘণ্টায় ৩বার
   if (!rl.ok) {
     return NextResponse.json(
@@ -60,21 +65,20 @@ export async function POST(req: NextRequest) {
   const deviceId = (req.headers.get('x-device-id') || '').trim()
 
   // 3) ৩০ দিনের cooldown — ১ device ১বার
-  if (deviceId) {
-    const cd = await prisma.reviewCooldown.findUnique({ where: { deviceId } })
-    if (cd) {
-      const nextAllowed = new Date(cd.lastSubmittedAt.getTime() + COOLDOWN_DAYS * 24 * 60 * 60 * 1000)
-      if (nextAllowed > new Date()) {
-        const daysLeft = Math.ceil((nextAllowed.getTime() - Date.now()) / (24 * 60 * 60 * 1000))
-        return NextResponse.json(
-          { error: E.cooldownTpl(daysLeft), daysLeft },
-          { status: 429 }
-        )
+  try {
+    if (deviceId) {
+      const cd = await prisma.reviewCooldown.findUnique({ where: { deviceId } })
+      if (cd) {
+        const nextAllowed = new Date(cd.lastSubmittedAt.getTime() + COOLDOWN_DAYS * 24 * 60 * 60 * 1000)
+        if (nextAllowed > new Date()) {
+          const daysLeft = Math.ceil((nextAllowed.getTime() - Date.now()) / (24 * 60 * 60 * 1000))
+          return NextResponse.json(
+            { error: E.cooldownTpl(daysLeft), daysLeft },
+            { status: 429 }
+          )
+        }
       }
     }
-  }
-
-  try {
     // Create the review and stamp the cooldown atomically. Previously these ran
     // separately, so two concurrent requests could both pass the cooldown check
     // above and each create a review (race condition).

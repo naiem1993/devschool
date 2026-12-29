@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateText } from '@/lib/ai/gemini'
 import { getErrorMessage, serverError } from '@/lib/api-error'
+import { requireAdmin } from '@/lib/auth'
 import {
   CHALLENGE_SYSTEM_PROMPT,
   buildChallengeUserPrompt,
@@ -13,6 +14,9 @@ import type { ParseResult } from '@/lib/ai/validators'
  * Gemini API-কে কল দিয়ে চ্যালেঞ্জ জেনারেট করে
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
     // ── API Key চেক ──
     if (!process.env.GEMINI_API_KEY) {

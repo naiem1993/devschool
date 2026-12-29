@@ -2,20 +2,31 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { requireAdmin, getAdminId } from '@/lib/auth'
 import { verifyPinToken } from '@/lib/pin'
+import { revalidateQuizPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 import { updateQuizQuestionSchema, validateBody } from '@/lib/validators'
 
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id } = await params
-  const q = await prisma.quizQuestion.findUnique({
-    where: { id },
-    include: { options: { orderBy: { optionOrder: 'asc' } } },
-  })
-  if (!q) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-  return NextResponse.json(q)
+  try {
+    const q = await prisma.quizQuestion.findUnique({
+      where: { id },
+      include: { options: { orderBy: { optionOrder: 'asc' } } },
+    })
+    if (!q) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    return NextResponse.json(q)
+  } catch (e: unknown) {
+    return serverError(e, 'quiz-get')
+  }
 }
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id } = await params
   try {
     const body = await req.json()
@@ -53,6 +64,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       },
       include: { options: true },
     })
+    await revalidateQuizPaths(q.tutorialId)
     return NextResponse.json(q)
   } catch (e: unknown) {
     return serverError(e, 'quiz-update')
@@ -72,7 +84,9 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
 
   const { id } = await params
   try {
+    const existing = await prisma.quizQuestion.findUnique({ where: { id }, select: { tutorialId: true } })
     await prisma.quizQuestion.delete({ where: { id } })
+    await revalidateQuizPaths(existing?.tutorialId)
     return NextResponse.json({ success: true })
   } catch (e: unknown) {
     return serverError(e, 'quiz-delete')

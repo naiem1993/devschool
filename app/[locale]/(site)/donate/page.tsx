@@ -4,6 +4,8 @@ import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localeHref } from '@/lib/i18n/link'
 import { prisma } from '@/lib/prisma'
 import { getDonationSettings, getShopSettings } from '@/lib/site-settings'
+import { DEFAULT_DONATION } from '@/lib/donation-content'
+import { DEFAULT_SHOP } from '@/lib/shop-content'
 import SupportTabs from '@/components/site/SupportTabs'
 import type { AffiliateItem } from '@/components/site/AffiliateGrid'
 import type { ShopCategory } from '@/components/site/ShopView'
@@ -28,48 +30,59 @@ export default async function DonatePage({ params }: { params: Promise<{ locale:
   const isBn = locale === 'bn'
 
   // Active affiliate links + categories + per-category counts + donation toggle
-  const [links, catRows, counts, donationSettings, shopSettings] = await Promise.all([
-    prisma.affiliateLink.findMany({
-      where: { isActive: true },
-      orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
-      select: {
-        id: true,
-        titleBn: true,
-        titleEn: true,
-        descriptionBn: true,
-        descriptionEn: true,
-        imageUrl: true,
-        category: true,
-        priceLabel: true,
-        badge: true,
-      },
-    }),
-    prisma.affiliateCategory.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
-      select: { id: true, slug: true, nameBn: true, nameEn: true, icon: true, description: true },
-    }),
-    prisma.affiliateLink.groupBy({
-      by: ['category'],
-      where: { isActive: true },
-      _count: { _all: true },
-    }),
-    getDonationSettings(),
-    getShopSettings(),
-  ])
+  let items: AffiliateItem[] = []
+  let categories: ShopCategory[] = []
+  let donationSettings = DEFAULT_DONATION
+  let shopSettings = DEFAULT_SHOP
 
-  const items: AffiliateItem[] = links
+  try {
+    const [links, catRows, counts, dSettings, sSettings] = await Promise.all([
+      prisma.affiliateLink.findMany({
+        where: { isActive: true },
+        orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
+        select: {
+          id: true,
+          titleBn: true,
+          titleEn: true,
+          descriptionBn: true,
+          descriptionEn: true,
+          imageUrl: true,
+          category: true,
+          priceLabel: true,
+          badge: true,
+        },
+      }),
+      prisma.affiliateCategory.findMany({
+        where: { isActive: true },
+        orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+        select: { id: true, slug: true, nameBn: true, nameEn: true, icon: true, description: true },
+      }),
+      prisma.affiliateLink.groupBy({
+        by: ['category'],
+        where: { isActive: true },
+        _count: { _all: true },
+      }),
+      getDonationSettings(),
+      getShopSettings(),
+    ])
 
-  const countMap = new Map(counts.map((c) => [c.category, c._count._all]))
-  const categories: ShopCategory[] = catRows.map((c) => ({
-    id: c.id,
-    slug: c.slug,
-    nameBn: c.nameBn,
-    nameEn: c.nameEn,
-    icon: c.icon,
-    description: c.description,
-    count: countMap.get(c.slug) ?? 0,
-  }))
+    items = links
+    donationSettings = dSettings
+    shopSettings = sSettings
+
+    const countMap = new Map(counts.map((c) => [c.category, c._count._all]))
+    categories = catRows.map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      nameBn: c.nameBn,
+      nameEn: c.nameEn,
+      icon: c.icon,
+      description: c.description,
+      count: countMap.get(c.slug) ?? 0,
+    }))
+  } catch (err) {
+    console.error('[donate page] DB error:', err)
+  }
 
   return (
     <div className='relative bg-slate-50/50 dark:bg-slate-950 min-h-[75vh] overflow-hidden'>

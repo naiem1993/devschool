@@ -9,25 +9,38 @@ export const dynamic = 'force-dynamic'
  * Public click tracker — click বাড়িয়ে original affiliate URL-এ 302 redirect।
  * Counter fail হলেও redirect কাজ করবে (fire-and-forget)।
  */
+function isSafeHttpUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw)
+    return u.protocol === 'https:' || u.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
 
-  const link = await prisma.affiliateLink.findUnique({
-    where: { id },
-    select: { url: true, isActive: true },
-  })
+  try {
+    const link = await prisma.affiliateLink.findUnique({
+      where: { id },
+      select: { url: true, isActive: true },
+    })
 
-  if (!link || !link.isActive) {
-    return NextResponse.redirect(new URL('/', _req.url), 302)
+    if (!link || !link.isActive || !isSafeHttpUrl(link.url)) {
+      return NextResponse.redirect(new URL('/', req.url), 302)
+    }
+
+    // Click counter — failure redirect আটকাবে না
+    prisma.affiliateLink
+      .update({ where: { id }, data: { clicks: { increment: 1 } } })
+      .catch(() => {})
+
+    return NextResponse.redirect(link.url, 302)
+  } catch {
+    return NextResponse.redirect(new URL('/', req.url), 302)
   }
-
-  // Click counter — failure redirect আটকাবে না
-  prisma.affiliateLink
-    .update({ where: { id }, data: { clicks: { increment: 1 } } })
-    .catch(() => {})
-
-  return NextResponse.redirect(link.url, 302)
 }

@@ -19,6 +19,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   try {
     const review = await prisma.review.update({ where: { id }, data: { status: data.status } })
     revalidatePath('/')
+    revalidatePath('/bn')
+    revalidatePath('/en')
     revalidatePath('/admin/reviews')
     return NextResponse.json(review)
   } catch (e: unknown) {
@@ -42,6 +44,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   try {
     await prisma.review.delete({ where: { id } })
     revalidatePath('/')
+    revalidatePath('/bn')
+    revalidatePath('/en')
     revalidatePath('/admin/reviews')
     return NextResponse.json({ success: true })
   } catch (e: unknown) {

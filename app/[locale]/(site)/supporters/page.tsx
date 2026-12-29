@@ -24,11 +24,16 @@ export default async function SupportersPage({ params }: { params: Promise<{ loc
   const isBn = locale === 'bn'
 
   // শুধু completed এবং public donations
-  const donations = await prisma.donation.findMany({
-    where: { status: 'completed', isPublic: true },
-    orderBy: { amount: 'desc' },
-    take: 100,
-  })
+  let donations: Awaited<ReturnType<typeof prisma.donation.findMany>> = []
+  try {
+    donations = await prisma.donation.findMany({
+      where: { status: 'completed', isPublic: true },
+      orderBy: { amount: 'desc' },
+      take: 100,
+    })
+  } catch (err) {
+    console.error('[supporters page] DB error:', err)
+  }
 
   const totalAmount = donations.reduce((sum, d) => sum + d.amount, 0)
   const totalSupporters = donations.length

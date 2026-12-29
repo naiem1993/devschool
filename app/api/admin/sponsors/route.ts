@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { createSponsorSchema, validateBody } from '@/lib/validators'
 import { requireAdmin } from '@/lib/auth'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export async function POST(req: NextRequest) {
@@ -28,6 +29,7 @@ export async function POST(req: NextRequest) {
         endDate: d.endDate ? new Date(d.endDate) : null,
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(sponsor, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'sponsors-create')

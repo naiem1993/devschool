@@ -45,6 +45,14 @@ const CONFIG: Record<
   },
 }
 
+function sanitizeCalloutHtml(raw: string): string {
+  return raw
+    .replace(/<(script|iframe|object|embed|style|link|meta)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|iframe|object|embed|style|link|meta)\b[^>]*\/?>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*'|javascript:[^\s>]+)/gi, '$1="#"')
+}
+
 export default function CalloutBox({ variant, children, locale = 'en' }: Props) {
   const cfg = CONFIG[variant]
   const isHtml = typeof children === 'string' && /<[a-z][\s\S]*>/i.test(children)
@@ -60,7 +68,7 @@ export default function CalloutBox({ variant, children, locale = 'en' }: Props) 
       {isHtml ? (
         <div
           className="text-[14.5px] leading-relaxed lesson-html"
-          dangerouslySetInnerHTML={{ __html: children as string }}
+          dangerouslySetInnerHTML={{ __html: sanitizeCalloutHtml(children as string) }}
         />
       ) : (
         <div className="whitespace-pre-line text-[14.5px] leading-relaxed">

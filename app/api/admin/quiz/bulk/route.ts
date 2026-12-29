@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { requireAdmin } from '@/lib/auth'
+import { revalidateQuizPaths } from '@/lib/revalidate-tutorial'
 
 /** Quiz option shape as it arrives from the client (no id yet). */
 type QuizOptionInput = {
@@ -13,6 +15,9 @@ type QuizOptionInput = {
  * একসাথে অনেকগুলো কুইজ সেভ করার জন্য
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
     const body = await req.json()
     const { tutorialId, lessonId, chapterId, quizzes, startOrderIndex } = body
@@ -87,6 +92,8 @@ export async function POST(req: NextRequest) {
         })
       )
     )
+
+    await revalidateQuizPaths(String(tutorialId))
 
     return NextResponse.json(
       { success: true, created: created.length, ids: created.map((c) => c.id) },

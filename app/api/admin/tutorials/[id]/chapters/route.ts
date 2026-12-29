@@ -24,7 +24,10 @@ function normSlug(raw: unknown): string {
 }
 
 // ─── GET: list ────────────────────────────────────────────────
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   const { id } = await params
   try {
     const chapters = await prisma.chapter.findMany({
@@ -150,6 +153,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       orderBy: { sortOrder: 'asc' },
       include: { group: { select: { id: true, titleBn: true } }, _count: { select: { lessons: true } } },
     })
+    await revalidateTutorialPaths(id)
     return NextResponse.json(fresh)
   } catch (e: unknown) {
     return serverError(e, 'chapters-reorder')

@@ -92,3 +92,16 @@ export function rateLimit(
   if (b.count > limit) return { ok: false, remaining: 0, resetAt: b.resetAt }
   return { ok: true, remaining: limit - b.count, resetAt: b.resetAt }
 }
+
+/**
+ * Extracts the client IP behind Cloudflare / reverse proxies.
+ * Prefers Cloudflare's cf-connecting-ip, then x-forwarded-for, then x-real-ip.
+ */
+export function getClientIp(req: NextRequest): string {
+  return (
+    req.headers.get('cf-connecting-ip')?.trim() ||
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    req.headers.get('x-real-ip')?.trim() ||
+    'unknown'
+  )
+}

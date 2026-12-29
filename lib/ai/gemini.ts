@@ -1,33 +1,21 @@
-import { GoogleGenerativeAI } from '@google/generative-ai'
+import { GoogleGenAI } from '@google/genai'
 
 /**
- * Gemini API ক্লায়েন্ট (singleton)
- * Free tier: 15 requests/min, 1500 requests/day
+ * Gemini API ক্লায়েন্ট (@google/genai Interactions API)
  */
+let aiClient: GoogleGenAI | null = null
 
-if (!process.env.GEMINI_API_KEY) {
-  console.warn('[gemini] GEMINI_API_KEY is missing in .env')
-}
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
-
-/**
- * সাধারণ টেক্সট জেনারেশনের জন্য মডেল
- * temperature কম = consistent output
- */
-export function getGeminiModel(options?: {
-  temperature?: number
-  maxOutputTokens?: number
-}) {
-  return genAI.getGenerativeModel({
-    model: 'gemini-flash-lite-latest',
-    generationConfig: {
-      temperature: options?.temperature ?? 0.4,
-      maxOutputTokens: options?.maxOutputTokens ?? 8192,
-      topP: 0.8,
-      topK: 40,
-    },
-  })
+function getGeminiClient(): GoogleGenAI {
+  if (!process.env.GEMINI_API_KEY) {
+    console.warn('[gemini] GEMINI_API_KEY is missing in .env')
+  }
+  if (!aiClient) {
+    aiClient = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    })
+  }
+  return aiClient
 }
 
 /**
@@ -36,19 +24,18 @@ export function getGeminiModel(options?: {
 export async function generateText({
   systemPrompt,
   userPrompt,
-  temperature = 0.4,
-  maxOutputTokens = 8192,
 }: {
   systemPrompt: string
   userPrompt: string
   temperature?: number
   maxOutputTokens?: number
 }): Promise<string> {
-  const model = getGeminiModel({ temperature, maxOutputTokens })
-  const result = await model.generateContent([
-    { text: systemPrompt },
-    { text: userPrompt },
-  ])
-  const response = result.response
-  return response.text()
+  const ai = getGeminiClient()
+  const interaction = await ai.interactions.create({
+    model: 'gemini-helium',
+    input: userPrompt,
+    system_instruction: systemPrompt,
+    store: false,
+  })
+  return interaction.output_text ?? ''
 }

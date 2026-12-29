@@ -2,14 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { prisma } from '@/lib/prisma'
 import { ADMIN_COOKIE, signToken } from '@/lib/auth-token'
-import { rateLimit } from '@/lib/auth'
+import { getClientIp, rateLimit } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
   // ---- Rate limiting: প্রতি IP-তে ৫ বার/মিনিট ----
-  const ip =
-    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    req.headers.get('x-real-ip') ||
-    'unknown'
+  const ip = getClientIp(req)
   const rl = rateLimit(`login:${ip}`, 5, 60_000)
   if (!rl.ok) {
     return NextResponse.json(

@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma'
 import { updateSponsorSchema, validateBody } from '@/lib/validators'
 import { requireAdmin, getAdminId } from '@/lib/auth'
 import { verifyPinToken } from '@/lib/pin'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export const runtime = 'nodejs'
@@ -37,6 +38,7 @@ export async function PUT(
         ...(d.endDate !== undefined && { endDate: d.endDate ? new Date(d.endDate) : null }),
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'sponsors-update')
@@ -76,6 +78,7 @@ export async function DELETE(
         await prisma.sponsorImage.delete({ where: { id: sponsor.imageId } }).catch(() => {})
       }
     }
+    revalidateSiteLayoutPaths()
     return NextResponse.json({ ok: true })
   } catch (e: unknown) {
     return serverError(e, 'sponsors-delete')

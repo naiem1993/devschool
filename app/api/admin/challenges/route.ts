@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { serverError } from '@/lib/api-error'
+import { requireAdmin } from '@/lib/auth'
+import { revalidateChallengePaths } from '@/lib/revalidate-tutorial'
 import { createChallengeSchema, validateBody } from '@/lib/validators'
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
-    const body = await req.json()
+    const body = await req.json().catch(() => ({}))
     const { tutorialId, titleBn, titleEn, descriptionBn, descriptionEn } = body
     if (!tutorialId || !titleBn || !titleEn || !descriptionBn || !descriptionEn) {
       return NextResponse.json({ error: 'tutorialId, titleBn, titleEn, descriptionBn, descriptionEn — সব দরকার' }, { status: 400 })
@@ -34,6 +39,7 @@ export async function POST(req: NextRequest) {
       },
       include: { testCases: true },
     })
+    revalidateChallengePaths(c.id)
     return NextResponse.json(c, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'challenges-create')

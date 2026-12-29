@@ -113,6 +113,7 @@ export async function PATCH(
       }
     }
 
+    await revalidateTutorialPaths(id)
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'lesson-update')

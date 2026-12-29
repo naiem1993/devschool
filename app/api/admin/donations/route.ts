@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { createDonationSchema, validateBody } from '@/lib/validators'
 import { requireAdmin } from '@/lib/auth'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export const runtime = 'nodejs'
@@ -45,6 +46,7 @@ export async function POST(req: NextRequest) {
         isPublic: d.isPublic,
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(donation, { status: 201 })
   } catch (e: unknown) {
     return serverError(e, 'donations-create')

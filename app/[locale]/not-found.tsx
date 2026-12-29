@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useDict, useLocale } from '@/lib/i18n/I18nProvider'
 import { localeHref } from '@/lib/i18n/link'
 

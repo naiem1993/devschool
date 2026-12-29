@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma'
 import { updateAffiliateCategorySchema, validateBody } from '@/lib/validators'
 import { requireAdmin, getAdminId } from '@/lib/auth'
 import { verifyPinToken } from '@/lib/pin'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export const runtime = 'nodejs'
@@ -34,6 +35,7 @@ export async function PUT(
         ...(d.isActive !== undefined && { isActive: d.isActive }),
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'affiliate-categories-update')
@@ -69,6 +71,7 @@ export async function DELETE(
       }
     }
     await prisma.affiliateCategory.delete({ where: { id } })
+    revalidateSiteLayoutPaths()
     return NextResponse.json({ ok: true })
   } catch (e: unknown) {
     return serverError(e, 'affiliate-categories-delete')

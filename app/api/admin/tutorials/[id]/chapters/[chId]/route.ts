@@ -104,6 +104,7 @@ export async function PATCH(
     }
 
     const updated = await prisma.chapter.update({ where: { id: chId }, data })
+    await revalidateTutorialPaths(id)
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'chapter-update')

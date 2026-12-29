@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateText } from '@/lib/ai/gemini'
 import { getErrorMessage, serverError } from '@/lib/api-error'
+import { requireAdmin } from '@/lib/auth'
 import { QUIZ_SYSTEM_PROMPT, buildQuizUserPrompt } from '@/lib/ai/prompts/quiz'
 import { parseQuizzes, looksLikeValidQuizFormat } from '@/lib/ai/validators-quiz'
 import type { QuizParseResult } from '@/lib/ai/validators-quiz'
@@ -10,6 +11,9 @@ import type { QuizParseResult } from '@/lib/ai/validators-quiz'
  * Gemini API-কে কল দিয়ে কুইজ জেনারেট করে
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
     // ── API Key চেক ──
     if (!process.env.GEMINI_API_KEY) {

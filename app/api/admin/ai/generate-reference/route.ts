@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateText } from '@/lib/ai/gemini'
 import { getErrorMessage, serverError } from '@/lib/api-error'
+import { requireAdmin } from '@/lib/auth'
 import { REFERENCE_SYSTEM_PROMPT, buildReferenceUserPrompt } from '@/lib/ai/prompts/reference'
 import { parseReferences, looksLikeValidReferenceFormat } from '@/lib/ai/validators-reference'
 import type { ReferenceParseResult } from '@/lib/ai/validators-reference'
@@ -10,6 +11,9 @@ import type { ReferenceParseResult } from '@/lib/ai/validators-reference'
  * Gemini API-কে কল দিয়ে কুইক-রেফারেন্স জেনারেট করে
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json(

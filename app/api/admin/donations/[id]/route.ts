@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma'
 import { updateDonationSchema, validateBody } from '@/lib/validators'
 import { requireAdmin, getAdminId } from '@/lib/auth'
 import { verifyPinToken } from '@/lib/pin'
+import { revalidateSiteLayoutPaths } from '@/lib/revalidate-tutorial'
 import { serverError } from '@/lib/api-error'
 
 export const runtime = 'nodejs'
@@ -35,6 +36,7 @@ export async function PUT(
         ...(d.isPublic !== undefined && { isPublic: d.isPublic }),
       },
     })
+    revalidateSiteLayoutPaths()
     return NextResponse.json(updated)
   } catch (e: unknown) {
     return serverError(e, 'donations-update')
@@ -59,6 +61,7 @@ export async function DELETE(
   const { id } = await params
   try {
     await prisma.donation.delete({ where: { id } })
+    revalidateSiteLayoutPaths()
     return NextResponse.json({ ok: true })
   } catch (e: unknown) {
     return serverError(e, 'donations-delete')

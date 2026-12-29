@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { requireAdmin } from '@/lib/auth'
+import { revalidateReferencePaths } from '@/lib/revalidate-tutorial'
 
 /**
  * POST /api/admin/references/bulk
@@ -7,6 +9,9 @@ import prisma from '@/lib/prisma'
  * SLUG ইউনিক হতে হবে — ডুপ্লিকেট হলে -1, -2 সাফিক্স যোগ হবে
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req)
+  if (denied) return denied
+
   try {
     const body = await req.json()
     const { tutorialId, references } = body
@@ -105,6 +110,8 @@ export async function POST(req: NextRequest) {
       }
       return results
     })
+
+    revalidateReferencePaths()
 
     return NextResponse.json(
       { success: true, created: created.length, ids: created.map((c) => c.id) },
