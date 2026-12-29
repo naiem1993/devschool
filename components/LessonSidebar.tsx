@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   type TutorialNav,
   type SidebarActive,
@@ -40,6 +40,7 @@ export default function LessonSidebar({
 }) {
   const dict = useDict()
   const [open, setOpen] = useState(false)
+  const asideRef = useRef<HTMLElement | null>(null)
 
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     const s = new Set<string>()
@@ -49,6 +50,24 @@ export default function LessonSidebar({
     }
     return s
   })
+
+  // Restore scroll position on mount & save on scroll/navigate
+  useEffect(() => {
+    const el = asideRef.current
+    if (!el) return
+    const key = `sidebar-scroll:${tutorialSlug}`
+    const saved = sessionStorage.getItem(key)
+    if (saved) {
+      el.scrollTop = parseInt(saved, 10) || 0
+    }
+    const handleScroll = () => {
+      sessionStorage.setItem(key, String(el.scrollTop))
+    }
+    el.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      el.removeEventListener('scroll', handleScroll)
+    }
+  }, [tutorialSlug])
 
   useEffect(() => {
     if (!active.chapterSlug) return
@@ -108,6 +127,7 @@ export default function LessonSidebar({
       />
 
       <aside
+        ref={asideRef}
         className={[
           'w-[270px] lg:w-[250px] flex-shrink-0',
           // Mobile starts directly below Header (65px) + LanguageTabs (45px) = 110px
