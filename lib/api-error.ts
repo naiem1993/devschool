@@ -50,11 +50,42 @@ export function getErrorMessage(e: unknown): string {
  * Returns `undefined` when the value has no string `code` property.
  */
 export function getErrorCode(e: unknown): string | undefined {
-  if (e && typeof e === 'object' && 'code' in e) {
-    const code = (e as { code: unknown }).code
-    if (typeof code === 'string') return code
+  if (e && typeof e === 'object') {
+    if ('code' in e) {
+      const code = (e as { code: unknown }).code
+      if (typeof code === 'string' && code.trim()) return code.trim()
+    }
+    if ('errorCode' in e) {
+      const errorCode = (e as { errorCode: unknown }).errorCode
+      if (typeof errorCode === 'string' && errorCode.trim()) return errorCode.trim()
+    }
   }
   return undefined
+}
+
+const DB_CONNECTION_CODES = new Set([
+  'P1000',
+  'P1001',
+  'P1002',
+  'P1008',
+  'P1012',
+  'P1013',
+  'P1017',
+  'ECONNREFUSED',
+  'ETIMEDOUT',
+  'ENOTFOUND',
+])
+
+const DB_SCHEMA_CODES = new Set(['P2021', 'P2022', '42P01'])
+
+export function isDbConnectionError(e: unknown): boolean {
+  const code = getErrorCode(e)
+  return code !== undefined && DB_CONNECTION_CODES.has(code)
+}
+
+export function isDbSchemaError(e: unknown): boolean {
+  const code = getErrorCode(e)
+  return code !== undefined && DB_SCHEMA_CODES.has(code)
 }
 
 /**

@@ -6,7 +6,7 @@ import ChallengeFilter, { type ChallengeCard } from './ChallengeFilter'
 import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { getDictionarySync } from '@/lib/i18n/dictionaries'
 import { pickText } from '@/lib/i18n/localize'
-import { getErrorCode } from '@/lib/api-error'
+import { isDbConnectionError, isDbSchemaError } from '@/lib/api-error'
 
 export const revalidate = 300
 
@@ -89,9 +89,8 @@ export default async function ChallengesListingPage({
   } catch (err: unknown) {
     console.error('Challenges listing error:', err)
     dbError = true
-    const code = getErrorCode(err)
-    if (code === 'P1001') errorMessage = dict.challenges.errNoConn
-    else if (code === 'P2021') errorMessage = dict.challenges.errNoTable
+    if (isDbConnectionError(err)) errorMessage = dict.challenges.errNoConn
+    else if (isDbSchemaError(err)) errorMessage = dict.challenges.errNoTable
     else errorMessage = dict.challenges.errGeneric
   }
 

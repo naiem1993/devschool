@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(process.env.VERCEL ? {} : { output: "standalone" }),
 
   // "আমি Next.js" — এই তথ্য বাইরে দেখাবে না
   poweredByHeader: false,

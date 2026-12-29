@@ -75,12 +75,52 @@ function createMockPrisma(): PrismaClient {
   return proxyClient
 }
 
+function normalizeDatabaseUrl(raw: string | undefined): string | undefined {
+  if (!raw) return undefined
+  let url = raw.trim()
+  if (
+    (url.startsWith('"') && url.endsWith('"')) ||
+    (url.startsWith("'") && url.endsWith("'"))
+  ) {
+    url = url.slice(1, -1).trim()
+  }
+  if (!url) return undefined
+
+  try {
+    const parsed = new URL(url)
+    const isPooler =
+      parsed.port === '6543' || parsed.hostname.includes('pooler.supabase.com')
+    if (isPooler && !parsed.searchParams.has('pgbouncer')) {
+      parsed.searchParams.set('pgbouncer', 'true')
+    }
+    if (process.env.VERCEL && !parsed.searchParams.has('connection_limit')) {
+      parsed.searchParams.set('connection_limit', '2')
+    }
+    return parsed.toString()
+  } catch {
+    if (
+      (url.includes(':6543') || url.includes('pooler.supabase.com')) &&
+      !url.includes('pgbouncer=')
+    ) {
+      url += (url.includes('?') ? '&' : '?') + 'pgbouncer=true'
+    }
+    return url
+  }
+}
+
 function initPrisma(): PrismaClient {
-  if (!process.env.DATABASE_URL) {
+  const databaseUrl = normalizeDatabaseUrl(process.env.DATABASE_URL)
+  if (!databaseUrl) {
     return createMockPrisma()
   }
   try {
-    return new PrismaClient()
+    return new PrismaClient({
+      datasources: {
+        db: {
+          url: databaseUrl,
+        },
+      },
+    })
   } catch {
     return createMockPrisma()
   }
@@ -88,6 +128,6 @@ function initPrisma(): PrismaClient {
 
 export const prisma = globalForPrisma.prisma || initPrisma()
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+globalForPrisma.prisma = prisma
 
 export default prisma

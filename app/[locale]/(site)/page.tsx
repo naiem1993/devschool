@@ -13,7 +13,7 @@ import { pickText } from '@/lib/i18n/localize';
 import { localeHref } from '@/lib/i18n/link';
 import type { ReviewItem } from '@/components/HomeExtras';
 import type { Tutorial as TutorialCard } from '@/components/LoadMoreTutorials';
-import { getErrorCode } from '@/lib/api-error';
+import { isDbConnectionError, isDbSchemaError } from '@/lib/api-error';
 
 // ISR: ৫ মিনিট cache। Home-এ কোনো user-specific data নেই (শুধু public published tutorials),
 // তাই static-safe। প্রতিটা request-এ DB hit হবে না → multi-x fast।
@@ -210,10 +210,9 @@ export default async function HomePage({
     console.error('Database error:', error);
     dbError = true;
 
-    const code = getErrorCode(error);
-    if (code === 'P1001') {
+    if (isDbConnectionError(error)) {
       errorMessage = dict.home.errNoConn;
-    } else if (code === 'P2021') {
+    } else if (isDbSchemaError(error)) {
       errorMessage = dict.home.errNoTable;
     } else {
       errorMessage = dict.home.errUnknown;
