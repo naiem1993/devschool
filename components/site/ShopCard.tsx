@@ -52,9 +52,15 @@ export default function ShopCard({
                 className='w-full flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:bg-white dark:hover:bg-white/[0.04] hover:border-slate-300 dark:hover:border-white/10 transition-all group'
               >
                 <div className='w-9 h-9 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] flex items-center justify-center text-base shrink-0'>
-                  {p.imageUrl ? (
+                  {p.imageUrl && (/^https?:\/\//i.test(p.imageUrl) || p.imageUrl.startsWith('/')) ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.imageUrl} alt={title} className='w-full h-full object-contain rounded-lg' />
+                    <img
+                      src={p.imageUrl}
+                      alt={title}
+                      loading='lazy'
+                      decoding='async'
+                      className='w-full h-full object-contain rounded-lg'
+                    />
                   ) : (
                     '🛍️'
                   )}

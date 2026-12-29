@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { idParamSchema } from '@/lib/validators'
+import { getClientIp, rateLimit } from '@/lib/auth'
 
 /** Client-submitted quiz answer. */
 type AnswerInput = {
@@ -79,16 +80,29 @@ export async function POST(
     )
   }
   
+  const ip = getClientIp(request)
+  const rl = rateLimit(`quiz-submit:${ip}`, 30, 60_000)
+  if (!rl.ok) {
+    return NextResponse.json({ error: 'too many requests' }, { status: 429 })
+  }
+
   try {
     const body = await request.json()
     
-    // ─── Validate answers format ─────────────────────────────────────────────
-    if (!body.answers || !Array.isArray(body.answers)) {
+    // ─── Validate answers format & cap array size ───────────────────────────
+    if (!body.answers || !Array.isArray(body.answers) || body.answers.length > 100) {
       return NextResponse.json(
         { error: 'উত্তর প্রদান করুন' },
         { status: 400 }
       )
     }
+    const safeAnswers: AnswerInput[] = body.answers.filter(
+      (a: unknown): a is AnswerInput =>
+        typeof a === 'object' &&
+        a !== null &&
+        typeof (a as Record<string, unknown>).questionId === 'string' &&
+        typeof (a as Record<string, unknown>).optionId === 'string'
+    )
     
     // ─── Fetch questions with correct answers (server-side only) ─────────────
     const questions = await prisma.quizQuestion.findMany({
@@ -107,7 +121,7 @@ export async function POST(
     // ─── Calculate score ─────────────────────────────────────────────────────
     let score = 0
     const results = questions.map((q) => {
-      const userAnswer = body.answers.find((a: AnswerInput) => a.questionId === q.id)
+      const userAnswer = safeAnswers.find((a) => a.questionId === q.id)
       const correctOption = q.options.find((o) => o.isCorrect)
       const isCorrect = userAnswer?.optionId === correctOption?.id
       

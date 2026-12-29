@@ -13,6 +13,9 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
+  if (!id || id.length > 100) {
+    return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  }
 
   try {
     const img = await prisma.sponsorImage.findUnique({

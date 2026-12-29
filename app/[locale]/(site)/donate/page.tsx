@@ -11,7 +11,7 @@ import SupportTabs from '@/components/site/SupportTabs'
 import type { AffiliateItem } from '@/components/site/AffiliateGrid'
 import type { ShopCategory } from '@/components/site/ShopView'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 60
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params

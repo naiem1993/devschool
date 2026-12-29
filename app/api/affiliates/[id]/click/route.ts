@@ -1,14 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { getClientIp, rateLimit } from '@/lib/auth'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/**
- * GET /api/affiliates/[id]/click
- * Public click tracker — click বাড়িয়ে original affiliate URL-এ 302 redirect।
- * Counter fail হলেও redirect কাজ করবে (fire-and-forget)।
- */
 function isSafeHttpUrl(raw: string): boolean {
   try {
     const u = new URL(raw)
@@ -23,6 +19,9 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params
+  if (!id || id.length > 100) {
+    return NextResponse.redirect(new URL('/', req.url), 302)
+  }
 
   try {
     const link = await prisma.affiliateLink.findUnique({
@@ -34,10 +33,13 @@ export async function GET(
       return NextResponse.redirect(new URL('/', req.url), 302)
     }
 
-    // Await click counter before returning redirect so serverless runtimes don't drop it
-    await prisma.affiliateLink
-      .update({ where: { id }, data: { clicks: { increment: 1 } } })
-      .catch(() => {})
+    const ip = getClientIp(req)
+    const rl = rateLimit(`affiliate:clk:${ip}:${id}`, 10, 60_000)
+    if (rl.ok) {
+      await prisma.affiliateLink
+        .update({ where: { id }, data: { clicks: { increment: 1 } } })
+        .catch(() => {})
+    }
 
     return NextResponse.redirect(link.url, 302)
   } catch {
