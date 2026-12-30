@@ -358,4 +358,131 @@ Write **5 lessons per batch** (`content/js-w3/batch-XX.ts`), keeping `home` and 
 - **JS Batch 9 (Lessons 41–45):** `callbacks`, `promises`, `async-await`, `dom-intro`, `dom-selectors` — written in `content/js-w3/batch-09.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b6-10.ts` (completes `js-modern` at #43 and opens `js-dom` at #44!).
 - **JS Batch 10 (Lessons 46–50 — Course Complete!):** `dom-html-css`, `dom-events`, `fetch-api`, `local-storage`, `todo-project` (single-page capstone) — written in `content/js-w3/batch-10.ts` with matching Exercises & Code Challenges for 46–49 in `content/js-w3/practice-b6-10.ts`. All 50 W3Schools-ordered JavaScript chapters across 4 groups are now 100% complete.
 
+---
+
+## 9. Master Modern Course Roadmap (W3Schools-Style, Easy & Connected)
+
+1. **Web Core (100% Done):**
+   - [x] `html` — HTML5 (59 chapters)
+   - [x] `css` — CSS3 (52 chapters)
+   - [x] `javascript` — JavaScript (50 chapters)
+2. **Modern JS Ecosystem (Next):**
+   - [x] `typescript` — TypeScript (30 chapters, 6 batches — 100% Done!) — safe modern JS foundation
+   - [ ] `react` — React (~35–40 chapters) — modern UI with Hooks, State, Forms & Capstone
+   - [ ] `tailwind` — Tailwind CSS (~20 chapters) — modern replacement for Bootstrap
+   - [ ] `nodejs` — Node.js & Express (~30 chapters) — backend JS, REST APIs, Auth basics
+   - [ ] `nextjs` — Next.js (~25 chapters) — full-stack React + Node apps
+3. **Database, Multi-Purpose & Tools:**
+   - [ ] `sql` — SQL & PostgreSQL (~30 chapters) — relational database mastery
+   - [ ] `python` — Python (~40–45 chapters) — beginner-friendly general & backend language
+   - [ ] `git` — Git & GitHub (~15 chapters) — real-world workflow & deployment
+
+---
+
+## 10. Modern W3Schools TypeScript Serial Checklist (`slug: 'typescript'`)
+
+Write **5 lessons per batch** (`content/ts-w3/batch-XX.ts`), keeping `home` and `expense-tracker-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Static `.ts` code blocks render cleanly alongside runnable `js` TryIt sandboxes. Sync live via **`Sync TS`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-ts`).
+
+### Group 1: TypeScript Basics (`ts-basics`) — 10 lessons
+- [x] **01.** `home` — TypeScript Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — TS Introduction *(Batch 1)*
+- [x] **03.** `get-started` — TS Get Started *(Batch 1)*
+- [x] **04.** `simple-types` — TS Simple Types *(Batch 1)*
+- [x] **05.** `special-types` — TS Special Types *(Batch 1)*
+- [x] **06.** `arrays` — TS Arrays *(Batch 2)*
+- [x] **07.** `tuples` — TS Tuples *(Batch 2)*
+- [x] **08.** `object-types` — TS Object Types *(Batch 2)*
+- [x] **09.** `enums` — TS Enums *(Batch 2)*
+- [x] **10.** `aliases-interfaces` — TS Aliases & Interfaces *(Batch 2)*
+
+### Group 2: Functions, Unions & Narrowing (`ts-core`) — 10 lessons
+- [x] **11.** `union-types` — TS Union Types *(Batch 3)*
+- [x] **12.** `literal-types` — TS Literal Types *(Batch 3)*
+- [x] **13.** `functions` — TS Functions *(Batch 3)*
+- [x] **14.** `casting` — TS Casting *(Batch 3)*
+- [x] **15.** `classes` — TS Classes *(Batch 3)*
+- [x] **16.** `type-narrowing` — TS Type Narrowing *(Batch 4)*
+- [x] **17.** `type-guards` — TS Custom Type Guards *(Batch 4)*
+- [x] **18.** `discriminated-unions` — TS Discriminated Unions *(Batch 4)*
+- [x] **19.** `null-safety` — TS Null & Undefined Safety *(Batch 4)*
+- [x] **20.** `keyof-typeof` — TS `keyof` & `typeof` *(Batch 4)*
+
+### Group 3: Generics & Utility Types (`ts-generics`) — 5 lessons
+- [x] **21.** `generics` — TS Generics *(Batch 5)*
+- [x] **22.** `generic-constraints` — TS Generic Constraints *(Batch 5)*
+- [x] **23.** `utility-types-1` — TS Utility Types I *(Batch 5)*
+- [x] **24.** `utility-types-2` — TS Utility Types II *(Batch 5)*
+- [x] **25.** `modules-tsconfig` — TS Modules & `tsconfig.json` *(Batch 5)*
+
+### Group 4: Real-World TS & Project (`ts-real-world`) — 5 lessons
+- [x] **26.** `async-fetch` — TS Async & Fetch API *(Batch 6)*
+- [x] **27.** `dom-events` — TS DOM & Events *(Batch 6)*
+- [x] **28.** `error-handling` — TS Error Handling *(Batch 6)*
+- [x] **29.** `best-practices` — TS Best Practices *(Batch 6)*
+- [x] **30.** `expense-tracker-project` — TS Expense Tracker Project *(Batch 6 — single-page capstone)*
+
+### TS Batch Log
+- **TS Batch 1 (Lessons 01–05):** `home` (single-page), `introduction`, `get-started`, `simple-types`, `special-types` — written in `content/ts-w3/batch-01.ts` with Exercises & Code Challenges in `content/ts-w3/practice-b1-03.ts`, wired via `lib/seed/sync-ts-w3.ts`, `/api/admin/tutorials/sync-ts`, and `SyncTsW3Button.tsx`.
+- **TS Batch 2 (Lessons 06–10 — completes `ts-basics`!):** `arrays`, `tuples`, `object-types`, `enums`, `aliases-interfaces` — written in `content/ts-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/ts-w3/practice-b1-03.ts`.
+- **TS Batch 3 (Lessons 11–15 — opens `ts-core`!):** `union-types`, `literal-types`, `functions`, `casting`, `classes` — written in `content/ts-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/ts-w3/practice-b1-03.ts`.
+- **TS Batch 4 (Lessons 16–20 — completes `ts-core`!):** `type-narrowing`, `type-guards`, `discriminated-unions`, `null-safety`, `keyof-typeof` — written in `content/ts-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/ts-w3/practice-b4-06.ts`.
+- **TS Batch 5 (Lessons 21–25 — completes `ts-generics`!):** `generics`, `generic-constraints`, `utility-types-1`, `utility-types-2`, `modules-tsconfig` — written in `content/ts-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/ts-w3/practice-b4-06.ts`.
+- **TS Batch 6 (Lessons 26–30 — Course Complete!):** `async-fetch`, `dom-events`, `error-handling`, `best-practices`, `expense-tracker-project` (single-page capstone) — written in `content/ts-w3/batch-06.ts` with matching Exercises & Code Challenges for 26–29 in `content/ts-w3/practice-b4-06.ts`. All 30 modern W3Schools-ordered TypeScript chapters across 4 groups are now 100% complete.
+
+---
+
+## 11. Modern W3Schools React Serial Checklist (`slug: 'react'`)
+
+Write **5 lessons per batch** (`content/react-w3/batch-XX.ts`), keeping `home` and `task-board-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Static `tsx` code blocks render cleanly alongside runnable `js`/`html` TryIt sandboxes (never call `window.alert()`). Sync live via **`Sync React`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-react`).
+
+### Group 1: React Fundamentals (`react-basics`) — 10 lessons
+- [x] **01.** `home` — React Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — React Introduction *(Batch 1)*
+- [x] **03.** `get-started` — React Get Started (Vite) *(Batch 1)*
+- [x] **04.** `jsx` — React JSX *(Batch 1)*
+- [x] **05.** `components` — React Components *(Batch 1)*
+- [x] **06.** `props` — React Props *(Batch 2)*
+- [x] **07.** `conditionals` — React Conditional Rendering *(Batch 2)*
+- [x] **08.** `lists-keys` — React Lists & Keys *(Batch 2)*
+- [x] **09.** `events` — React Events *(Batch 2)*
+- [x] **10.** `styling` — React Styling *(Batch 2)*
+
+### Group 2: State, Forms & Effects (`react-state`) — 10 lessons
+- [x] **11.** `use-state` — React `useState` Hook *(Batch 3)*
+- [x] **12.** `state-updates` — State Batching & Immutability *(Batch 3)*
+- [x] **13.** `forms` — React Forms & Controlled Inputs *(Batch 3)*
+- [x] **14.** `lifting-state` — Lifting State Up *(Batch 3)*
+- [x] **15.** `use-effect` — React `useEffect` Hook *(Batch 3)*
+- [x] **16.** `effect-cleanup` — Effect Dependencies & Cleanup *(Batch 4)*
+- [x] **17.** `data-fetching` — Fetching Data & Loading States *(Batch 4)*
+- [x] **18.** `use-ref` — React `useRef` Hook *(Batch 4)*
+- [x] **19.** `use-context` — React `useContext` *(Batch 4)*
+- [x] **20.** `use-reducer` — React `useReducer` Hook *(Batch 4)*
+
+### Group 3: Hooks, Performance & Routing (`react-advanced`) — 10 lessons
+- [x] **21.** `custom-hooks` — Custom Hooks *(Batch 5)*
+- [x] **22.** `rules-of-hooks` — Rules of Hooks *(Batch 5)*
+- [x] **23.** `composition-children` — Composition & `children` *(Batch 5)*
+- [x] **24.** `use-memo` — React `useMemo` *(Batch 5)*
+- [x] **25.** `use-callback` — React `useCallback` & `React.memo` *(Batch 5)*
+- [ ] **26.** `react-router-basics` — React Router Basics *(Batch 6)*
+- [ ] **27.** `dynamic-routes` — Dynamic Routes & `useParams` *(Batch 6)*
+- [ ] **28.** `navigation-layouts` — Nested Layouts & `Outlet` *(Batch 6)*
+- [ ] **29.** `error-boundaries` — Error Boundaries & Fallbacks *(Batch 6)*
+- [ ] **30.** `react-19-features` — Modern React 19 Features *(Batch 6)*
+
+### Group 4: TypeScript, Patterns & Project (`react-real-world`) — 5 lessons
+- [ ] **31.** `react-typescript` — React with TypeScript *(Batch 7)*
+- [ ] **32.** `state-architecture` — State Architecture *(Batch 7)*
+- [ ] **33.** `testing-basics` — Testing Components Basics *(Batch 7)*
+- [ ] **34.** `best-practices` — React Best Practices *(Batch 7)*
+- [ ] **35.** `task-board-project` — React Task Board Project *(Batch 7 — single-page capstone)*
+
+### React Batch Log
+- **React Batch 1 (Lessons 01–05):** `home` (single-page), `introduction`, `get-started`, `jsx`, `components` — written in `content/react-w3/batch-01.ts` with Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`, wired via `lib/seed/sync-react-w3.ts`, `/api/admin/tutorials/sync-react`, and `SyncReactW3Button.tsx`.
+- **React Batch 2 (Lessons 06–10 — completes `react-basics`!):** `props`, `conditionals`, `lists-keys`, `events`, `styling` — written in `content/react-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`.
+- **React Batch 3 (Lessons 11–15 — opens `react-state`!):** `use-state`, `state-updates`, `forms`, `lifting-state`, `use-effect` — written in `content/react-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`.
+- **React Batch 4 (Lessons 16–20 — completes `react-state`!):** `effect-cleanup`, `data-fetching`, `use-ref`, `use-context`, `use-reducer` — written in `content/react-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`.
+- **React Batch 5 (Lessons 21–25 — opens `react-advanced`!):** `custom-hooks`, `rules-of-hooks`, `composition-children`, `use-memo`, `use-callback` — written in `content/react-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b5-07.ts`.
+
 
