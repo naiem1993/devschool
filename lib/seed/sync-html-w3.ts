@@ -45,16 +45,24 @@ async function runInChunks<T, R>(
 export async function syncHtmlW3Course(options?: {
   clean?: boolean
   slugs?: string[]
+  offset?: number
+  limit?: number
 }): Promise<SyncHtmlW3Result> {
   const clean = Boolean(options?.clean)
   const filterSlugs = (options?.slugs ?? [])
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean)
 
-  const targetChapters =
+  let targetChapters =
     filterSlugs.length > 0
       ? HTML_CHAPTERS.filter((c) => filterSlugs.includes(c.slug.toLowerCase()))
       : HTML_CHAPTERS
+
+  if (typeof options?.offset === 'number' || typeof options?.limit === 'number') {
+    const start = Math.max(0, options?.offset ?? 0)
+    const end = typeof options?.limit === 'number' ? start + Math.max(1, options.limit) : undefined
+    targetChapters = targetChapters.slice(start, end)
+  }
 
   if (targetChapters.length === 0) {
     throw new Error(`No matching HTML chapter slugs found: ${filterSlugs.join(', ')}`)
@@ -126,7 +134,7 @@ export async function syncHtmlW3Course(options?: {
   }
 
   // 3. Upsert each Chapter, its sub-lessons (if nested), and quizzes in concurrent chunks
-  const perChapterResults = await runInChunks(targetChapters, 6, async (ch) => {
+  const perChapterResults = await runInChunks(targetChapters, 4, async (ch) => {
     const groupId = groupIdByKey.get(ch.groupKey) ?? null
     const subLessons = getChapterSubLessons(ch)
     const isSinglePage = subLessons.length === 0

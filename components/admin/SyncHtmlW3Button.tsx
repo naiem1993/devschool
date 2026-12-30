@@ -18,6 +18,7 @@ export default function SyncHtmlW3Button({ totalCount }: { totalCount: number })
   const [open, setOpen] = useState(false)
   const [clean, setClean] = useState(true)
   const [busy, setBusy] = useState(false)
+  const [progress, setProgress] = useState<string | null>(null)
   const [pinOpen, setPinOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<SyncResult | null>(null)
@@ -25,32 +26,55 @@ export default function SyncHtmlW3Button({ totalCount }: { totalCount: number })
   const runSync = async (pinToken?: string) => {
     setBusy(true)
     setError(null)
+    setProgress(null)
     try {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' }
       if (pinToken) headers['x-pin-token'] = pinToken
 
-      const res = await fetch('/api/admin/tutorials/sync-html', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ clean }),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) {
-        setError(data.error || 'Sync failed')
-        return
+      const batchSize = 15
+      const totalBatches = Math.max(1, Math.ceil(totalCount / batchSize))
+      const combined: SyncResult = {
+        groupsCount: 0,
+        chaptersCount: 0,
+        lessonsCount: 0,
+        quizzesCount: 0,
+        removedChaptersCount: 0,
+        removedGroupsCount: 0,
       }
-      setResult({
-        groupsCount: data.groupsCount ?? 0,
-        chaptersCount: data.chaptersCount ?? 0,
-        lessonsCount: data.lessonsCount ?? 0,
-        quizzesCount: data.quizzesCount ?? 0,
-        removedChaptersCount: data.removedChaptersCount ?? 0,
-        removedGroupsCount: data.removedGroupsCount ?? 0,
-      })
+
+      for (let b = 0; b < totalBatches; b++) {
+        setProgress(`Syncing ${b + 1}/${totalBatches}...`)
+        const isFirst = b === 0
+        const isLast = b === totalBatches - 1
+        const res = await fetch('/api/admin/tutorials/sync-html', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            clean: isFirst ? clean : false,
+            offset: b * batchSize,
+            limit: batchSize,
+            revalidate: isLast,
+          }),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) {
+          setError(data.error || 'Sync failed')
+          return
+        }
+        combined.groupsCount = data.groupsCount ?? combined.groupsCount
+        combined.chaptersCount += data.chaptersCount ?? 0
+        combined.lessonsCount += data.lessonsCount ?? 0
+        combined.quizzesCount += data.quizzesCount ?? 0
+        combined.removedChaptersCount += data.removedChaptersCount ?? 0
+        combined.removedGroupsCount += data.removedGroupsCount ?? 0
+      }
+
+      setResult(combined)
       router.refresh()
     } catch {
       setError('Network error')
     } finally {
+      setProgress(null)
       setBusy(false)
     }
   }
@@ -153,7 +177,7 @@ export default function SyncHtmlW3Button({ totalCount }: { totalCount: number })
                 disabled={busy}
                 className='px-4 py-2 rounded-lg text-xs font-bold bg-[#22C55E] text-[#050806] hover:bg-[#4ADE80] disabled:opacity-50 transition-colors'
               >
-                {busy ? 'Syncing...' : clean ? 'Verify PIN & Sync' : 'Sync Now'}
+                {busy ? (progress || 'Syncing...') : clean ? 'Verify PIN & Sync' : 'Sync Now'}
               </button>
             </div>
           </div>

@@ -705,7 +705,7 @@ Wide tables break phone layouts fast. Wrapping your table in \`<div style="overf
 [[/warn]]
 
 [[tip]]
-Ever wondered how navbars are built? Almost every menu bar you see is a \`<ul>\` styled with CSS \`list-style: none;\` and \`display: flex;\`—keeping it clean for screen readers while looking sleek on screen.
+Underneath almost every sleek website navbar sits a simple \`<ul>\` styled with CSS \`list-style: none;\` and \`display: flex;\`—keeping navigation accessible for screen readers while looking crisp on screen.
 [[/tip]]
 
 ## Quick check

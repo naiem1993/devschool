@@ -48,6 +48,25 @@ function shuffle<T>(arr: T[]): T[] {
   return a
 }
 
+// Render backtick inline code cleanly inside quiz questions, options & explanations
+function renderInlineCode(text: string): React.ReactNode {
+  if (!text.includes('`')) return text
+  const parts = text.split(/(`[^`]+`)/g)
+  return parts.map((part, idx) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-emerald-500/15 text-[#15803d] dark:text-[#4ADE80] font-mono text-[0.9em]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      )
+    }
+    return part
+  })
+}
+
 // ============================================================
 export default function QuizWidget({ lessonId, questions }: Props) {
   const dict = useDict()
@@ -302,7 +321,7 @@ export default function QuizWidget({ lessonId, questions }: Props) {
         {phase !== 'complete' && (
           <>
             <p className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-5">
-              {q.question}
+              {renderInlineCode(q.question)}
             </p>
 
             <ul className="space-y-2.5">
@@ -335,7 +354,7 @@ export default function QuizWidget({ lessonId, questions }: Props) {
                         {String.fromCharCode(65 + idx)}
                       </span>
                       <span className="text-sm sm:text-[15px] leading-relaxed">
-                        {opt.text}
+                        {renderInlineCode(opt.text)}
                       </span>
                     </button>
                   </li>
@@ -368,13 +387,13 @@ export default function QuizWidget({ lessonId, questions }: Props) {
                 {!isCorrect && correctOptionId && (
                   <p className="text-xs text-slate-600 dark:text-slate-300">
                     <span className="font-semibold">{t.correctAnswerWas} </span>
-                    {q.options.find((o) => o.id === correctOptionId)?.text}
+                    {renderInlineCode(q.options.find((o) => o.id === correctOptionId)?.text || '')}
                   </p>
                 )}
                 {explanation && (
                   <p className="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                     <span className="font-semibold">{t.explanationLabel} </span>
-                    {explanation}
+                    {renderInlineCode(explanation)}
                   </p>
                 )}
               </div>
@@ -432,18 +451,18 @@ export default function QuizWidget({ lessonId, questions }: Props) {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-slate-800 dark:text-slate-100">
-                            {i + 1}. {qq.question}
+                            {i + 1}. {renderInlineCode(qq.question)}
                           </p>
                           {userText && (
                             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                               <span className="font-semibold">{t.yourAnswer} </span>
-                              <span className={ok ? '' : 'line-through'}>{userText}</span>
+                              <span className={ok ? '' : 'line-through'}>{renderInlineCode(userText)}</span>
                             </p>
                           )}
                           {!ok && correctText && (
                             <p className="mt-1 text-xs text-emerald-600 dark:text-emerald-400">
                               <span className="font-semibold">{t.correctAnswerWas} </span>
-                              {correctText}
+                              {renderInlineCode(correctText)}
                             </p>
                           )}
                         </div>

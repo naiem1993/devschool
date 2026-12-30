@@ -11,7 +11,8 @@ import {
   chapterTargetUrl,
   lessonUrl,
 } from '@/lib/tutorial-types'
-import { useDict } from '@/lib/i18n/I18nProvider'
+import { useDict, useLocale } from '@/lib/i18n/I18nProvider'
+import { localeHref } from '@/lib/i18n/link'
 
 function DropdownTriangle({ expanded }: { expanded: boolean }) {
   return (
@@ -39,6 +40,7 @@ export default function LessonSidebar({
   active: SidebarActive
 }) {
   const dict = useDict()
+  const locale = useLocale()
   const [open, setOpen] = useState(false)
   const asideRef = useRef<HTMLElement | null>(null)
 
@@ -168,7 +170,7 @@ export default function LessonSidebar({
               const isActiveChapter = activeChapterSlug === ch.slug
               const hasLessons = ch.lessons.length > 0
               const isExpanded = expanded.has(ch.id)
-              const chapterUrl = chapterTargetUrl(tutorialSlug, ch)
+              const chapterUrl = localeHref(locale, chapterTargetUrl(tutorialSlug, ch))
 
               return (
                 <li
@@ -233,7 +235,7 @@ export default function LessonSidebar({
                             isActiveChapter &&
                             (activeLessonSlug === lesson.slug ||
                               (activeLessonSlug === null && isFirstLesson(ch, lesson)))
-                          const href = lessonUrl(tutorialSlug, ch, lesson)
+                          const href = localeHref(locale, lessonUrl(tutorialSlug, ch, lesson))
                           return (
                             <li key={lesson.id}>
                               <Link

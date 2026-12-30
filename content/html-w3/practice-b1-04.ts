@@ -118,7 +118,7 @@ export const PRACTICE_B1_04: Record<string, HtmlPracticeDef> = {
 <br><br>
 
 <!-- ৩. ছবির জন্য alt বর্ণনা যোগ করো -->
-<button type="button" onclick="alert('ঠিক আছে!')">চেক করো</button>`,
+<img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36'%3E%3Crect width='120' height='36' rx='6' fill='%23052e16'/%3E%3Ctext x='14' y='23' fill='%234ADE80' font-family='sans-serif' font-size='14' font-weight='bold'%3EDevSchool%3C/text%3E%3C/svg%3E" width="120" height="36">`,
       solutionCode: `<h1>আমার পছন্দের সাইট</h1>
 
 <p>বিস্তারিত জানতে নিচের লিংকে ক্লিক করো:</p>
@@ -127,7 +127,7 @@ export const PRACTICE_B1_04: Record<string, HtmlPracticeDef> = {
 
 <br><br>
 
-<button type="button" onclick="alert('দারুণ হয়েছে!')">চেক করো</button>`,
+<img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36'%3E%3Crect width='120' height='36' rx='6' fill='%23052e16'/%3E%3Ctext x='14' y='23' fill='%234ADE80' font-family='sans-serif' font-size='14' font-weight='bold'%3EDevSchool%3C/text%3E%3C/svg%3E" alt="DevSchool লোগো" width="120" height="36">`,
       quizzes: [
         {
           orderIndex: 1,

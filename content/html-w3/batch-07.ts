@@ -512,7 +512,7 @@ Use \`&nbsp;\` (*non-breaking space*) strictly when two tokens belong glued toge
 [[/warn]]
 
 [[tip]]
-Need accents over letters (like **é** or **ñ**)? Both named entities (\`&eacute;\`) and UTF-8 pasted characters work seamlessly when \`<meta charset="UTF-8">\` is present.
+Need accents over letters (like **é** or **ñ**)? Both named entities (\`&eacute;\`) and pasted UTF-8 characters render reliably whenever \`<meta charset="UTF-8">\` is present.
 [[/tip]]
 
 ## Quick check

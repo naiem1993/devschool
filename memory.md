@@ -162,29 +162,29 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 
 ### Group 2: HTML Forms (`html-forms`) — 6 lessons
 - [x] **40.** `forms` — HTML Forms *(Batch 8)*
-- [ ] **41.** `form-attributes` — HTML Form Attributes *(Batch 9)*
-- [ ] **42.** `form-elements` — HTML Form Elements *(Batch 9)*
-- [ ] **43.** `input-types` — HTML Input Types *(Batch 9)*
-- [ ] **44.** `input-attributes` — HTML Input Attributes *(Batch 9)*
-- [ ] **45.** `input-form-attributes` — HTML Input Form Attributes *(Batch 9)*
+- [x] **41.** `form-attributes` — HTML Form Attributes *(Batch 9)*
+- [x] **42.** `form-elements` — HTML Form Elements *(Batch 9)*
+- [x] **43.** `input-types` — HTML Input Types *(Batch 9)*
+- [x] **44.** `input-attributes` — HTML Input Attributes *(Batch 9)*
+- [x] **45.** `input-form-attributes` — HTML Input Form Attributes *(Batch 9)*
 
 ### Group 3: HTML Graphics (`html-graphics`) — 2 lessons
-- [ ] **46.** `canvas` — HTML Canvas *(Batch 10)*
-- [ ] **47.** `svg` — HTML SVG *(Batch 10)*
+- [x] **46.** `canvas` — HTML Canvas *(Batch 10)*
+- [x] **47.** `svg` — HTML SVG *(Batch 10)*
 
 ### Group 4: HTML Media (`html-media`) — 5 lessons
-- [ ] **48.** `media` — HTML Media *(Batch 10)*
-- [ ] **49.** `video` — HTML Video *(Batch 10)*
-- [ ] **50.** `audio` — HTML Audio *(Batch 10)*
-- [ ] **51.** `plug-ins` — HTML Plug-ins *(Batch 11)*
-- [ ] **52.** `youtube` — HTML YouTube *(Batch 11)*
+- [x] **48.** `media` — HTML Media *(Batch 10)*
+- [x] **49.** `video` — HTML Video *(Batch 10)*
+- [x] **50.** `audio` — HTML Audio *(Batch 10)*
+- [x] **51.** `plug-ins` — HTML Plug-ins *(Batch 11)*
+- [x] **52.** `youtube` — HTML YouTube *(Batch 11)*
 
 ### Group 5: HTML APIs (`html-apis`) — 5 lessons *(Batch 11–12)*
-- [ ] **53.** `geolocation` — HTML Geolocation *(Batch 11)*
-- [ ] **54.** `drag-and-drop` — HTML Drag/Drop *(Batch 11)*
-- [ ] **55.** `web-storage` — HTML Web Storage *(Batch 11)*
-- [ ] **56.** `web-workers` — HTML Web Workers *(Batch 12)*
-- [ ] **57.** `sse` — HTML SSE *(Batch 12)*
+- [x] **53.** `geolocation` — HTML Geolocation *(Batch 11)*
+- [x] **54.** `drag-and-drop` — HTML Drag/Drop *(Batch 11)*
+- [x] **55.** `web-storage` — HTML Web Storage *(Batch 11)*
+- [x] **56.** `web-workers` — HTML Web Workers *(Batch 12)*
+- [x] **57.** `sse` — HTML SSE *(Batch 12)*
 
 ---
 
@@ -198,3 +198,80 @@ Write **5 lessons per batch**. Mark `[x]` as each batch is finished.
 - **Batch 7 (Lessons 31–35):** `computercode`, `semantics`, `style-guide`, `entities`, `symbols` — written in `content/html-w3/batch-07.ts`.
 - **W3Schools Sidebar & Practice Upgrade (Lessons 01–35):** Added `project-1` & `project-2` (`content/html-w3/projects.ts`), nested `Topic / Exercises / Code Challenge` sub-lessons (`content/html-w3/practice-b1-04.ts`, `practice-b5-07.ts`, `sublessons.ts`), `[[solution]]` toggle marker, and W3Schools-style dropdown sidebar + mobile drawer positioning (`LessonSidebar.tsx`, `LanguageTabs.tsx`).
 - **Batch 8 (Lessons 36–40):** `emojis`, `charsets`, `url-encode`, `vs-xhtml`, `forms` — written in `content/html-w3/batch-08.ts` with Exercises & Code Challenges in `content/html-w3/practice-b8-12.ts` (+ `allow-forms` enabled in `TryIt` sandbox).
+- **Batch 9 (Lessons 41–45):** `form-attributes`, `form-elements`, `input-types`, `input-attributes`, `input-form-attributes` — written in `content/html-w3/batch-09.ts` with matching Exercises & Code Challenges in `content/html-w3/practice-b8-12.ts` (+ fixed missing `localeHref` on `LessonSidebar.tsx` links).
+- **Batch 10 (Lessons 46–50):** `canvas`, `svg`, `media`, `video`, `audio` — written in `content/html-w3/batch-10.ts` with matching Exercises & Code Challenges in `content/html-w3/practice-b8-12.ts`.
+- **Batch 11 (Lessons 51–55):** `plug-ins`, `youtube`, `geolocation`, `drag-and-drop`, `web-storage` — written in `content/html-w3/batch-11.ts` with matching Exercises & Code Challenges in `content/html-w3/practice-b8-12.ts`.
+- **Batch 12 (Lessons 56–57 — Course Complete!):** `web-workers`, `sse` — written in `content/html-w3/batch-12.ts` with matching Exercises & Code Challenges in `content/html-w3/practice-b8-12.ts`. All 57 W3Schools HTML chapters (+ 2 bonus projects = 59 total chapters) are now 100% complete.
+
+---
+
+## 7. W3Schools CSS Serial Checklist (`slug: 'css'`)
+
+Write **5 lessons per batch** (`content/css-w3/batch-XX.ts`), keeping `home` (plus any bonus projects) single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync CSS`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-css`).
+
+### Group 1: CSS Tutorial (`css-tutorial`) — 27 lessons
+- [x] **01.** `home` — CSS Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — CSS Introduction *(Batch 1)*
+- [x] **03.** `syntax` — CSS Syntax *(Batch 1)*
+- [x] **04.** `selectors` — CSS Selectors *(Batch 1)*
+- [x] **05.** `how-to` — CSS How To *(Batch 1)*
+- [x] **06.** `comments` — CSS Comments *(Batch 2)*
+- [x] **07.** `colors` — CSS Colors *(Batch 2)*
+- [x] **08.** `backgrounds` — CSS Backgrounds *(Batch 2)*
+- [x] **09.** `borders` — CSS Borders *(Batch 2)*
+- [x] **10.** `margins` — CSS Margins *(Batch 2)*
+- [x] **11.** `padding` — CSS Padding *(Batch 3)*
+- [x] **12.** `height-width` — CSS Height/Width *(Batch 3)*
+- [x] **13.** `box-model` — CSS Box Model *(Batch 3)*
+- [x] **14.** `outline` — CSS Outline *(Batch 3)*
+- [x] **15.** `text` — CSS Text *(Batch 3)*
+- [x] **16.** `fonts` — CSS Fonts *(Batch 4)*
+- [x] **17.** `icons` — CSS Icons *(Batch 4)*
+- [x] **18.** `links` — CSS Links *(Batch 4)*
+- [x] **19.** `lists` — CSS Lists *(Batch 4)*
+- [x] **20.** `tables` — CSS Tables *(Batch 4)*
+- [ ] **21.** `display` — CSS Display *(Batch 5)*
+- [ ] **22.** `max-width` — CSS Max-width *(Batch 5)*
+- [ ] **23.** `position` — CSS Position *(Batch 5)*
+- [ ] **24.** `z-index` — CSS Z-index *(Batch 5)*
+- [ ] **25.** `overflow` — CSS Overflow *(Batch 5)*
+- [ ] **26.** `float` — CSS Float & Clear *(Batch 6)*
+- [ ] **27.** `inline-block` — CSS Inline-block *(Batch 6)*
+
+### Group 2: CSS Advanced (`css-advanced`) — 14 lessons
+- [ ] **28.** `align` — CSS Align *(Batch 6)*
+- [ ] **29.** `combinators` — CSS Combinators *(Batch 6)*
+- [ ] **30.** `pseudo-classes` — CSS Pseudo-classes *(Batch 6)*
+- [ ] **31.** `pseudo-elements` — CSS Pseudo-elements *(Batch 7)*
+- [ ] **32.** `opacity` — CSS Opacity *(Batch 7)*
+- [ ] **33.** `navbar` — CSS Navigation Bar *(Batch 7)*
+- [ ] **34.** `dropdowns` — CSS Dropdowns *(Batch 7)*
+- [ ] **35.** `forms` — CSS Forms *(Batch 7)*
+- [ ] **36.** `units` — CSS Units *(Batch 8)*
+- [ ] **37.** `specificity` — CSS Specificity *(Batch 8)*
+- [ ] **38.** `rounded-corners` — CSS Rounded Corners *(Batch 8)*
+- [ ] **39.** `gradients` — CSS Gradients *(Batch 8)*
+- [ ] **40.** `shadows` — CSS Shadows *(Batch 8)*
+- [ ] **41.** `transitions` — CSS Transitions *(Batch 9)*
+
+### Group 3: CSS Responsive & Flexbox (`css-responsive`) — 6 lessons
+- [ ] **42.** `animations` — CSS Animations *(Batch 9 — placed in css-advanced or end of advanced)*
+- [ ] **43.** `variables` — CSS Variables (`var()`) *(Batch 9)*
+- [ ] **44.** `box-sizing` — CSS Box Sizing *(Batch 9)*
+- [ ] **45.** `media-queries` — CSS Media Queries *(Batch 9)*
+- [ ] **46.** `flexbox` — CSS Flexbox *(Batch 10)*
+- [ ] **47.** `responsive-intro` — CSS RWD Viewport & Images *(Batch 10)*
+
+### Group 4: CSS Grid (`css-grid`) — 5 lessons
+- [ ] **48.** `grid-intro` — CSS Grid Intro *(Batch 10)*
+- [ ] **49.** `grid-container` — CSS Grid Container *(Batch 10)*
+- [ ] **50.** `grid-item` — CSS Grid Item *(Batch 10)*
+- [ ] **51.** `grid-areas` — CSS Grid Template Areas *(Batch 11)*
+- [ ] **52.** `grid-responsive` — CSS Responsive Grid Project *(Batch 11 — single-page capstone)*
+
+### CSS Batch Log
+- **CSS Batch 1 (Lessons 01–05):** `home`, `introduction`, `syntax`, `selectors`, `how-to` — written in `content/css-w3/batch-01.ts` with Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`, wired via `lib/seed/sync-css-w3.ts`, `/api/admin/tutorials/sync-css`, and `SyncCssW3Button.tsx`.
+- **CSS Batch 2 (Lessons 06–10):** `comments`, `colors`, `backgrounds`, `borders`, `margins` — written in `content/css-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`.
+- **CSS Batch 3 (Lessons 11–15):** `padding`, `height-width`, `box-model`, `outline`, `text` — written in `content/css-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`.
+- **CSS Batch 4 (Lessons 16–20):** `fonts`, `icons`, `links`, `lists`, `tables` — written in `content/css-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`.
+
