@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { DEFAULT_HERO_EN, type HeroContent } from '@/lib/hero-content'
-import { DEFAULT_FOOTER_EN, type FooterContent } from '@/lib/footer-content'
+import { DEFAULT_HERO_BN, DEFAULT_HERO_EN, type HeroContent } from '@/lib/hero-content'
+import { DEFAULT_FOOTER, DEFAULT_FOOTER_EN, type FooterContent } from '@/lib/footer-content'
 import type { ReviewsSettings } from '@/lib/reviews-content'
 import type { DonationSettings } from '@/lib/donation-content'
 import type { ShopSettings } from '@/lib/shop-content'
@@ -55,6 +55,35 @@ export default function SiteSettingsForm({
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [saved, setSaved] = useState(false)
+
+  const loadLatestDefaults = () => {
+    setHero(DEFAULT_HERO_BN)
+    setHeroEn(DEFAULT_HERO_EN)
+    setFooter((f) => {
+      const links = [...f.socialLinks]
+      const setLink = (platform: SocialPlatform, url: string) => {
+        const idx = links.findIndex((l) => l.platform === platform)
+        if (idx >= 0) links[idx] = { ...links[idx], url }
+        else links.push({ platform, url })
+      }
+      setLink('facebook', 'https://facebook.com/DevSchool.dev')
+      setLink('youtube', 'https://youtube.com/@DevSchool-dev')
+      return {
+        ...f,
+        copyright: DEFAULT_FOOTER.copyright,
+        donatePrompt: DEFAULT_FOOTER.donatePrompt,
+        donateLinkLabel: DEFAULT_FOOTER.donateLinkLabel,
+        socialLinks: links,
+      }
+    })
+    setFooterEn((f) => ({
+      ...f,
+      copyright: DEFAULT_FOOTER_EN.copyright,
+      donatePrompt: DEFAULT_FOOTER_EN.donatePrompt,
+      donateLinkLabel: DEFAULT_FOOTER_EN.donateLinkLabel,
+    }))
+    setSaved(false)
+  }
 
   const updateHero = (patch: Partial<HeroContent>) => {
     setHero((f) => ({ ...f, ...patch }))
@@ -119,6 +148,26 @@ export default function SiteSettingsForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
+      {/* ═══ QUICK ACTIONS / DEFAULTS ═══ */}
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/20">
+        <div>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+            নতুন হিউম্যান টেক্সট ও সোশ্যাল লিংক লোড করতে চাও?
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+            এক ক্লিকে নতুন ফ্রেন্ডলি হিরো টেক্সট এবং Facebook (<code className="font-mono">facebook.com/DevSchool.dev</code>) ও YouTube (<code className="font-mono">@DevSchool-dev</code>) লিংক ফর্মে বসাও।
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={loadLatestDefaults}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#22C55E] text-[#050806] hover:bg-[#4ADE80] transition-colors cursor-pointer shadow-sm"
+        >
+          <span>⚡</span>
+          <span>নতুন ডিফল্ট লোড করো</span>
+        </button>
+      </div>
+
       {/* ═══ HERO (BN + EN side by side) ═══ */}
       <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f151c] p-5 sm:p-6 space-y-5">
         <div>
