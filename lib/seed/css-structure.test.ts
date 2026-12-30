@@ -25,16 +25,58 @@ test('W3Schools CSS course places Home first with unique ascending chapters', ()
   assert.equal(slugs[17], 'links')
   assert.equal(slugs[18], 'lists')
   assert.equal(slugs[19], 'tables')
+  assert.equal(slugs[20], 'display')
+  assert.equal(slugs[21], 'max-width')
+  assert.equal(slugs[22], 'position')
+  assert.equal(slugs[23], 'z-index')
+  assert.equal(slugs[24], 'overflow')
+  assert.equal(slugs[25], 'float')
+  assert.equal(slugs[26], 'inline-block')
+  assert.equal(slugs[27], 'align')
+  assert.equal(slugs[28], 'combinators')
+  assert.equal(slugs[29], 'pseudo-classes')
+  assert.equal(slugs[30], 'pseudo-elements')
+  assert.equal(slugs[31], 'opacity')
+  assert.equal(slugs[32], 'navbar')
+  assert.equal(slugs[33], 'dropdowns')
+  assert.equal(slugs[34], 'forms')
+  assert.equal(slugs[35], 'units')
+  assert.equal(slugs[36], 'specificity')
+  assert.equal(slugs[37], 'rounded-corners')
+  assert.equal(slugs[38], 'gradients')
+  assert.equal(slugs[39], 'shadows')
+  assert.equal(slugs[40], 'transitions')
+  assert.equal(slugs[41], 'animations')
+  assert.equal(slugs[42], 'variables')
+  assert.equal(slugs[43], 'box-sizing')
+  assert.equal(slugs[44], 'media-queries')
+  assert.equal(slugs[45], 'flexbox')
+  assert.equal(slugs[46], 'responsive-intro')
+  assert.equal(slugs[47], 'grid-intro')
+  assert.equal(slugs[48], 'grid-container')
+  assert.equal(slugs[49], 'grid-item')
+  assert.equal(slugs[50], 'grid-areas')
+  assert.equal(slugs[51], 'grid-responsive')
+  assert.equal(slugs.length, 52)
 
   assert.equal(new Set(slugs).size, slugs.length)
 
   CSS_CHAPTERS.forEach((ch, idx) => {
     assert.equal(ch.sortOrder, idx + 1)
+    if (idx < 27) {
+      assert.equal(ch.groupKey, 'css-tutorial', `${ch.slug} should be in css-tutorial`)
+    } else if (idx < 41) {
+      assert.equal(ch.groupKey, 'css-advanced', `${ch.slug} should be in css-advanced`)
+    } else if (idx < 47) {
+      assert.equal(ch.groupKey, 'css-responsive', `${ch.slug} should be in css-responsive`)
+    } else if (idx < 52) {
+      assert.equal(ch.groupKey, 'css-grid', `${ch.slug} should be in css-grid`)
+    }
   })
 })
 
 test('CSS single-page vs nested chapters produce [Lesson, Exercises, Code Challenge]', () => {
-  const singlePageSlugs = new Set(['home', 'project-1', 'project-2'])
+  const singlePageSlugs = new Set(['home', 'project-1', 'project-2', 'grid-responsive'])
 
   for (const ch of CSS_CHAPTERS) {
     const subs = getCssChapterSubLessons(ch)

@@ -230,48 +230,55 @@ Write **5 lessons per batch** (`content/css-w3/batch-XX.ts`), keeping `home` (pl
 - [x] **18.** `links` — CSS Links *(Batch 4)*
 - [x] **19.** `lists` — CSS Lists *(Batch 4)*
 - [x] **20.** `tables` — CSS Tables *(Batch 4)*
-- [ ] **21.** `display` — CSS Display *(Batch 5)*
-- [ ] **22.** `max-width` — CSS Max-width *(Batch 5)*
-- [ ] **23.** `position` — CSS Position *(Batch 5)*
-- [ ] **24.** `z-index` — CSS Z-index *(Batch 5)*
-- [ ] **25.** `overflow` — CSS Overflow *(Batch 5)*
-- [ ] **26.** `float` — CSS Float & Clear *(Batch 6)*
-- [ ] **27.** `inline-block` — CSS Inline-block *(Batch 6)*
+- [x] **21.** `display` — CSS Display *(Batch 5)*
+- [x] **22.** `max-width` — CSS Max-width *(Batch 5)*
+- [x] **23.** `position` — CSS Position *(Batch 5)*
+- [x] **24.** `z-index` — CSS Z-index *(Batch 5)*
+- [x] **25.** `overflow` — CSS Overflow *(Batch 5)*
+- [x] **26.** `float` — CSS Float & Clear *(Batch 6)*
+- [x] **27.** `inline-block` — CSS Inline-block *(Batch 6)*
 
 ### Group 2: CSS Advanced (`css-advanced`) — 14 lessons
-- [ ] **28.** `align` — CSS Align *(Batch 6)*
-- [ ] **29.** `combinators` — CSS Combinators *(Batch 6)*
-- [ ] **30.** `pseudo-classes` — CSS Pseudo-classes *(Batch 6)*
-- [ ] **31.** `pseudo-elements` — CSS Pseudo-elements *(Batch 7)*
-- [ ] **32.** `opacity` — CSS Opacity *(Batch 7)*
-- [ ] **33.** `navbar` — CSS Navigation Bar *(Batch 7)*
-- [ ] **34.** `dropdowns` — CSS Dropdowns *(Batch 7)*
-- [ ] **35.** `forms` — CSS Forms *(Batch 7)*
-- [ ] **36.** `units` — CSS Units *(Batch 8)*
-- [ ] **37.** `specificity` — CSS Specificity *(Batch 8)*
-- [ ] **38.** `rounded-corners` — CSS Rounded Corners *(Batch 8)*
-- [ ] **39.** `gradients` — CSS Gradients *(Batch 8)*
-- [ ] **40.** `shadows` — CSS Shadows *(Batch 8)*
-- [ ] **41.** `transitions` — CSS Transitions *(Batch 9)*
+- [x] **28.** `align` — CSS Align *(Batch 6)*
+- [x] **29.** `combinators` — CSS Combinators *(Batch 6)*
+- [x] **30.** `pseudo-classes` — CSS Pseudo-classes *(Batch 6)*
+- [x] **31.** `pseudo-elements` — CSS Pseudo-elements *(Batch 7)*
+- [x] **32.** `opacity` — CSS Opacity *(Batch 7)*
+- [x] **33.** `navbar` — CSS Navigation Bar *(Batch 7)*
+- [x] **34.** `dropdowns` — CSS Dropdowns *(Batch 7)*
+- [x] **35.** `forms` — CSS Forms *(Batch 7)*
+- [x] **36.** `units` — CSS Units *(Batch 8)*
+- [x] **37.** `specificity` — CSS Specificity *(Batch 8)*
+- [x] **38.** `rounded-corners` — CSS Rounded Corners *(Batch 8)*
+- [x] **39.** `gradients` — CSS Gradients *(Batch 8)*
+- [x] **40.** `shadows` — CSS Shadows *(Batch 8)*
+- [x] **41.** `transitions` — CSS Transitions *(Batch 9)*
 
 ### Group 3: CSS Responsive & Flexbox (`css-responsive`) — 6 lessons
-- [ ] **42.** `animations` — CSS Animations *(Batch 9 — placed in css-advanced or end of advanced)*
-- [ ] **43.** `variables` — CSS Variables (`var()`) *(Batch 9)*
-- [ ] **44.** `box-sizing` — CSS Box Sizing *(Batch 9)*
-- [ ] **45.** `media-queries` — CSS Media Queries *(Batch 9)*
-- [ ] **46.** `flexbox` — CSS Flexbox *(Batch 10)*
-- [ ] **47.** `responsive-intro` — CSS RWD Viewport & Images *(Batch 10)*
+- [x] **42.** `animations` — CSS Animations *(Batch 9)*
+- [x] **43.** `variables` — CSS Variables (`var()`) *(Batch 9)*
+- [x] **44.** `box-sizing` — CSS Box Sizing *(Batch 9)*
+- [x] **45.** `media-queries` — CSS Media Queries *(Batch 9)*
+- [x] **46.** `flexbox` — CSS Flexbox *(Batch 10)*
+- [x] **47.** `responsive-intro` — CSS RWD Viewport & Images *(Batch 10)*
 
 ### Group 4: CSS Grid (`css-grid`) — 5 lessons
-- [ ] **48.** `grid-intro` — CSS Grid Intro *(Batch 10)*
-- [ ] **49.** `grid-container` — CSS Grid Container *(Batch 10)*
-- [ ] **50.** `grid-item` — CSS Grid Item *(Batch 10)*
-- [ ] **51.** `grid-areas` — CSS Grid Template Areas *(Batch 11)*
-- [ ] **52.** `grid-responsive` — CSS Responsive Grid Project *(Batch 11 — single-page capstone)*
+- [x] **48.** `grid-intro` — CSS Grid Intro *(Batch 10)*
+- [x] **49.** `grid-container` — CSS Grid Container *(Batch 10)*
+- [x] **50.** `grid-item` — CSS Grid Item *(Batch 10)*
+- [x] **51.** `grid-areas` — CSS Grid Template Areas *(Batch 11)*
+- [x] **52.** `grid-responsive` — CSS Responsive Grid Project *(Batch 11 — single-page capstone)*
 
 ### CSS Batch Log
 - **CSS Batch 1 (Lessons 01–05):** `home`, `introduction`, `syntax`, `selectors`, `how-to` — written in `content/css-w3/batch-01.ts` with Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`, wired via `lib/seed/sync-css-w3.ts`, `/api/admin/tutorials/sync-css`, and `SyncCssW3Button.tsx`.
 - **CSS Batch 2 (Lessons 06–10):** `comments`, `colors`, `backgrounds`, `borders`, `margins` — written in `content/css-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`.
 - **CSS Batch 3 (Lessons 11–15):** `padding`, `height-width`, `box-model`, `outline`, `text` — written in `content/css-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`.
 - **CSS Batch 4 (Lessons 16–20):** `fonts`, `icons`, `links`, `lists`, `tables` — written in `content/css-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b1-04.ts`.
+- **CSS Batch 5 (Lessons 21–25):** `display`, `max-width`, `position`, `z-index`, `overflow` — written in `content/css-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b5-08.ts`.
+- **CSS Batch 6 (Lessons 26–30):** `float`, `inline-block`, `align`, `combinators`, `pseudo-classes` — written in `content/css-w3/batch-06.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b5-08.ts` (completes `css-tutorial` at #27 and starts `css-advanced` at #28).
+- **CSS Batch 7 (Lessons 31–35):** `pseudo-elements`, `opacity`, `navbar`, `dropdowns`, `forms` — written in `content/css-w3/batch-07.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b5-08.ts`.
+- **CSS Batch 8 (Lessons 36–40):** `units`, `specificity`, `rounded-corners`, `gradients`, `shadows` — written in `content/css-w3/batch-08.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b5-08.ts`.
+- **CSS Batch 9 (Lessons 41–45):** `transitions`, `animations`, `variables`, `box-sizing`, `media-queries` — written in `content/css-w3/batch-09.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b9-11.ts` (completes `css-advanced` at #41 and opens `css-responsive` at #42).
+- **CSS Batch 10 (Lessons 46–50):** `flexbox`, `responsive-intro`, `grid-intro`, `grid-container`, `grid-item` — written in `content/css-w3/batch-10.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b9-11.ts` (completes `css-responsive` at #47 and opens `css-grid` at #48).
+- **CSS Batch 11 (Lessons 51–52 — Course Complete!):** `grid-areas`, `grid-responsive` (single-page capstone) — written in `content/css-w3/batch-11.ts` with `grid-areas` Exercises & Code Challenge in `content/css-w3/practice-b9-11.ts`. All 52 W3Schools CSS chapters across 4 groups are now 100% complete.
 
