@@ -282,3 +282,80 @@ Write **5 lessons per batch** (`content/css-w3/batch-XX.ts`), keeping `home` (pl
 - **CSS Batch 10 (Lessons 46–50):** `flexbox`, `responsive-intro`, `grid-intro`, `grid-container`, `grid-item` — written in `content/css-w3/batch-10.ts` with matching Exercises & Code Challenges in `content/css-w3/practice-b9-11.ts` (completes `css-responsive` at #47 and opens `css-grid` at #48).
 - **CSS Batch 11 (Lessons 51–52 — Course Complete!):** `grid-areas`, `grid-responsive` (single-page capstone) — written in `content/css-w3/batch-11.ts` with `grid-areas` Exercises & Code Challenge in `content/css-w3/practice-b9-11.ts`. All 52 W3Schools CSS chapters across 4 groups are now 100% complete.
 
+---
+
+## 8. W3Schools JavaScript Serial Checklist (`slug: 'javascript'`)
+
+Write **5 lessons per batch** (`content/js-w3/batch-XX.ts`), keeping `home` and `todo-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync JS`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-js`). Never call blocking `window.alert()` inside `TryIt` sandboxes (`allow-modals` is intentionally omitted).
+
+### Group 1: JS Tutorial (`js-tutorial`) — 25 lessons
+- [x] **01.** `home` — JS Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — JS Introduction *(Batch 1)*
+- [x] **03.** `where-to` — JS Where To *(Batch 1)*
+- [x] **04.** `output` — JS Output *(Batch 1)*
+- [x] **05.** `statements` — JS Statements *(Batch 1)*
+- [x] **06.** `syntax` — JS Syntax *(Batch 2)*
+- [x] **07.** `comments` — JS Comments *(Batch 2)*
+- [x] **08.** `variables` — JS Variables *(Batch 2)*
+- [x] **09.** `let` — JS Let *(Batch 2)*
+- [x] **10.** `const` — JS Const *(Batch 2)*
+- [x] **11.** `operators` — JS Operators *(Batch 3)*
+- [x] **12.** `arithmetic` — JS Arithmetic *(Batch 3)*
+- [x] **13.** `assignment` — JS Assignment *(Batch 3)*
+- [x] **14.** `data-types` — JS Data Types *(Batch 3)*
+- [x] **15.** `functions` — JS Functions *(Batch 3)*
+- [x] **16.** `objects` — JS Objects *(Batch 4)*
+- [x] **17.** `events` — JS Events *(Batch 4)*
+- [x] **18.** `strings` — JS Strings *(Batch 4)*
+- [x] **19.** `string-methods` — JS String Methods *(Batch 4)*
+- [x] **20.** `template-literals` — JS Template Literals *(Batch 4)*
+- [x] **21.** `numbers` — JS Numbers *(Batch 5)*
+- [x] **22.** `arrays` — JS Arrays *(Batch 5)*
+- [x] **23.** `array-methods` — JS Array Methods *(Batch 5)*
+- [x] **24.** `array-iteration` — JS Array Iteration *(Batch 5)*
+- [x] **25.** `dates` — JS Dates *(Batch 5)*
+
+### Group 2: JS Logic & Flow (`js-logic`) — 10 lessons
+- [x] **26.** `math` — JS Math *(Batch 6)*
+- [x] **27.** `booleans` — JS Booleans *(Batch 6)*
+- [x] **28.** `comparisons` — JS Comparisons *(Batch 6)*
+- [x] **29.** `if-else` — JS If Else *(Batch 6)*
+- [x] **30.** `switch` — JS Switch *(Batch 6)*
+- [x] **31.** `loop-for` — JS For Loop *(Batch 7)*
+- [x] **32.** `loop-while` — JS While Loop *(Batch 7)*
+- [x] **33.** `break` — JS Break & Continue *(Batch 7)*
+- [x] **34.** `scope` — JS Scope *(Batch 7)*
+- [x] **35.** `hoisting` — JS Hoisting *(Batch 7)*
+
+### Group 3: Modern JS & Async (`js-modern`) — 8 lessons
+- [x] **36.** `arrow-functions` — JS Arrow Functions *(Batch 8)*
+- [x] **37.** `destructuring` — JS Destructuring *(Batch 8)*
+- [x] **38.** `spread-rest` — JS Spread & Rest *(Batch 8)*
+- [x] **39.** `json` — JS JSON *(Batch 8)*
+- [x] **40.** `error-handling` — JS Error Handling (`try/catch`) *(Batch 8)*
+- [x] **41.** `callbacks` — JS Callbacks *(Batch 9)*
+- [x] **42.** `promises` — JS Promises *(Batch 9)*
+- [x] **43.** `async-await` — JS Async / Await *(Batch 9)*
+
+### Group 4: JS DOM & Projects (`js-dom`) — 7 lessons
+- [x] **44.** `dom-intro` — JS DOM Intro *(Batch 9)*
+- [x] **45.** `dom-selectors` — JS DOM Selectors *(Batch 9)*
+- [x] **46.** `dom-html-css` — JS DOM HTML & CSS *(Batch 10)*
+- [x] **47.** `dom-events` — JS DOM Event Listeners *(Batch 10)*
+- [x] **48.** `fetch-api` — JS Fetch API *(Batch 10)*
+- [x] **49.** `local-storage` — JS Local Storage *(Batch 10)*
+- [x] **50.** `todo-project` — JS To-Do App Project *(Batch 10 — single-page capstone)*
+
+### JS Batch Log
+- **JS Batch 1 (Lessons 01–05):** `home` (single-page), `introduction`, `where-to`, `output`, `statements` — written in `content/js-w3/batch-01.ts` with Exercises & Code Challenges in `content/js-w3/practice-b1-05.ts`, wired via `lib/seed/sync-js-w3.ts`, `/api/admin/tutorials/sync-js`, and `SyncJsW3Button.tsx`.
+- **JS Batch 2 (Lessons 06–10):** `syntax`, `comments`, `variables`, `let`, `const` — written in `content/js-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b1-05.ts`.
+- **JS Batch 3 (Lessons 11–15):** `operators`, `arithmetic`, `assignment`, `data-types`, `functions` — written in `content/js-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b1-05.ts`.
+- **JS Batch 4 (Lessons 16–20):** `objects`, `events`, `strings`, `string-methods`, `template-literals` — written in `content/js-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b1-05.ts`.
+- **JS Batch 5 (Lessons 21–25):** `numbers`, `arrays`, `array-methods`, `array-iteration`, `dates` — written in `content/js-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b1-05.ts` (completes `js-tutorial` at #25 — halfway mark!).
+- **JS Batch 6 (Lessons 26–30):** `math`, `booleans`, `comparisons`, `if-else`, `switch` — written in `content/js-w3/batch-06.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b6-10.ts` (opens `js-logic` at #26).
+- **JS Batch 7 (Lessons 31–35):** `loop-for`, `loop-while`, `break`, `scope`, `hoisting` — written in `content/js-w3/batch-07.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b6-10.ts` (completes `js-logic` at #35!).
+- **JS Batch 8 (Lessons 36–40):** `arrow-functions`, `destructuring`, `spread-rest`, `json`, `error-handling` — written in `content/js-w3/batch-08.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b6-10.ts` (opens `js-modern` at #36).
+- **JS Batch 9 (Lessons 41–45):** `callbacks`, `promises`, `async-await`, `dom-intro`, `dom-selectors` — written in `content/js-w3/batch-09.ts` with matching Exercises & Code Challenges in `content/js-w3/practice-b6-10.ts` (completes `js-modern` at #43 and opens `js-dom` at #44!).
+- **JS Batch 10 (Lessons 46–50 — Course Complete!):** `dom-html-css`, `dom-events`, `fetch-api`, `local-storage`, `todo-project` (single-page capstone) — written in `content/js-w3/batch-10.ts` with matching Exercises & Code Challenges for 46–49 in `content/js-w3/practice-b6-10.ts`. All 50 W3Schools-ordered JavaScript chapters across 4 groups are now 100% complete.
+
+

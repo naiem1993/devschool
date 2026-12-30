@@ -3,8 +3,10 @@ import DataCard, { EmptyRow, thClass, trClass, tdClass } from '@/components/admi
 import DeleteButton from '@/components/admin/DeleteButton'
 import SyncHtmlW3Button from '@/components/admin/SyncHtmlW3Button'
 import SyncCssW3Button from '@/components/admin/SyncCssW3Button'
+import SyncJsW3Button from '@/components/admin/SyncJsW3Button'
 import { HTML_CHAPTERS } from '@/content/html-w3'
 import { CSS_CHAPTERS } from '@/content/css-w3'
+import { JS_CHAPTERS } from '@/content/js-w3'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -28,6 +30,7 @@ export default async function TutorialsPage() {
           <div className='flex items-center gap-2 flex-wrap'>
             <SyncHtmlW3Button totalCount={HTML_CHAPTERS.length} />
             <SyncCssW3Button totalCount={CSS_CHAPTERS.length} />
+            <SyncJsW3Button totalCount={JS_CHAPTERS.length} />
             <Link href='/admin/tutorials/new' className='admin-btn'>+ New tutorial</Link>
           </div>
         }
