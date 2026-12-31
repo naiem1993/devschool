@@ -22,32 +22,7 @@ export const revalidate = 86400
 
 /** শুধু nested chapter-এর ২য়+ lesson-এর জন্য static params (first lesson chapter-এ redirect) */
 export async function generateStaticParams() {
-  try {
-    const tutorials = await prisma.tutorial.findMany({
-      where: { isPublished: true },
-      select: {
-        slug: true,
-        chapters: {
-          select: {
-            slug: true,
-            lessons: { orderBy: { sortOrder: 'asc' }, select: { slug: true } },
-          },
-        },
-      },
-      take: 100,
-    })
-    return tutorials.flatMap((t) =>
-      t.chapters.flatMap((c) =>
-        c.lessons.slice(1).map((l) => ({
-          slug: t.slug,
-          chapter: c.slug,
-          lesson: l.slug,
-        }))
-      )
-    )
-  } catch {
-    return []
-  }
+  return []
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -11,15 +11,7 @@ import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 type PageProps = { params: Promise<{ locale: string; id: string }> }
 
 export async function generateStaticParams() {
-  try {
-    const items = await prisma.codeChallenge.findMany({ select: { id: true }, take: 300 })
-    return items.flatMap((c) => [
-      { locale: 'bn', id: c.id },
-      { locale: 'en', id: c.id },
-    ])
-  } catch {
-    return []
-  }
+  return []
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -22,18 +22,7 @@ export const revalidate = 86400
 
 /** সব published tutorial-এর সব chapter-এর জন্য static params */
 export async function generateStaticParams() {
-  try {
-    const tutorials = await prisma.tutorial.findMany({
-      where: { isPublished: true },
-      select: { slug: true, chapters: { select: { slug: true } } },
-      take: 100,
-    })
-    return tutorials.flatMap((t) =>
-      t.chapters.map((c) => ({ slug: t.slug, chapter: c.slug }))
-    )
-  } catch {
-    return []
-  }
+  return []
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

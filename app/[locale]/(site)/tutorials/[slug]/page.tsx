@@ -36,16 +36,7 @@ const getTutorial = cache(async (slug: string) => {
 })
 
 export async function generateStaticParams() {
-  try {
-    const tutorials = await prisma.tutorial.findMany({
-      where: { isPublished: true },
-      select: { slug: true },
-      take: 500,
-    })
-    return tutorials.map((t) => ({ slug: t.slug }))
-  } catch {
-    return []
-  }
+  return []
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

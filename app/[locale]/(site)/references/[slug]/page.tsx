@@ -16,19 +16,7 @@ type PageProps = {
 export const revalidate = 300
 
 export async function generateStaticParams() {
-  try {
-    const refs = await prisma.reference.findMany({
-      select: { slug: true },
-      take: 500,
-    })
-    // দুই ভাষার জন্যই একই slug pre-render হবে
-    return refs.flatMap((r) => [
-      { locale: 'bn', slug: r.slug },
-      { locale: 'en', slug: r.slug },
-    ])
-  } catch {
-    return []
-  }
+  return []
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
