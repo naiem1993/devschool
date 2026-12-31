@@ -368,14 +368,14 @@ Write **5 lessons per batch** (`content/js-w3/batch-XX.ts`), keeping `home` and 
    - [x] `javascript` — JavaScript (50 chapters)
 2. **Modern JS Ecosystem (Next):**
    - [x] `typescript` — TypeScript (30 chapters, 6 batches — 100% Done!) — safe modern JS foundation
-   - [ ] `react` — React (~35–40 chapters) — modern UI with Hooks, State, Forms & Capstone
-   - [ ] `tailwind` — Tailwind CSS (~20 chapters) — modern replacement for Bootstrap
-   - [ ] `nodejs` — Node.js & Express (~30 chapters) — backend JS, REST APIs, Auth basics
-   - [ ] `nextjs` — Next.js (~25 chapters) — full-stack React + Node apps
+   - [x] `react` — React (35 chapters, 7 batches — 100% Done!) — modern UI with Hooks, State, Routing, React 19 & Capstone
+   - [x] `tailwind` — Tailwind CSS (20 chapters, 4 batches — 100% Done!) — modern replacement for Bootstrap
+   - [x] `nodejs` — Node.js & Express (30 chapters, 6 batches — 100% Done!) — backend JS, REST APIs, Auth basics
+   - [x] `nextjs` — Next.js (25 chapters, 5 batches — 100% Done!) — full-stack React + Node apps
 3. **Database, Multi-Purpose & Tools:**
-   - [ ] `sql` — SQL & PostgreSQL (~30 chapters) — relational database mastery
-   - [ ] `python` — Python (~40–45 chapters) — beginner-friendly general & backend language
-   - [ ] `git` — Git & GitHub (~15 chapters) — real-world workflow & deployment
+   - [x] `sql` — SQL & PostgreSQL (30 chapters, 6 batches — 100% Done!) — relational database mastery
+   - [x] `python` — Python (~40–45 chapters) — beginner-friendly general & backend language *(100% complete — 40 chapters across 4 groups)*
+   - [x] `git` — Git & GitHub (~15 chapters) — real-world workflow & deployment *(100% complete — 15 chapters across 3 groups)*
 
 ---
 
@@ -465,18 +465,18 @@ Write **5 lessons per batch** (`content/react-w3/batch-XX.ts`), keeping `home` a
 - [x] **23.** `composition-children` — Composition & `children` *(Batch 5)*
 - [x] **24.** `use-memo` — React `useMemo` *(Batch 5)*
 - [x] **25.** `use-callback` — React `useCallback` & `React.memo` *(Batch 5)*
-- [ ] **26.** `react-router-basics` — React Router Basics *(Batch 6)*
-- [ ] **27.** `dynamic-routes` — Dynamic Routes & `useParams` *(Batch 6)*
-- [ ] **28.** `navigation-layouts` — Nested Layouts & `Outlet` *(Batch 6)*
-- [ ] **29.** `error-boundaries` — Error Boundaries & Fallbacks *(Batch 6)*
-- [ ] **30.** `react-19-features` — Modern React 19 Features *(Batch 6)*
+- [x] **26.** `react-router-basics` — React Router Basics *(Batch 6)*
+- [x] **27.** `dynamic-routes` — Dynamic Routes & `useParams` *(Batch 6)*
+- [x] **28.** `navigation-layouts` — Nested Layouts & `Outlet` *(Batch 6)*
+- [x] **29.** `error-boundaries` — Error Boundaries & Fallbacks *(Batch 6)*
+- [x] **30.** `react-19-features` — Modern React 19 Features *(Batch 6)*
 
 ### Group 4: TypeScript, Patterns & Project (`react-real-world`) — 5 lessons
-- [ ] **31.** `react-typescript` — React with TypeScript *(Batch 7)*
-- [ ] **32.** `state-architecture` — State Architecture *(Batch 7)*
-- [ ] **33.** `testing-basics` — Testing Components Basics *(Batch 7)*
-- [ ] **34.** `best-practices` — React Best Practices *(Batch 7)*
-- [ ] **35.** `task-board-project` — React Task Board Project *(Batch 7 — single-page capstone)*
+- [x] **31.** `react-typescript` — React with TypeScript *(Batch 7)*
+- [x] **32.** `state-architecture` — State Architecture *(Batch 7)*
+- [x] **33.** `testing-basics` — Testing Components Basics *(Batch 7)*
+- [x] **34.** `best-practices` — React Best Practices *(Batch 7)*
+- [x] **35.** `task-board-project` — React Task Board Project *(Batch 7 — single-page capstone)*
 
 ### React Batch Log
 - **React Batch 1 (Lessons 01–05):** `home` (single-page), `introduction`, `get-started`, `jsx`, `components` — written in `content/react-w3/batch-01.ts` with Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`, wired via `lib/seed/sync-react-w3.ts`, `/api/admin/tutorials/sync-react`, and `SyncReactW3Button.tsx`.
@@ -484,5 +484,297 @@ Write **5 lessons per batch** (`content/react-w3/batch-XX.ts`), keeping `home` a
 - **React Batch 3 (Lessons 11–15 — opens `react-state`!):** `use-state`, `state-updates`, `forms`, `lifting-state`, `use-effect` — written in `content/react-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`.
 - **React Batch 4 (Lessons 16–20 — completes `react-state`!):** `effect-cleanup`, `data-fetching`, `use-ref`, `use-context`, `use-reducer` — written in `content/react-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b1-04.ts`.
 - **React Batch 5 (Lessons 21–25 — opens `react-advanced`!):** `custom-hooks`, `rules-of-hooks`, `composition-children`, `use-memo`, `use-callback` — written in `content/react-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b5-07.ts`.
+- **React Batch 6 (Lessons 26–30 — completes `react-advanced`!):** `react-router-basics`, `dynamic-routes`, `navigation-layouts`, `error-boundaries`, `react-19-features` — written in `content/react-w3/batch-06.ts` with matching Exercises & Code Challenges in `content/react-w3/practice-b5-07.ts`.
+- **React Batch 7 (Lessons 31–35 — Course Complete!):** `react-typescript`, `state-architecture`, `testing-basics`, `best-practices`, `task-board-project` (single-page capstone) — written in `content/react-w3/batch-07.ts` with matching Exercises & Code Challenges for 31–34 in `content/react-w3/practice-b5-07.ts`. All 35 modern React chapters across 4 groups are now 100% complete.
+
+---
+
+## 12. Modern Tailwind CSS v4 Serial Checklist (`slug: 'tailwind'`)
+
+Write **5 lessons per batch** (`content/tailwind-w3/batch-XX.ts`), keeping `home` and `landing-page-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Tailwind`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-tailwind`). All TryIt previews use offline-safe HTML + inline CSS mirroring the exact Tailwind classes shown.
+
+### Group 1: Tailwind Fundamentals (`tw-basics`) — 5 lessons
+- [x] **01.** `home` — Tailwind CSS Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — Utility-First CSS *(Batch 1)*
+- [x] **03.** `setup-v4` — Setup & Tailwind v4 *(Batch 1)*
+- [x] **04.** `colors-backgrounds` — Colors & Backgrounds *(Batch 1)*
+- [x] **05.** `spacing-sizing` — Spacing & Sizing *(Batch 1)*
+
+### Group 2: Layout & Typography (`tw-layout`) — 5 lessons
+- [x] **06.** `typography` — Typography & Fonts *(Batch 2)*
+- [x] **07.** `borders-shadows` — Borders, Radius & Shadows *(Batch 2)*
+- [x] **08.** `flexbox` — Flexbox Layout *(Batch 2)*
+- [x] **09.** `grid` — CSS Grid Layout *(Batch 2)*
+- [x] **10.** `positioning-zindex` — Display, Position & Z-Index *(Batch 2)*
+
+### Group 3: Responsive, States & Theme (`tw-responsive`) — 5 lessons
+- [x] **11.** `responsive-design` — Responsive Breakpoints *(Batch 3)*
+- [x] **12.** `hover-focus-states` — Hover, Focus & Active States *(Batch 3)*
+- [x] **13.** `dark-mode` — Dark Mode (`dark:`) *(Batch 3)*
+- [x] **14.** `custom-theme` — Custom Theme (`@theme`) & Arbitrary Values *(Batch 3)*
+- [x] **15.** `transitions-animations` — Transitions, Transforms & Animations *(Batch 3)*
+
+### Group 4: Components & Project (`tw-real-world`) — 5 lessons
+- [x] **16.** `forms-inputs` — Styling Forms & Validation *(Batch 4)*
+- [x] **17.** `cards-navbars` — Cards, Badges & Navbars *(Batch 4)*
+- [x] **18.** `reusable-patterns` — Clean Patterns & `cn()` Helper *(Batch 4)*
+- [x] **19.** `best-practices` — Tailwind Best Practices *(Batch 4)*
+- [x] **20.** `landing-page-project` — Modern Landing Page Project *(Batch 4 — single-page capstone)*
+
+### Tailwind Batch Log
+- **Tailwind Batch 1 (Lessons 01–05 — completes `tw-basics`!):** `home` (single-page), `introduction`, `setup-v4`, `colors-backgrounds`, `spacing-sizing` — written in `content/tailwind-w3/batch-01.ts` with Exercises & Code Challenges in `content/tailwind-w3/practice-b1-02.ts`, wired via `lib/seed/sync-tailwind-w3.ts`, `/api/admin/tutorials/sync-tailwind`, and `SyncTailwindW3Button.tsx`.
+- **Tailwind Batch 2 (Lessons 06–10 — completes `tw-layout`!):** `typography`, `borders-shadows`, `flexbox`, `grid`, `positioning-zindex` — written in `content/tailwind-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/tailwind-w3/practice-b1-02.ts`.
+- **Tailwind Batch 3 (Lessons 11–15 — completes `tw-responsive`!):** `responsive-design`, `hover-focus-states`, `dark-mode`, `custom-theme`, `transitions-animations` — written in `content/tailwind-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/tailwind-w3/practice-b3-04.ts`.
+- **Tailwind Batch 4 (Lessons 16–20 — Course Complete!):** `forms-inputs`, `cards-navbars`, `reusable-patterns`, `best-practices`, `landing-page-project` (single-page capstone) — written in `content/tailwind-w3/batch-04.ts` with matching Exercises & Code Challenges for 16–19 in `content/tailwind-w3/practice-b3-04.ts`. All 20 modern Tailwind CSS v4 chapters across 4 groups are now 100% complete.
+
+---
+
+## 13. Modern Node.js & Express Serial Checklist (`slug: 'nodejs'`)
+
+Write **5 lessons per batch** (`content/node-w3/batch-XX.ts`), keeping `home` and `notes-api-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Node`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-node`). Browser TryIt sandboxes use offline-safe HTML+CSS+JS interactive simulators; never call `window.alert()`.
+
+### Group 1: Node.js Fundamentals (`node-basics`) — 5 lessons
+- [x] **01.** `home` — Node.js Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — What is Node.js & Event Loop *(Batch 1)*
+- [x] **03.** `setup-nvm` — Install Node.js & Run Scripts *(Batch 1)*
+- [x] **04.** `modules-esm` — Modules (CommonJS vs ES Modules) *(Batch 1)*
+- [x] **05.** `npm-packages` — npm, `package.json` & Scripts *(Batch 1)*
+
+### Group 2: Core Modules & HTTP (`node-core`) — 10 lessons
+- [x] **06.** `fs-module` — File System (`node:fs/promises`) *(Batch 2)*
+- [x] **07.** `path-os` — `path` & `os` Modules *(Batch 2)*
+- [x] **08.** `events-streams` — EventEmitter & Streams *(Batch 2)*
+- [x] **09.** `buffers-binary` — Buffers & Binary Basics *(Batch 2)*
+- [x] **10.** `env-config` — Environment Variables (`.env`) *(Batch 2)*
+- [x] **11.** `http-server` — Built-in `http` Server *(Batch 3)*
+- [x] **12.** `urls-query` — Parsing URLs & Query Params *(Batch 3)*
+- [x] **13.** `http-methods` — HTTP Methods & Status Codes *(Batch 3)*
+- [x] **14.** `json-apis` — Sending & Parsing JSON *(Batch 3)*
+- [x] **15.** `async-errors` — Async Patterns & Error Handling *(Batch 3)*
+
+### Group 3: Express.js & REST APIs (`node-express`) — 10 lessons
+- [x] **16.** `express-intro` — Express Setup & First App *(Batch 4)*
+- [x] **17.** `express-routing` — Routing & Route Params *(Batch 4)*
+- [x] **18.** `express-middleware` — Middleware Pipeline (`next()`) *(Batch 4)*
+- [x] **19.** `request-response` — Request Body, Headers & Response *(Batch 4)*
+- [x] **20.** `express-error-handler` — Global Error Middleware *(Batch 4)*
+- [x] **21.** `rest-crud` — Building a REST CRUD API *(Batch 5)*
+- [x] **22.** `input-validation` — Request Validation with Zod *(Batch 5)*
+- [x] **23.** `cors-security` — CORS, Helmet & Rate Limiting *(Batch 5)*
+- [x] **24.** `auth-jwt` — Password Hashing & JWT Auth Basics *(Batch 5)*
+- [x] **25.** `file-uploads` — Static Files & File Uploads *(Batch 5)*
+
+### Group 4: Testing, Deployment & Project (`node-production`) — 5 lessons
+- [x] **26.** `logging-debugging` — Debugging & Structured Logging *(Batch 6)*
+- [x] **27.** `testing-node` — Testing with `node:test` *(Batch 6)*
+- [x] **28.** `database-basics` — Connecting to PostgreSQL / Prisma *(Batch 6)*
+- [x] **29.** `deploy-best-practices` — Production & Deployment Checklist *(Batch 6)*
+- [x] **30.** `notes-api-project` — REST Notes API Project *(Batch 6 — single-page capstone)*
+
+### Node.js Batch Log
+- **Node.js Batch 1 (Lessons 01–05 — completes `node-basics`!):** `home` (single-page), `introduction`, `setup-nvm`, `modules-esm`, `npm-packages` — written in `content/node-w3/batch-01.ts` with Exercises & Code Challenges in `content/node-w3/practice-b1-03.ts`, wired via `lib/seed/sync-node-w3.ts`, `/api/admin/tutorials/sync-node`, and `SyncNodeW3Button.tsx`.
+- **Node.js Batch 2 (Lessons 06–10 — opens `node-core`!):** `fs-module`, `path-os`, `events-streams`, `buffers-binary`, `env-config` — written in `content/node-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/node-w3/practice-b1-03.ts`.
+- **Node.js Batch 3 (Lessons 11–15 — completes `node-core`! Halfway mark):** `http-server`, `urls-query`, `http-methods`, `json-apis`, `async-errors` — written in `content/node-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/node-w3/practice-b1-03.ts`.
+- **Node.js Batch 4 (Lessons 16–20 — opens `node-express`!):** `express-intro`, `express-routing`, `express-middleware`, `request-response`, `express-error-handler` — written in `content/node-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/node-w3/practice-b4-06.ts`.
+- **Node.js Batch 5 (Lessons 21–25 — completes `node-express`!):** `rest-crud`, `input-validation`, `cors-security`, `auth-jwt`, `file-uploads` — written in `content/node-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/node-w3/practice-b4-06.ts`.
+- **Node.js Batch 6 (Lessons 26–30 — Course Complete!):** `logging-debugging`, `testing-node`, `database-basics`, `deploy-best-practices`, `notes-api-project` (single-page capstone) — written in `content/node-w3/batch-06.ts` with matching Exercises & Code Challenges for 26–29 in `content/node-w3/practice-b4-06.ts`. All 30 modern Node.js & Express chapters across 4 groups are now 100% complete.
+
+---
+
+## 14. Modern Next.js App Router Serial Checklist (`slug: 'nextjs'`)
+
+Write **5 lessons per batch** (`content/next-w3/batch-XX.ts`), keeping `home` and `blog-capstone-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Next`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-next`). Target modern **Next.js App Router (15/16)** with async `params` and React 19.
+
+### Group 1: Next.js Foundations (`next-basics`) — 5 lessons
+- [x] **01.** `home` — Next.js Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — What is Next.js & App Router *(Batch 1)*
+- [x] **03.** `setup-structure` — Project Setup & Folder Structure *(Batch 1)*
+- [x] **04.** `routing-pages` — File-based Routing, Pages & Layouts *(Batch 1)*
+- [x] **05.** `navigation-links` — `<Link>`, `usePathname` & Dynamic Routes *(Batch 1)*
+
+### Group 2: Server & Client Rendering (`next-rendering`) — 7 lessons
+- [x] **06.** `server-components` — React Server Components *(Batch 2)*
+- [x] **07.** `client-components` — `'use client'` & Composition *(Batch 2)*
+- [x] **08.** `loading-errors` — Loading UI, Suspense & `error.tsx` *(Batch 2)*
+- [x] **09.** `not-found-templates` — `not-found.tsx`, Templates & Route Groups *(Batch 2)*
+- [x] **10.** `data-fetching` — Async Data Fetching & Caching *(Batch 2)*
+- [x] **11.** `streaming-ssr` — Static vs Dynamic Rendering & Streaming *(Batch 3)*
+- [x] **12.** `images-fonts` — `next/image` & `next/font` Optimization *(Batch 3)*
+
+### Group 3: Full-Stack Features (`next-fullstack`) — 8 lessons
+- [x] **13.** `route-handlers` — API Route Handlers (`route.ts`) *(Batch 3)*
+- [x] **14.** `server-actions` — Server Actions & Forms *(Batch 3)*
+- [x] **15.** `revalidation-cache` — `revalidatePath`, `revalidateTag` & Caching *(Batch 3)*
+- [x] **16.** `proxy-middleware` — Middleware / Request Interception & Redirects *(Batch 4)*
+- [x] **17.** `metadata-seo` — Static & Dynamic Metadata / SEO *(Batch 4)*
+- [x] **18.** `auth-sessions` — Auth Patterns & Protected Routes *(Batch 4)*
+- [x] **19.** `env-config` — Environment Variables & `next.config.ts` *(Batch 4)*
+- [x] **20.** `database-prisma` — Connecting PostgreSQL / Prisma in Next.js *(Batch 4)*
+
+### Group 4: Production & Capstone (`next-production`) — 5 lessons
+- [x] **21.** `performance-bundle` — Performance, Code Splitting & Caching *(Batch 5)*
+- [x] **22.** `i18n-routing` — Internationalization (`[locale]` Routing) *(Batch 5)*
+- [x] **23.** `testing-next` — Testing Server Logic & Components *(Batch 5)*
+- [x] **24.** `deploy-vercel` — Production Build & Deployment Checklist *(Batch 5)*
+- [x] **25.** `blog-capstone-project` — Full-Stack Blog Project *(Batch 5 — single-page capstone)*
+
+### Next.js Batch Log
+- **Next.js Batch 1 (Lessons 01–05 — completes `next-basics`!):** `home` (single-page), `introduction`, `setup-structure`, `routing-pages`, `navigation-links` — written in `content/next-w3/batch-01.ts` with Exercises & Code Challenges in `content/next-w3/practice-b1-03.ts`, wired via `lib/seed/sync-next-w3.ts`, `/api/admin/tutorials/sync-next`, and `SyncNextW3Button.tsx`.
+- **Next.js Batch 2 (Lessons 06–10 — opens `next-rendering`!):** `server-components`, `client-components`, `loading-errors`, `not-found-templates`, `data-fetching` — written in `content/next-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/next-w3/practice-b1-03.ts`.
+- **Next.js Batch 3 (Lessons 11–15 — completes `next-rendering` & opens `next-fullstack`!):** `streaming-ssr`, `images-fonts`, `route-handlers`, `server-actions`, `revalidation-cache` — written in `content/next-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/next-w3/practice-b1-03.ts`.
+- **Next.js Batch 4 (Lessons 16–20 — completes `next-fullstack`!):** `proxy-middleware`, `metadata-seo`, `auth-sessions`, `env-config`, `database-prisma` — written in `content/next-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/next-w3/practice-b4-05.ts`.
+- **Next.js Batch 5 (Lessons 21–25 — Course Complete!):** `performance-bundle`, `i18n-routing`, `testing-next`, `deploy-vercel`, `blog-capstone-project` (single-page capstone) — written in `content/next-w3/batch-05.ts` with matching Exercises & Code Challenges for 21–24 in `content/next-w3/practice-b4-05.ts`. All 25 modern Next.js App Router chapters across 4 groups are now 100% complete.
+
+---
+
+## 15. Modern SQL & PostgreSQL Serial Checklist (`slug: 'sql'`)
+
+Write **5 lessons per batch** (`content/sql-w3/batch-XX.ts`), keeping `home` and `ecommerce-db-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync SQL`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-sql`). Use `--` SQL comments inside ```text fences and offline-safe interactive HTML+CSS+JS table previews (no `window.alert()`).
+
+### Group 1: SQL Fundamentals (`sql-basics`) — 10 lessons
+- [x] **01.** `home` — SQL Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — What is SQL & Relational Databases *(Batch 1)*
+- [x] **03.** `select-basics` — `SELECT` & Choosing Columns *(Batch 1)*
+- [x] **04.** `distinct-alias` — `DISTINCT`, Aliases (`AS`) & Expressions *(Batch 1)*
+- [x] **05.** `where-filtering` — Filtering Rows with `WHERE` *(Batch 1)*
+- [x] **06.** `and-or-not` — `AND`, `OR`, `NOT` & Precedence *(Batch 2)*
+- [x] **07.** `order-limit` — `ORDER BY`, `LIMIT` & `OFFSET` *(Batch 2)*
+- [x] **08.** `between-in-like` — `BETWEEN`, `IN`, `LIKE` & `ILIKE` *(Batch 2)*
+- [x] **09.** `null-values` — `NULL`, `IS NULL` & `COALESCE` *(Batch 2)*
+- [x] **10.** `insert-update-delete` — `INSERT`, `UPDATE`, `DELETE` & `RETURNING` *(Batch 2)*
+
+### Group 2: Joins & Aggregation (`sql-joins`) — 8 lessons
+- [x] **11.** `aggregate-functions` — `COUNT`, `SUM`, `AVG`, `MIN`, `MAX` *(Batch 3)*
+- [x] **12.** `group-by-having` — `GROUP BY` & `HAVING` *(Batch 3)*
+- [x] **13.** `primary-foreign-keys` — Primary Keys, Foreign Keys & Relations *(Batch 3)*
+- [x] **14.** `inner-join` — `INNER JOIN` *(Batch 3)*
+- [x] **15.** `left-right-full-join` — `LEFT`, `RIGHT` & `FULL OUTER JOIN` *(Batch 3)*
+- [x] **16.** `self-cross-joins` — Self Joins & `CROSS JOIN` *(Batch 4)*
+- [x] **17.** `union-set-ops` — `UNION`, `INTERSECT` & `EXCEPT` *(Batch 4)*
+- [x] **18.** `case-when` — Conditional Logic (`CASE WHEN`) *(Batch 4)*
+
+### Group 3: Schema Design & PostgreSQL (`sql-postgres`) — 7 lessons
+- [x] **19.** `data-types` — PostgreSQL Data Types (`UUID`, `TIMESTAMPTZ`, `JSONB`) *(Batch 4)*
+- [x] **20.** `create-alter-table` — `CREATE TABLE`, `ALTER TABLE` & `DROP` *(Batch 4)*
+- [x] **21.** `constraints` — `NOT NULL`, `UNIQUE`, `CHECK` & `DEFAULT` *(Batch 5)*
+- [x] **22.** `subqueries` — Subqueries & `EXISTS` *(Batch 5)*
+- [x] **23.** `ctes-with` — Common Table Expressions (`WITH`) *(Batch 5)*
+- [x] **24.** `window-functions` — Window Functions (`ROW_NUMBER`, `RANK`, `OVER`) *(Batch 5)*
+- [x] **25.** `indexes-explain` — Indexes, `B-Tree` & `EXPLAIN ANALYZE` *(Batch 5)*
+
+### Group 4: Transactions, Security & Project (`sql-real-world`) — 5 lessons
+- [x] **26.** `transactions-acid` — Transactions (`BEGIN`, `COMMIT`, `ROLLBACK`) & ACID *(Batch 6)*
+- [x] **27.** `views-functions` — Views & Basic PostgreSQL Functions *(Batch 6)*
+- [x] **28.** `jsonb-postgres` — Querying `JSONB` & Arrays in PostgreSQL *(Batch 6)*
+- [x] **29.** `security-injection` — SQL Injection Prevention & Parameterized Queries *(Batch 6)*
+- [x] **30.** `ecommerce-db-project` — E-Commerce Analytics DB Project *(Batch 6 — single-page capstone)*
+
+### SQL Batch Log
+- **SQL Batch 1 (Lessons 01–05 — opens `sql-basics`!):** `home` (single-page), `introduction`, `select-basics`, `distinct-alias`, `where-filtering` — written in `content/sql-w3/batch-01.ts` with Exercises & Code Challenges in `content/sql-w3/practice-b1-03.ts`, wired via `lib/seed/sync-sql-w3.ts`, `/api/admin/tutorials/sync-sql`, and `SyncSqlW3Button.tsx`.
+- **SQL Batch 2 (Lessons 06–10 — completes `sql-basics`!):** `and-or-not`, `order-limit`, `between-in-like`, `null-values`, `insert-update-delete` — written in `content/sql-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/sql-w3/practice-b1-03.ts`.
+- **SQL Batch 3 (Lessons 11–15 — opens `sql-joins`! Halfway mark):** `aggregate-functions`, `group-by-having`, `primary-foreign-keys`, `inner-join`, `left-right-full-join` — written in `content/sql-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/sql-w3/practice-b1-03.ts`.
+- **SQL Batch 4 (Lessons 16–20 — completes `sql-joins` & opens `sql-postgres`!):** `self-cross-joins`, `union-set-ops`, `case-when`, `data-types`, `create-alter-table` — written in `content/sql-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/sql-w3/practice-b4-06.ts`.
+- **SQL Batch 5 (Lessons 21–25 — completes `sql-postgres`!):** `constraints`, `subqueries`, `ctes-with`, `window-functions`, `indexes-explain` — written in `content/sql-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/sql-w3/practice-b4-06.ts`.
+- **SQL Batch 6 (Lessons 26–30 — Course Complete!):** `transactions-acid`, `views-functions`, `jsonb-postgres`, `security-injection`, `ecommerce-db-project` (single-page capstone) — written in `content/sql-w3/batch-06.ts` with matching Exercises & Code Challenges for 26–29 in `content/sql-w3/practice-b4-06.ts`. All 30 modern SQL & PostgreSQL chapters across 4 groups are now 100% complete.
+
+---
+
+## 16. Modern Python 3 Serial Checklist (`slug: 'python'`)
+
+Write **5 lessons per batch** (`content/python-w3/batch-XX.ts`), keeping `home` and `expense-cli-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Python`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-python`). Static ```python code blocks render cleanly alongside offline HTML+CSS+JS interactive TryIt simulators (no `window.alert()`, only `tip|note|warn|important|solution` callout tags).
+
+### Group 1: Python Fundamentals (`py-basics`) — 10 lessons
+- [x] **01.** `home` — Python 3 Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — What is Python & Execution *(Batch 1)*
+- [x] **03.** `syntax-indentation` — Syntax, Indentation & Comments *(Batch 1)*
+- [x] **04.** `variables-types` — Variables & Dynamic Typing *(Batch 1)*
+- [x] **05.** `numbers-math` — Numbers & Arithmetic Operators *(Batch 1)*
+- [x] **06.** `strings-slicing` — Strings, Indexing & Slicing *(Batch 2)*
+- [x] **07.** `string-methods-fstrings` — String Methods & `f-strings` *(Batch 2)*
+- [x] **08.** `booleans-operators` — Booleans, Comparison & Logical Operators *(Batch 2)*
+- [x] **09.** `if-else-match` — `if / elif / else` & `match / case` *(Batch 2)*
+- [x] **10.** `user-input-casting` — Input, Type Casting & Truthiness *(Batch 2)*
+
+### Group 2: Data Structures, Loops & Functions (`py-structures`) — 10 lessons
+- [x] **11.** `lists-basics` — Python Lists & Indexing *(Batch 3)*
+- [x] **12.** `list-methods-slicing` — List Methods, Sorting & Mutability *(Batch 3)*
+- [x] **13.** `tuples-sets` — Tuples & Sets *(Batch 3)*
+- [x] **14.** `dictionaries` — Dictionaries (`dict`), Keys & `.get()` *(Batch 3)*
+- [x] **15.** `for-loops-range` — `for` Loops, `range()` & `enumerate()` *(Batch 3)*
+- [x] **16.** `while-break-continue` — `while` Loops, `break` & `continue` *(Batch 4)*
+- [x] **17.** `comprehensions` — List, Dict & Set Comprehensions *(Batch 4)*
+- [x] **18.** `functions-params` — Functions (`def`), Default Args & `*args / **kwargs` *(Batch 4)*
+- [x] **19.** `scope-lambda` — Scope (LEGB) & Lambda Functions *(Batch 4)*
+- [x] **20.** `type-hints` — Modern Python Type Hints & Annotations *(Batch 4)*
+
+### Group 3: OOP, Files & Modules (`py-intermediate`) — 10 lessons
+- [x] **21.** `error-handling` — `try / except / finally` & Raising Exceptions *(Batch 5)*
+- [x] **22.** `modules-packages` — Modules, `import` & `__name__ == '__main__'` *(Batch 5)*
+- [x] **23.** `venv-pip` — Virtual Environments (`venv`) & Packages (`pip` / `uv`) *(Batch 5)*
+- [x] **24.** `file-io-pathlib` — Reading/Writing Files (`with open`) & `pathlib` *(Batch 5)*
+- [x] **25.** `json-csv` — Working with JSON & CSV Files *(Batch 5)*
+- [x] **26.** `classes-objects` — OOP: Classes, `__init__` & `self` *(Batch 6)*
+- [x] **27.** `inheritance-dunder` — Inheritance, `super()` & Dunder Methods *(Batch 6)*
+- [x] **28.** `dataclasses-enums` — `@dataclass` & `Enum` *(Batch 6)*
+- [x] **29.** `iterators-generators` — Iterators, Generators (`yield`) & Lazy Memory *(Batch 6)*
+- [x] **30.** `decorators-closures` — Closures & `@decorators` *(Batch 6)*
+
+### Group 4: Real-World Python, APIs & Project (`py-real-world`) — 10 lessons
+- [x] **31.** `datetime-timezone` — `datetime`, `timedelta` & `zoneinfo` *(Batch 7)*
+- [x] **32.** `regex-re` — Regular Expressions (`re` Module) *(Batch 7)*
+- [x] **33.** `http-apis` — Calling REST APIs (`urllib` / `httpx`) *(Batch 7)*
+- [x] **34.** `async-asyncio` — Async Python (`async / await` & `asyncio`) *(Batch 7)*
+- [x] **35.** `testing-pytest` — Unit Testing with `pytest` & `assert` *(Batch 7)*
+- [x] **36.** `sqlite-python` — Embedded Databases with `sqlite3` *(Batch 8)*
+- [x] **37.** `fastapi-intro` — Building Modern APIs with FastAPI *(Batch 8)*
+- [x] **38.** `cli-env-secrets` — CLI Tools (`argparse`) & Environment Variables *(Batch 8)*
+- [x] **39.** `best-practices-lint` — Pythonic Code, PEP 8 & `ruff` / `mypy` *(Batch 8)*
+- [x] **40.** `expense-cli-project` — Capstone: Expense Tracker CLI & JSON Report *(Batch 8 — single-page capstone)*
+
+### Python Batch Log
+- **Python Batch 1 (Lessons 01–05 — opens `py-basics`!):** `home` (single-page), `introduction`, `syntax-indentation`, `variables-types`, `numbers-math` — written in `content/python-w3/batch-01.ts` with Exercises & Code Challenges in `content/python-w3/practice-b1-04.ts`, wired via `lib/seed/sync-python-w3.ts`, `/api/admin/tutorials/sync-python`, and `SyncPythonW3Button.tsx`.
+- **Python Batch 2 (Lessons 06–10 — completes `py-basics`!):** `strings-slicing`, `string-methods-fstrings`, `booleans-operators`, `if-else-match`, `user-input-casting` — written in `content/python-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/python-w3/practice-b1-04.ts`.
+- **Python Batch 3 (Lessons 11–15 — opens `py-structures`!):** `lists-basics`, `list-methods-slicing`, `tuples-sets`, `dictionaries`, `for-loops-range` — written in `content/python-w3/batch-03.ts` with matching Exercises & Code Challenges in `content/python-w3/practice-b1-04.ts`.
+- **Python Batch 4 (Lessons 16–20 — completes `py-structures`! Halfway mark):** `while-break-continue`, `comprehensions`, `functions-params`, `scope-lambda`, `type-hints` — written in `content/python-w3/batch-04.ts` with matching Exercises & Code Challenges in `content/python-w3/practice-b1-04.ts`.
+- **Python Batch 5 (Lessons 21–25 — opens `py-intermediate`!):** `error-handling`, `modules-packages`, `venv-pip`, `file-io-pathlib`, `json-csv` — written in `content/python-w3/batch-05.ts` with matching Exercises & Code Challenges in `content/python-w3/practice-b5-08.ts`.
+- **Python Batch 6 (Lessons 26–30 — completes `py-intermediate`!):** `classes-objects`, `inheritance-dunder`, `dataclasses-enums`, `iterators-generators`, `decorators-closures` — written in `content/python-w3/batch-06.ts` with matching Exercises & Code Challenges in `content/python-w3/practice-b5-08.ts`.
+- **Python Batch 7 (Lessons 31–35 — opens `py-real-world`!):** `datetime-timezone`, `regex-re`, `http-apis`, `async-asyncio`, `testing-pytest` — written in `content/python-w3/batch-07.ts` with matching Exercises & Code Challenges in `content/python-w3/practice-b5-08.ts`.
+- **Python Batch 8 (Lessons 36–40 — Course Complete!):** `sqlite-python`, `fastapi-intro`, `cli-env-secrets`, `best-practices-lint`, `expense-cli-project` (single-page capstone) — written in `content/python-w3/batch-08.ts` with matching Exercises & Code Challenges for 36–39 in `content/python-w3/practice-b5-08.ts`. All 40 modern Python 3 chapters across 4 groups are now 100% complete.
+
+---
+
+## 17. Modern Git & GitHub Serial Checklist (`slug: 'git'`)
+
+Write **5 lessons per batch** (`content/git-w3/batch-XX.ts`), keeping `home` and `open-source-pr-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Git`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-git`). Static ```bash code blocks render cleanly alongside offline HTML+CSS+JS interactive TryIt terminal simulators (no `window.alert()`, only `tip|note|warn|important|solution` callout tags).
+
+### Group 1: Git Foundations (`git-basics`) — 5 lessons
+- [x] **01.** `home` — Git & GitHub Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — What is Version Control & Git *(Batch 1)*
+- [x] **03.** `setup-init` — Installing Git, `git config` & `git init` *(Batch 1)*
+- [x] **04.** `staging-commits` — Working Tree, Staging (`git add`) & `git commit` *(Batch 1)*
+- [x] **05.** `status-log-diff` — `git status`, `git log`, `.gitignore` & `git diff` *(Batch 1)*
+
+### Group 2: Branching, Merging & GitHub (`git-collab`) — 5 lessons
+- [x] **06.** `branching-basics` — Branches (`git branch`, `git switch` / `checkout`) *(Batch 2)*
+- [x] **07.** `merging-conflicts` — Merging & Resolving Merge Conflicts *(Batch 2)*
+- [x] **08.** `remotes-github` — GitHub Remotes (`origin`), `push`, `pull` & `fetch` *(Batch 2)*
+- [x] **09.** `cloning-forking-pr` — Cloning, Forking & Pull Requests (PRs) *(Batch 2)*
+- [x] **10.** `undo-restore-reset` — Undoing Safely: `git restore`, `revert` & `reset` *(Batch 2)*
+
+### Group 3: Advanced Workflows & Capstone (`git-pro`) — 5 lessons
+- [x] **11.** `rebase-squash` — Clean History with `git rebase` & Interactive Squash *(Batch 3)*
+- [x] **12.** `stash-cherrypick-tags` — `git stash`, `cherry-pick` & Release Tags (`v1.0.0`) *(Batch 3)*
+- [x] **13.** `github-actions-ci` — GitHub Issues, Branch Protection & Actions CI Basics *(Batch 3)*
+- [x] **14.** `team-workflows-best-practices` — Conventional Commits, Feature Branches & Security (`.env`) *(Batch 3)*
+- [x] **15.** `open-source-pr-project` — Capstone: Full Branch → Commit → PR Collaboration Workflow *(Batch 3 — single-page capstone)*
+
+### Git & GitHub Batch Log
+- **Git Batch 1 (Lessons 01–05 — completes `git-basics`!):** `home` (single-page), `introduction`, `setup-init`, `staging-commits`, `status-log-diff` — written in `content/git-w3/batch-01.ts` with Exercises & Code Challenges in `content/git-w3/practice-b1-03.ts`, wired via `lib/seed/sync-git-w3.ts`, `/api/admin/tutorials/sync-git`, and `SyncGitW3Button.tsx`.
+- **Git Batch 2 (Lessons 06–10 — completes `git-collab`!):** `branching-basics`, `merging-conflicts`, `remotes-github`, `cloning-forking-pr`, `undo-restore-reset` — written in `content/git-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/git-w3/practice-b1-03.ts`.
+- **Git Batch 3 (Lessons 11–15 — Course & Roadmap 100% Complete!):** `rebase-squash`, `stash-cherrypick-tags`, `github-actions-ci`, `team-workflows-best-practices`, `open-source-pr-project` (single-page capstone) — written in `content/git-w3/batch-03.ts` with matching Exercises & Code Challenges for 11–14 in `content/git-w3/practice-b1-03.ts`. All 15 modern Git & GitHub chapters across 3 groups (and all 11 DevSchool roadmap courses!) are now 100% complete.
+
+
+
+
 
 

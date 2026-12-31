@@ -13,6 +13,8 @@ import { REACT_BATCH_02 } from './batch-02'
 import { REACT_BATCH_03 } from './batch-03'
 import { REACT_BATCH_04 } from './batch-04'
 import { REACT_BATCH_05 } from './batch-05'
+import { REACT_BATCH_06 } from './batch-06'
+import { REACT_BATCH_07 } from './batch-07'
 import { REACT_PRACTICE_B1_04 } from './practice-b1-04'
 import { REACT_PRACTICE_B5_07 } from './practice-b5-07'
 import { buildReactChapterSubLessons } from './sublessons'
@@ -31,6 +33,8 @@ const rawChapters: ReactChapterDef[] = [
   ...REACT_BATCH_03,
   ...REACT_BATCH_04,
   ...REACT_BATCH_05,
+  ...REACT_BATCH_06,
+  ...REACT_BATCH_07,
 ]
 
 /**

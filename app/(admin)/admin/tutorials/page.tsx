@@ -6,11 +6,23 @@ import SyncCssW3Button from '@/components/admin/SyncCssW3Button'
 import SyncJsW3Button from '@/components/admin/SyncJsW3Button'
 import SyncTsW3Button from '@/components/admin/SyncTsW3Button'
 import SyncReactW3Button from '@/components/admin/SyncReactW3Button'
+import SyncTailwindW3Button from '@/components/admin/SyncTailwindW3Button'
+import SyncNodeW3Button from '@/components/admin/SyncNodeW3Button'
+import SyncNextW3Button from '@/components/admin/SyncNextW3Button'
+import SyncSqlW3Button from '@/components/admin/SyncSqlW3Button'
+import SyncPythonW3Button from '@/components/admin/SyncPythonW3Button'
+import SyncGitW3Button from '@/components/admin/SyncGitW3Button'
 import { HTML_CHAPTERS } from '@/content/html-w3'
 import { CSS_CHAPTERS } from '@/content/css-w3'
 import { JS_CHAPTERS } from '@/content/js-w3'
 import { TS_CHAPTERS } from '@/content/ts-w3'
 import { REACT_CHAPTERS } from '@/content/react-w3'
+import { TAILWIND_CHAPTERS } from '@/content/tailwind-w3'
+import { NODE_CHAPTERS } from '@/content/node-w3'
+import { NEXT_CHAPTERS } from '@/content/next-w3'
+import { SQL_CHAPTERS } from '@/content/sql-w3'
+import { PYTHON_CHAPTERS } from '@/content/python-w3'
+import { GIT_CHAPTERS } from '@/content/git-w3'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -37,6 +49,12 @@ export default async function TutorialsPage() {
             <SyncJsW3Button totalCount={JS_CHAPTERS.length} />
             <SyncTsW3Button totalCount={TS_CHAPTERS.length} />
             <SyncReactW3Button totalCount={REACT_CHAPTERS.length} />
+            <SyncTailwindW3Button totalCount={TAILWIND_CHAPTERS.length} />
+            <SyncNodeW3Button totalCount={NODE_CHAPTERS.length} />
+            <SyncNextW3Button totalCount={NEXT_CHAPTERS.length} />
+            <SyncSqlW3Button totalCount={SQL_CHAPTERS.length} />
+            <SyncPythonW3Button totalCount={PYTHON_CHAPTERS.length} />
+            <SyncGitW3Button totalCount={GIT_CHAPTERS.length} />
             <Link href='/admin/tutorials/new' className='admin-btn'>+ New tutorial</Link>
           </div>
         }

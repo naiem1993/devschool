@@ -222,7 +222,7 @@ buggyRender(false); // সর্বনাশ! name-এ ঢুকে গেল 'S
 ## যাচাই কুইজ
 
 [[quiz]]`,
-    contentEn: `Ever wondered how React tells your first \`useState\` apart from your second one when neither takes a name? It matches Hooks strictly by **call order** across renders: slot 0, slot 1, slot 2.
+    contentEn: `Neither \`useState(0)\` nor \`useState('')\` takes a name, yet React still remembers which slot holds which value. It tracks Hooks strictly by **call order** across renders: slot 0, slot 1, slot 2.
 
 If a Hook sits inside an \`if\` branch or a loop, skipping it on the next render shifts every following slot out of alignment.
 

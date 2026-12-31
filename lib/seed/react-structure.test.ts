@@ -30,8 +30,18 @@ test('Modern W3Schools React course places Home first with unique ascending chap
   assert.equal(slugs[22], 'composition-children')
   assert.equal(slugs[23], 'use-memo')
   assert.equal(slugs[24], 'use-callback')
+  assert.equal(slugs[25], 'react-router-basics')
+  assert.equal(slugs[26], 'dynamic-routes')
+  assert.equal(slugs[27], 'navigation-layouts')
+  assert.equal(slugs[28], 'error-boundaries')
+  assert.equal(slugs[29], 'react-19-features')
+  assert.equal(slugs[30], 'react-typescript')
+  assert.equal(slugs[31], 'state-architecture')
+  assert.equal(slugs[32], 'testing-basics')
+  assert.equal(slugs[33], 'best-practices')
+  assert.equal(slugs[34], 'task-board-project')
 
-  assert.equal(slugs.length, 25)
+  assert.equal(slugs.length, 35)
   assert.equal(new Set(slugs).size, slugs.length)
 
   REACT_CHAPTERS.forEach((ch, idx) => {
@@ -40,8 +50,10 @@ test('Modern W3Schools React course places Home first with unique ascending chap
       assert.equal(ch.groupKey, 'react-basics', `${ch.slug} should be in react-basics`)
     } else if (idx < 20) {
       assert.equal(ch.groupKey, 'react-state', `${ch.slug} should be in react-state`)
-    } else {
+    } else if (idx < 30) {
       assert.equal(ch.groupKey, 'react-advanced', `${ch.slug} should be in react-advanced`)
+    } else {
+      assert.equal(ch.groupKey, 'react-real-world', `${ch.slug} should be in react-real-world`)
     }
   })
 })
