@@ -18,7 +18,7 @@ export default function TutorialPromo({
 
   return (
     <aside className="hidden lg:block w-[260px] flex-shrink-0">
-      <div className="sticky top-[128px] space-y-4">
+      <div className="sticky top-[108px] space-y-4">
         {/* DevSchool Pro */}
         <div className="rounded-xl border border-emerald-200/70 dark:border-emerald-900/40 bg-gradient-to-br from-[#22C55E]/10 to-[#10B981]/5 dark:from-[#22C55E]/10 dark:to-[#10B981]/5 p-5 text-center">
           <div className="text-3xl mb-2">🚀</div>

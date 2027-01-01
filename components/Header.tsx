@@ -77,6 +77,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { path } = stripLocale(pathname || '/');
+  const isHome = path === '/' || path === '';
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -96,9 +97,21 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-[100] w-full px-3 sm:px-6 lg:px-8 pt-3 pb-2 transition-all">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex h-14 sm:h-16 items-center justify-between gap-3 px-3.5 sm:px-6 rounded-full border border-emerald-500/35 dark:border-emerald-500/30 bg-[#f2fbf4]/95 dark:bg-[#050806]/92 backdrop-blur-xl shadow-[0_0_24px_rgba(34,197,94,0.12)]">
+    <header
+      className={
+        isHome
+          ? 'sticky top-0 z-[100] w-full px-3 sm:px-6 lg:px-8 pt-3 pb-2 transition-all'
+          : 'sticky top-0 z-[100] w-full border-b border-slate-200/80 dark:border-white/[0.08] bg-[#f2fbf4]/90 dark:bg-[#050806]/90 backdrop-blur-xl transition-all'
+      }
+    >
+      <div className={isHome ? 'mx-auto max-w-7xl' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
+        <div
+          className={
+            isHome
+              ? 'flex h-14 sm:h-16 items-center justify-between gap-3 px-3.5 sm:px-6 rounded-full border border-emerald-500/35 dark:border-emerald-500/30 bg-[#f2fbf4]/95 dark:bg-[#050806]/92 backdrop-blur-xl shadow-[0_0_24px_rgba(34,197,94,0.12)]'
+              : 'flex h-16 items-center justify-between gap-4'
+          }
+        >
           {/* Left Zone: Mobile menu toggle + crisp wordmark with LEARN & CODE subtitle */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
             <button
@@ -154,15 +167,8 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right Zone: Support Us button + Language toggle + desktop theme icon */}
+          {/* Right Zone: Language toggle + desktop theme icon (No support button) */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <Link
-              href={localeHref(locale, '/donate')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#22C55E] hover:bg-[#4ADE80] text-[#050806] text-xs font-bold transition-all shadow-[0_0_14px_rgba(34,197,94,0.3)] hover:scale-[1.02]"
-            >
-              <span>💚</span>
-              <span>{locale === 'en' ? 'Support Us' : 'সাপোর্ট করুন'}</span>
-            </Link>
             <LanguageSwitcher />
             <div className="hidden md:flex">
               <ThemeToggle />
@@ -206,15 +212,6 @@ export default function Header() {
                   </Link>
                 );
               })}
-
-              <Link
-                href={localeHref(locale, '/donate')}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded-xl text-[14px] font-bold bg-[#22C55E] text-[#050806] shadow-sm hover:bg-[#4ADE80] transition-colors"
-              >
-                <span>💚</span>
-                <span>{locale === 'en' ? 'Support DevSchool' : 'DevSchool-কে সাপোর্ট করুন'}</span>
-              </Link>
 
               <div className="pt-2 mt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
                 <ThemeToggle variant="row" />

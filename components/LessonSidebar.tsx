@@ -121,7 +121,7 @@ export default function LessonSidebar({
         onClick={() => setOpen(false)}
         aria-hidden="true"
         className={[
-          'fixed inset-x-0 top-[110px] bottom-0 z-[55] lg:hidden',
+          'fixed inset-x-0 top-[108px] bottom-0 z-[55] lg:hidden',
           'bg-black/40 backdrop-blur-[2px]',
           'transition-opacity duration-200',
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none',
@@ -132,11 +132,11 @@ export default function LessonSidebar({
         ref={asideRef}
         className={[
           'w-[270px] lg:w-[250px] flex-shrink-0',
-          // Mobile starts directly below Header + LanguageTabs
+          // Mobile starts directly below Header + LanguageTabs (64px + 44px = 108px)
           // Desktop sticky under Header + LanguageTabs
-          'fixed lg:sticky top-[120px] lg:top-[128px] bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
+          'fixed lg:sticky top-[108px] bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
           'lg:self-start',
-          'overflow-y-auto sidebar-scroll lg:max-h-[calc(100vh-128px)]',
+          'overflow-y-auto sidebar-scroll lg:max-h-[calc(100vh-108px)]',
           'bg-gradient-to-b from-white to-[#F2FBF4]',
           'dark:from-[#080c0a] dark:to-[#050806]',
           'border-r border-slate-200 dark:border-emerald-900/40',
