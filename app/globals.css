@@ -289,36 +289,48 @@ html.theme-changing *::after {
 }
 
 /* ============================================
+   Hide horizontal scrollbar where custom arrows handle scroll (LanguageTabs)
+   ============================================ */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
    Tutorial Sidebar — long list scroll (Style #5)
    W3Schools-এর মতো: list বেশি হলে ভেতরে scroll,
-   সাথে thin brand-green scrollbar (visible + subtle)
+   সাথে ultra-subtle thin scrollbar
    ============================================ */
 .sidebar-scroll {
   scrollbar-width: thin;                         /* Firefox */
-  scrollbar-color: rgba(34, 197, 94, 0.45) transparent;
+  scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
   scroll-behavior: smooth;
 }
 .sidebar-scroll::-webkit-scrollbar {
-  width: 6px;                                    /* Chrome/Safari/Edge */
+  width: 5px;                                    /* Chrome/Safari/Edge */
+  height: 5px;
 }
 .sidebar-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(34, 197, 94, 0.35);
+  background: rgba(100, 116, 139, 0.28);
   border-radius: 9999px;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 197, 94, 0.6);
+  background: rgba(34, 197, 94, 0.5);
 }
 .dark .sidebar-scroll {
-  scrollbar-color: rgba(74, 222, 128, 0.45) transparent;
+  scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
 }
 .dark .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(74, 222, 128, 0.35);
+  background: rgba(148, 163, 184, 0.2);
 }
 .dark .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(74, 222, 128, 0.6);
+  background: rgba(74, 222, 128, 0.45);
 }
 
 /* ============================================

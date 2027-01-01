@@ -136,7 +136,7 @@ export default function LessonSidebar({
           // Desktop sticky under Header + LanguageTabs
           'fixed lg:sticky top-[108px] bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
           'lg:self-start',
-          'overflow-y-auto sidebar-scroll lg:max-h-[calc(100vh-108px)]',
+          'overflow-y-auto overflow-x-hidden sidebar-scroll lg:max-h-[calc(100vh-108px)]',
           'bg-gradient-to-b from-white to-[#F2FBF4]',
           'dark:from-[#080c0a] dark:to-[#050806]',
           'border-r border-slate-200 dark:border-emerald-900/40',
@@ -157,9 +157,13 @@ export default function LessonSidebar({
                 return (
                   <li
                     key={'g-' + section.group.id}
-                    className={`${isFirst ? 'mt-2' : 'mt-5'} mb-1.5 px-4`}
+                    className={
+                      isFirst
+                        ? 'mt-1.5 mb-2 mx-3 px-1 pb-2 border-b border-slate-200/70 dark:border-emerald-900/35'
+                        : 'mt-5 mb-2 mx-3 px-1 pt-4 pb-1.5 border-t border-b border-slate-200/70 dark:border-emerald-900/35'
+                    }
                   >
-                    <span className="block text-[12px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-300">
+                    <span className="block text-[11px] font-extrabold tracking-[0.14em] uppercase text-slate-400 dark:text-[#7c9c89]">
                       {section.group.title}
                     </span>
                   </li>
@@ -181,9 +185,10 @@ export default function LessonSidebar({
                       : undefined
                   }
                 >
-                  <div className="flex items-stretch">
+                  <div className="flex items-stretch min-w-0">
                     <Link
                       href={chapterUrl}
+                      title={ch.title}
                       onClick={(e) => {
                         const onFirstLesson = isActiveChapter && !activeLessonSlug
                         if (hasLessons && onFirstLesson) {
@@ -197,7 +202,7 @@ export default function LessonSidebar({
                         setOpen(false)
                       }}
                       className={[
-                        'flex-1 flex items-center pl-4 pr-2 py-2 text-[13.5px] leading-snug transition-colors',
+                        'flex-1 min-w-0 flex items-center pl-5 pr-2 py-2 text-[13.5px] leading-snug transition-colors',
                         isActiveChapter && !hasLessons
                           ? 'bg-[#22C55E] text-[#050806] font-bold'
                           : isActiveChapter
@@ -240,9 +245,10 @@ export default function LessonSidebar({
                             <li key={lesson.id}>
                               <Link
                                 href={href}
+                                title={lesson.title}
                                 onClick={() => setOpen(false)}
                                 className={[
-                                  'block pl-8 pr-4 py-1.5 text-[13px] transition-colors',
+                                  'block pl-8 pr-4 py-1.5 text-[13px] truncate transition-colors',
                                   isActiveLesson
                                     ? 'bg-[#22C55E] text-[#050806] font-bold'
                                     : 'text-slate-600 dark:text-slate-300 hover:bg-[#22C55E]/10 hover:text-[#15803d] dark:hover:text-[#4ADE80]',
