@@ -96,17 +96,17 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-slate-200/80 dark:border-white/[0.08] bg-[#f2fbf4]/90 dark:bg-[#050806]/90 backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3">
-          {/* Left Zone: Mobile menu toggle + crisp wordmark */}
-          <div className="flex items-center gap-2.5 shrink-0 min-w-0">
+    <header className="sticky top-0 z-[100] w-full px-3 sm:px-6 lg:px-8 pt-3 pb-2 transition-all">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex h-14 sm:h-16 items-center justify-between gap-3 px-3.5 sm:px-6 rounded-full border border-emerald-500/35 dark:border-emerald-500/30 bg-[#f2fbf4]/95 dark:bg-[#050806]/92 backdrop-blur-xl shadow-[0_0_24px_rgba(34,197,94,0.12)]">
+          {/* Left Zone: Mobile menu toggle + crisp wordmark with LEARN & CODE subtitle */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={dict.common.toggleMenu}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-[#4ADE80] transition-colors shrink-0 cursor-pointer"
+              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-[#4ADE80] transition-colors shrink-0 cursor-pointer"
             >
               <BurgerIcon open={mobileMenuOpen} />
             </button>
@@ -114,14 +114,19 @@ export default function Header() {
             <Link
               href={localeHref(locale, '/')}
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
+              className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group"
               aria-label={dict.common.logoAria}
             >
-              <BrandMark className="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
-              <span className="text-[17px] font-extrabold tracking-[-0.025em] leading-none">
-                <span className="text-[#15803D] dark:text-[#4ADE80]">Dev</span>
-                <span className="text-slate-900 dark:text-white">School</span>
-              </span>
+              <BrandMark className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
+              <div className="flex flex-col">
+                <span className="text-[17px] sm:text-[18px] font-extrabold tracking-[-0.025em] leading-none">
+                  <span className="text-[#15803D] dark:text-[#4ADE80]">Dev</span>
+                  <span className="text-slate-900 dark:text-white">School</span>
+                </span>
+                <span className="text-[8px] sm:text-[8.5px] font-bold tracking-[0.18em] text-[#15803D]/80 dark:text-[#4ADE80]/80 uppercase mt-0.5">
+                  LEARN &amp; CODE
+                </span>
+              </div>
             </Link>
           </div>
 
@@ -137,9 +142,9 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-3 py-2 text-[14px] whitespace-nowrap shrink-0 rounded-lg transition-colors ${
+                  className={`relative px-3 py-1.5 text-[14px] whitespace-nowrap shrink-0 rounded-full transition-colors ${
                     isActive
-                      ? 'text-[#15803D] dark:text-[#4ADE80] font-semibold bg-emerald-500/[0.08]'
+                      ? 'text-[#15803D] dark:text-[#4ADE80] font-semibold bg-emerald-500/[0.12]'
                       : 'text-slate-600 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.04]'
                   }`}
                 >
@@ -149,8 +154,15 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right Zone: Language toggle + desktop theme icon (theme toggle lives inside menu on mobile) */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right Zone: Support Us button + Language toggle + desktop theme icon */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <Link
+              href={localeHref(locale, '/donate')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#22C55E] hover:bg-[#4ADE80] text-[#050806] text-xs font-bold transition-all shadow-[0_0_14px_rgba(34,197,94,0.3)] hover:scale-[1.02]"
+            >
+              <span>💚</span>
+              <span>{locale === 'en' ? 'Support Us' : 'সাপোর্ট করুন'}</span>
+            </Link>
             <LanguageSwitcher />
             <div className="hidden md:flex">
               <ThemeToggle />
@@ -194,6 +206,15 @@ export default function Header() {
                   </Link>
                 );
               })}
+
+              <Link
+                href={localeHref(locale, '/donate')}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-center gap-2 min-h-[44px] px-3.5 rounded-xl text-[14px] font-bold bg-[#22C55E] text-[#050806] shadow-sm hover:bg-[#4ADE80] transition-colors"
+              >
+                <span>💚</span>
+                <span>{locale === 'en' ? 'Support DevSchool' : 'DevSchool-কে সাপোর্ট করুন'}</span>
+              </Link>
 
               <div className="pt-2 mt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
                 <ThemeToggle variant="row" />

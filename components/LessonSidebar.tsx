@@ -132,11 +132,11 @@ export default function LessonSidebar({
         ref={asideRef}
         className={[
           'w-[270px] lg:w-[250px] flex-shrink-0',
-          // Mobile starts directly below Header (65px) + LanguageTabs (45px) = 110px
-          // Desktop sticky under Header (64px)
-          'fixed lg:sticky top-[110px] lg:top-16 bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
+          // Mobile starts directly below Header + LanguageTabs
+          // Desktop sticky under Header + LanguageTabs
+          'fixed lg:sticky top-[120px] lg:top-[128px] bottom-0 lg:bottom-auto left-0 z-[60] lg:z-auto',
           'lg:self-start',
-          'overflow-y-auto sidebar-scroll lg:max-h-[calc(100vh-64px)]',
+          'overflow-y-auto sidebar-scroll lg:max-h-[calc(100vh-128px)]',
           'bg-gradient-to-b from-white to-[#F2FBF4]',
           'dark:from-[#080c0a] dark:to-[#050806]',
           'border-r border-slate-200 dark:border-emerald-900/40',

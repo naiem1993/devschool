@@ -84,7 +84,7 @@ export default function LanguageTabs({
     'hidden sm:flex shrink-0 w-8 items-center justify-center text-slate-500 hover:text-emerald-700 dark:hover:text-[#4ADE80] transition-colors'
 
   return (
-    <div className="sticky top-16 z-[70] border-b border-emerald-200/70 dark:border-emerald-900/40 bg-[#F2FBF4]/95 dark:bg-[#050806]/95 backdrop-blur-xl">
+    <div className="sticky top-[76px] sm:top-[84px] z-[70] border-b border-emerald-200/70 dark:border-emerald-900/40 bg-[#F2FBF4]/95 dark:bg-[#050806]/95 backdrop-blur-xl">
       <div className="flex items-stretch h-11">
         {/* ☰ Mobile tutorial menu — w3schools-এর মতো sub-nav-এর একদম বামে (dark square)।
             শুধু mobile/tablet-এ (lg:hidden), কারণ sidebar ওখানেই drawer হয়ে বেরোয়।
