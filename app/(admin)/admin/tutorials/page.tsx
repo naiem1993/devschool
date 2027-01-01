@@ -12,6 +12,8 @@ import SyncNextW3Button from '@/components/admin/SyncNextW3Button'
 import SyncSqlW3Button from '@/components/admin/SyncSqlW3Button'
 import SyncPythonW3Button from '@/components/admin/SyncPythonW3Button'
 import SyncGitW3Button from '@/components/admin/SyncGitW3Button'
+import SyncBootstrapW3Button from '@/components/admin/SyncBootstrapW3Button'
+import SyncSassW3Button from '@/components/admin/SyncSassW3Button'
 import { HTML_CHAPTERS } from '@/content/html-w3'
 import { CSS_CHAPTERS } from '@/content/css-w3'
 import { JS_CHAPTERS } from '@/content/js-w3'
@@ -23,6 +25,8 @@ import { NEXT_CHAPTERS } from '@/content/next-w3'
 import { SQL_CHAPTERS } from '@/content/sql-w3'
 import { PYTHON_CHAPTERS } from '@/content/python-w3'
 import { GIT_CHAPTERS } from '@/content/git-w3'
+import { BOOTSTRAP_CHAPTERS } from '@/content/bootstrap-w3'
+import { SASS_CHAPTERS } from '@/content/sass-w3'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 
@@ -55,6 +59,8 @@ export default async function TutorialsPage() {
             <SyncSqlW3Button totalCount={SQL_CHAPTERS.length} />
             <SyncPythonW3Button totalCount={PYTHON_CHAPTERS.length} />
             <SyncGitW3Button totalCount={GIT_CHAPTERS.length} />
+            <SyncBootstrapW3Button totalCount={BOOTSTRAP_CHAPTERS.length} />
+            <SyncSassW3Button totalCount={SASS_CHAPTERS.length} />
             <Link href='/admin/tutorials/new' className='admin-btn'>+ New tutorial</Link>
           </div>
         }

@@ -360,22 +360,48 @@ Write **5 lessons per batch** (`content/js-w3/batch-XX.ts`), keeping `home` and 
 
 ---
 
-## 9. Master Modern Course Roadmap (W3Schools-Style, Easy & Connected)
+## 9. Master Modern Course Roadmap (All W3Schools + Extra)
 
 1. **Web Core (100% Done):**
    - [x] `html` — HTML5 (59 chapters)
    - [x] `css` — CSS3 (52 chapters)
    - [x] `javascript` — JavaScript (50 chapters)
-2. **Modern JS Ecosystem (Next):**
+2. **Modern JS Ecosystem (100% Done):**
    - [x] `typescript` — TypeScript (30 chapters, 6 batches — 100% Done!) — safe modern JS foundation
    - [x] `react` — React (35 chapters, 7 batches — 100% Done!) — modern UI with Hooks, State, Routing, React 19 & Capstone
-   - [x] `tailwind` — Tailwind CSS (20 chapters, 4 batches — 100% Done!) — modern replacement for Bootstrap
+   - [x] `tailwind` — Tailwind CSS (20 chapters, 4 batches — 100% Done!) — utility-first CSS
    - [x] `nodejs` — Node.js & Express (30 chapters, 6 batches — 100% Done!) — backend JS, REST APIs, Auth basics
    - [x] `nextjs` — Next.js (25 chapters, 5 batches — 100% Done!) — full-stack React + Node apps
-3. **Database, Multi-Purpose & Tools:**
+3. **Database, Multi-Purpose & Tools (100% Done):**
    - [x] `sql` — SQL & PostgreSQL (30 chapters, 6 batches — 100% Done!) — relational database mastery
-   - [x] `python` — Python (~40–45 chapters) — beginner-friendly general & backend language *(100% complete — 40 chapters across 4 groups)*
-   - [x] `git` — Git & GitHub (~15 chapters) — real-world workflow & deployment *(100% complete — 15 chapters across 3 groups)*
+   - [x] `python` — Python 3 (40 chapters, 8 batches — 100% Done!) — beginner-friendly general & backend language
+   - [x] `git` — Git & GitHub (15 chapters, 3 batches — 100% Done!) — real-world workflow & deployment
+4. **W3Schools Web & Frontend Libraries:**
+   - [x] `bootstrap` — Bootstrap 5 (25 chapters, 5 batches — 100% Done!) — responsive grid, components, forms & dashboard capstone
+   - [ ] `sass` — Sass / SCSS (~15 chapters) — variables, nesting, mixins & modular CSS
+   - [ ] `jquery` — jQuery (~20 chapters) — DOM selectors, effects & legacy codebase maintenance
+   - [ ] `vue` — Vue.js (~25 chapters) — reactive UI, directives, composition API & routing
+   - [ ] `angular` — Angular (~25 chapters) — components, signals, services & routing
+5. **W3Schools Core Languages & Backend (Planned):**
+   - [ ] `c` — C Programming (~30 chapters) — pointers, memory, structs & systems foundation
+   - [ ] `cpp` — C++ (~35 chapters) — OOP, STL, memory & competitive programming
+   - [ ] `java` — Java (~35 chapters) — OOP, Collections, Streams & Spring intro
+   - [ ] `csharp` — C# & .NET Basics (~30 chapters) — LINQ, OOP & modern .NET
+   - [ ] `php` — PHP 8 (~30 chapters) — forms, sessions, PDO & server-side web
+   - [ ] `go` — Go / Golang (~25 chapters) — goroutines, channels & fast backend APIs
+   - [ ] `kotlin` — Kotlin (~25 chapters) — null safety, coroutines & Android-ready syntax
+   - [ ] `django` — Django (~25 chapters) — Python full-stack web, ORM, admin & auth
+6. **W3Schools Databases, Data Science & CS (Planned):**
+   - [ ] `mongodb` — MongoDB & NoSQL (~20 chapters) — documents, aggregation & schema patterns
+   - [ ] `numpy` — NumPy (~20 chapters) — arrays, broadcasting & vectorized math
+   - [ ] `pandas` — Pandas (~20 chapters) — DataFrames, cleaning, grouping & CSV/JSON analysis
+   - [ ] `dsa` — Data Structures & Algorithms (~30 chapters) — arrays, trees, graphs, sorting & DP
+   - [ ] `cybersecurity` — Cyber Security Basics (~20 chapters) — web security, OWASP, auth & encryption
+7. **Extra Modern Career Tracks (Beyond W3Schools — Planned):**
+   - [ ] `rust` — Rust Programming (~25 chapters) — ownership, borrowing, traits & fearless concurrency
+   - [ ] `docker` — Docker & Containers (~20 chapters) — images, Dockerfiles, Compose & deployment
+   - [ ] `linux-bash` — Linux & Bash Scripting (~20 chapters) — shell mastery, permissions, SSH & servers
+   - [ ] `ai-ml` — AI, Machine Learning & LLM Engineering (~25 chapters) — ML basics, embeddings, RAG & AI apps
 
 ---
 
@@ -772,6 +798,80 @@ Write **5 lessons per batch** (`content/git-w3/batch-XX.ts`), keeping `home` and
 - **Git Batch 1 (Lessons 01–05 — completes `git-basics`!):** `home` (single-page), `introduction`, `setup-init`, `staging-commits`, `status-log-diff` — written in `content/git-w3/batch-01.ts` with Exercises & Code Challenges in `content/git-w3/practice-b1-03.ts`, wired via `lib/seed/sync-git-w3.ts`, `/api/admin/tutorials/sync-git`, and `SyncGitW3Button.tsx`.
 - **Git Batch 2 (Lessons 06–10 — completes `git-collab`!):** `branching-basics`, `merging-conflicts`, `remotes-github`, `cloning-forking-pr`, `undo-restore-reset` — written in `content/git-w3/batch-02.ts` with matching Exercises & Code Challenges in `content/git-w3/practice-b1-03.ts`.
 - **Git Batch 3 (Lessons 11–15 — Course & Roadmap 100% Complete!):** `rebase-squash`, `stash-cherrypick-tags`, `github-actions-ci`, `team-workflows-best-practices`, `open-source-pr-project` (single-page capstone) — written in `content/git-w3/batch-03.ts` with matching Exercises & Code Challenges for 11–14 in `content/git-w3/practice-b1-03.ts`. All 15 modern Git & GitHub chapters across 3 groups (and all 11 DevSchool roadmap courses!) are now 100% complete.
+
+---
+
+## 18. W3Schools Bootstrap 5 Serial Checklist (`slug: 'bootstrap'`)
+
+Write **5 lessons per batch** (`content/bootstrap-w3/batch-XX.ts`), keeping `home` and `portfolio-dashboard-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Bootstrap`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-bootstrap`). Offline-safe TryIt sandboxes mirror Bootstrap 5 styling in `<style>` + vanilla JS (no `window.alert()`, only `tip|note|warn|important|solution` callout tags).
+
+### Group 1: Bootstrap 5 Basics (`bs-basics`) — 7 lessons
+- [x] **01.** `home` — Bootstrap 5 Home *(Batch 1 — single-page)*
+- [x] **02.** `get-started` — Bootstrap 5 Get Started (CDN & Bundle) *(Batch 1)*
+- [x] **03.** `containers` — Bootstrap 5 Containers *(Batch 1)*
+- [x] **04.** `grid-basic` — Bootstrap 5 Grid Basic *(Batch 1)*
+- [x] **05.** `typography` — Bootstrap 5 Typography *(Batch 1)*
+- [x] **06.** `colors` — Bootstrap 5 Colors *(Batch 2)*
+- [x] **07.** `tables` — Bootstrap 5 Tables *(Batch 2)*
+
+### Group 2: Core UI Components (`bs-components`) — 8 lessons
+- [x] **08.** `images-alerts` — Bootstrap 5 Images & Alerts *(Batch 2)*
+- [x] **09.** `buttons-badges` — Bootstrap 5 Buttons, Button Groups & Badges *(Batch 2)*
+- [x] **10.** `progress-spinners` — Bootstrap 5 Progress Bars & Spinners *(Batch 2)*
+- [x] **11.** `cards` — Bootstrap 5 Cards *(Batch 3)*
+- [x] **12.** `dropdowns-collapse` — Bootstrap 5 Dropdowns & Collapse / Accordion *(Batch 3)*
+- [x] **13.** `navs-tabs` — Bootstrap 5 Navs, Tabs & Pills *(Batch 3)*
+- [x] **14.** `navbar` — Bootstrap 5 Responsive Navbar *(Batch 3)*
+- [x] **15.** `carousel-modal` — Bootstrap 5 Modal, Carousel & Toast *(Batch 3)*
+
+### Group 3: Forms & Utilities (`bs-forms-utils`) — 5 lessons
+- [x] **16.** `forms-inputs` — Bootstrap 5 Forms & Floating Labels *(Batch 4)*
+- [x] **17.** `select-checks-range` — Bootstrap 5 Select, Checks & Range *(Batch 4)*
+- [x] **18.** `form-validation` — Bootstrap 5 Form Validation *(Batch 4)*
+- [x] **19.** `flex-utilities` — Bootstrap 5 Flex Utilities *(Batch 4)*
+- [x] **20.** `spacing-sizing-helpers` — Bootstrap 5 Spacing & Dark Mode *(Batch 4)*
+
+### Group 4: Grid Mastery & Project (`bs-grid-project`) — 5 lessons
+- [x] **21.** `grid-breakpoints` — Bootstrap 5 Grid Breakpoints *(Batch 5)*
+- [x] **22.** `grid-advanced` — Bootstrap 5 Offsets, Ordering & Nesting *(Batch 5)*
+- [x] **23.** `icons-customization` — Bootstrap Icons & Customization *(Batch 5)*
+- [x] **24.** `best-practices` — Bootstrap 5 Best Practices *(Batch 5)*
+- [x] **25.** `portfolio-dashboard-project` — Capstone: Responsive SaaS Dashboard *(Batch 5 — single-page capstone)*
+
+### Bootstrap 5 Batch Log
+- **Bootstrap Batches 1–5 (Lessons 01–25 — Course Complete!):** `batch-01.ts` through `batch-05.ts` with Exercises & Code Challenges in `practice-b1-03.ts` and `practice-b4-05.ts`, wired via `lib/seed/sync-bootstrap-w3.ts`, `/api/admin/tutorials/sync-bootstrap`, and `SyncBootstrapW3Button.tsx`. All 25 Bootstrap 5 chapters across 4 groups are 100% complete.
+
+---
+
+## 19. W3Schools Sass / SCSS Serial Checklist (`slug: 'sass'`)
+
+Write **5 lessons per batch** (`content/sass-w3/batch-XX.ts`), keeping `home` and `design-system-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Sync live via **`Sync Sass`** button on `/admin/tutorials` (`POST /api/admin/tutorials/sync-sass`).
+
+### Group 1: Sass Basics & Syntax (`sass-basics`) — 5 lessons
+- [x] **01.** `home` — Sass / SCSS Home *(Batch 1 — single-page)*
+- [x] **02.** `introduction` — SCSS vs Indented Syntax *(Batch 1)*
+- [x] **03.** `setup-compilation` — Setup & Compilation with Dart Sass *(Batch 1)*
+- [x] **04.** `variables-scope` — Variables, `!default` & Scope *(Batch 1)*
+- [x] **05.** `nesting-parent-selector` — Nesting & Parent Selector (`&`) *(Batch 1)*
+
+### Group 2: Partials, Mixins & Logic (`sass-modular`) — 5 lessons
+- [x] **06.** `partials-use-forward` — Partials, `@use` & `@forward` *(Batch 2)*
+- [x] **07.** `mixins-include` — `@mixin` & `@include` *(Batch 2)*
+- [x] **08.** `extend-inheritance` — `@extend` & `%placeholder` *(Batch 2)*
+- [x] **09.** `operators-functions` — Math Operators & Custom `@function` *(Batch 2)*
+- [x] **10.** `lists-maps` — Lists & Maps *(Batch 2)*
+
+### Group 3: Control Flow, Modules & Project (`sass-pro`) — 5 lessons
+- [x] **11.** `conditionals-if-else` — `@if`, `@else if` & `@else` *(Batch 3)*
+- [x] **12.** `loops-each-for-while` — Loops (`@each`, `@for`, `@while`) *(Batch 3)*
+- [x] **13.** `builtin-modules` — Built-in Modules (`sass:color`, `sass:string`, `sass:map`) *(Batch 3)*
+- [x] **14.** `architecture-best-practices` — 7-1 Architecture & Best Practices *(Batch 3)*
+- [x] **15.** `design-system-project` — Capstone: Modular SCSS Design System Kit *(Batch 3 — single-page capstone)*
+
+### Sass Batch Log
+- **Sass Batches 1–3 (Lessons 01–15 — Course Complete!):** `batch-01.ts` through `batch-03.ts` with Exercises & Code Challenges in `practice.ts`, wired via `lib/seed/sync-sass-w3.ts`, `/api/admin/tutorials/sync-sass`, and `SyncSassW3Button.tsx`. All 15 Sass / SCSS chapters across 3 groups are 100% complete.
+
+
 
 
 
