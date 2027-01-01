@@ -3,8 +3,8 @@ import type { PyGroupDef } from './types'
 export const PYTHON_GROUPS: PyGroupDef[] = [
   {
     key: 'py-basics',
-    titleBn: 'Python ফান্ডামেন্টালস',
-    titleEn: 'Python Fundamentals',
+    titleBn: 'Python টিউটোরিয়াল',
+    titleEn: 'Python Tutorial',
     sortOrder: 1,
   },
   {

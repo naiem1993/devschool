@@ -7,8 +7,8 @@ import {
 
 const TUTORIAL_SLUG = 'python'
 const TUTORIAL_DATA = {
-  titleBn: 'Python ৩ প্রোগ্রামিং টিউটোরিয়াল',
-  titleEn: 'Python 3 Programming Tutorial',
+  titleBn: 'Python টিউটোরিয়াল',
+  titleEn: 'Python Tutorial',
   descriptionBn:
     'সহজ বাংলায় আধুনিক Python 3 শিখুন — ভ্যারিয়েবল, ফাংশন, লিস্ট/ডিকশনারি, OOP, ফাইল হ্যান্ডলিং, API, pytest ও Expense Tracker CLI প্রজেক্টসহ।',
   descriptionEn:
