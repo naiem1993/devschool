@@ -18,12 +18,7 @@ type PageProps = {
   params: Promise<{ locale: string; slug: string; chapter: string }>
 }
 
-export const revalidate = 86400
-
-/** সব published tutorial-এর সব chapter-এর জন্য static params */
-export async function generateStaticParams() {
-  return []
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug, chapter } = await params

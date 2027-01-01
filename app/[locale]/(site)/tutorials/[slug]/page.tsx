@@ -14,9 +14,7 @@ type PageProps = {
   params: Promise<{ locale: string; slug: string }>
 }
 
-// Pure static — admin save করলে `revalidateTutorialPaths()` দিয়ে on-demand refresh হয়।
-// ১ দিনের safety net: কোনো mutation route revalidate করতে ভুলে গেলে এই auto-refresh ধরবে।
-export const revalidate = 86400
+export const dynamic = 'force-dynamic'
 
 // একই request-এ generateMetadata ও TutorialPage — দুটো থেকেই ডাকা হয়।
 // React cache() থাকায় Prisma কোয়েরি একবারই চলে (double-fetch বন্ধ)।
@@ -34,10 +32,6 @@ const getTutorial = cache(async (slug: string) => {
     },
   })
 })
-
-export async function generateStaticParams() {
-  return []
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { Plus_Jakarta_Sans, Hind_Siliguri, JetBrains_Mono } from "next/font/google";
 import { SITE_URL } from "@/lib/site-url";
-import { LOCALES, isLocale, type Locale } from "@/lib/i18n/config";
+import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import ThemeProvider from "@/components/ThemeProvider";
@@ -127,11 +127,6 @@ export async function generateMetadata({
   };
 }
 
-// দুই ভাষার পেজ build-time-এ pre-render করার জন্য
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
-}
-
 export default async function LocaleRootLayout({
   children,
   params,
@@ -148,8 +143,15 @@ export default async function LocaleRootLayout({
   // localStorage শুধু client-এ পড়া যায়, তাই soft navigation (locale switch)
   // -এ React <html> re-render করলে class wipe হয়ে flash হতো। Cookie দিয়ে
   // server-এই .dark class ধরে রাখি → flash সম্পূর্ণ বন্ধ।
-  const themeCookie = (await cookies()).get("theme")?.value;
-  const isDark = themeCookie !== "light";
+  let isDark = true;
+  try {
+    const cookieStore = await cookies();
+    const themeCookie = cookieStore.get("theme")?.value;
+    isDark = themeCookie !== "light";
+  } catch {
+    // Fallback if cookies() is inaccessible during render
+    isDark = true;
+  }
 
   return (
     <html

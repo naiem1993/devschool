@@ -10,9 +10,7 @@ import { isLocale, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 
 type PageProps = { params: Promise<{ locale: string; id: string }> }
 
-export async function generateStaticParams() {
-  return []
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: rawLocale, id } = await params
