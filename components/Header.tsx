@@ -104,7 +104,7 @@ export default function Header() {
           : 'sticky top-0 z-[100] w-full border-b border-slate-200/80 dark:border-white/[0.08] bg-[#f2fbf4]/90 dark:bg-[#050806]/90 backdrop-blur-xl transition-all'
       }
     >
-      <div className={isHome ? 'mx-auto max-w-7xl' : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
+      <div className={isHome ? 'mx-auto max-w-7xl' : 'w-full px-4 sm:px-6'}>
         <div
           className={
             isHome
