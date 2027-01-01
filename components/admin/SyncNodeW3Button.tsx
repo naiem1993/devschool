@@ -16,7 +16,7 @@ type SyncResult = {
 export default function SyncNodeW3Button({ totalCount }: { totalCount: number }) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
-  const [clean, setClean] = useState(true)
+  const [clean, setClean] = useState(false)
   const [busy, setBusy] = useState(false)
   const [progress, setProgress] = useState<string | null>(null)
   const [pinOpen, setPinOpen] = useState(false)

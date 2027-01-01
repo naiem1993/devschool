@@ -1,6 +1,7 @@
 import AdminHeader from '@/components/admin/AdminHeader'
 import DataCard, { EmptyRow, thClass, trClass, tdClass } from '@/components/admin/DataCard'
 import DeleteButton from '@/components/admin/DeleteButton'
+import SyncAllTutorialsButton from '@/components/admin/SyncAllTutorialsButton'
 import SyncHtmlW3Button from '@/components/admin/SyncHtmlW3Button'
 import SyncCssW3Button from '@/components/admin/SyncCssW3Button'
 import SyncJsW3Button from '@/components/admin/SyncJsW3Button'
@@ -48,6 +49,7 @@ export default async function TutorialsPage() {
         subtitle={`${items.length} records`}
         action={
           <div className='flex items-center gap-2 flex-wrap'>
+            <SyncAllTutorialsButton />
             <SyncHtmlW3Button totalCount={HTML_CHAPTERS.length} />
             <SyncCssW3Button totalCount={CSS_CHAPTERS.length} />
             <SyncJsW3Button totalCount={JS_CHAPTERS.length} />
