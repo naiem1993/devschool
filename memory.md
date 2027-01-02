@@ -378,13 +378,13 @@ Write **5 lessons per batch** (`content/js-w3/batch-XX.ts`), keeping `home` and 
    - [x] `git` — Git & GitHub (15 chapters, 3 batches — 100% Done!) — real-world workflow & deployment
 4. **W3Schools Web & Frontend Libraries:**
    - [x] `bootstrap` — Bootstrap 5 (25 chapters, 5 batches — 100% Done!) — responsive grid, components, forms & dashboard capstone
-   - [ ] `sass` — Sass / SCSS (~15 chapters) — variables, nesting, mixins & modular CSS
-   - [ ] `jquery` — jQuery (~20 chapters) — DOM selectors, effects & legacy codebase maintenance
-   - [ ] `vue` — Vue.js (~25 chapters) — reactive UI, directives, composition API & routing
-   - [ ] `angular` — Angular (~25 chapters) — components, signals, services & routing
+   - [x] `sass` — Sass / SCSS (15 chapters, 3 batches — 100% Done!) — variables, nesting, mixins & modular CSS
+   - [x] `jquery` — jQuery (20 chapters, 4 batches — 100% Done!) — DOM selectors, effects, AJAX, plugins & interactive FAQ capstone
+   - [x] `vue` — Vue.js (25 chapters, 5 batches — 100% Done!) — reactive UI, directives, composition API, Pinia, routing & capstone
+   - [x] `angular` — Angular (25 chapters, 5 batches — 100% Done!) — standalone components, signals, control flow, services, routing & capstone
 5. **W3Schools Core Languages & Backend (Planned):**
-   - [ ] `c` — C Programming (~30 chapters) — pointers, memory, structs & systems foundation
-   - [ ] `cpp` — C++ (~35 chapters) — OOP, STL, memory & competitive programming
+   - [x] `c` — C Programming (30 chapters, 6 batches — 100% Done!) — pointers, memory, structs & systems foundation
+   - [ ] `cpp` — C++ (35 chapters, 7 batches — Batch 6/7 complete) — OOP, STL, memory & competitive programming
    - [ ] `java` — Java (~35 chapters) — OOP, Collections, Streams & Spring intro
    - [ ] `csharp` — C# & .NET Basics (~30 chapters) — LINQ, OOP & modern .NET
    - [ ] `php` — PHP 8 (~30 chapters) — forms, sessions, PDO & server-side web
@@ -870,6 +870,208 @@ Write **5 lessons per batch** (`content/sass-w3/batch-XX.ts`), keeping `home` an
 
 ### Sass Batch Log
 - **Sass Batches 1–3 (Lessons 01–15 — Course Complete!):** `batch-01.ts` through `batch-03.ts` with Exercises & Code Challenges in `practice.ts`, wired via `lib/seed/sync-sass-w3.ts`, `/api/admin/tutorials/sync-sass`, and `SyncSassW3Button.tsx`. All 15 Sass / SCSS chapters across 3 groups are 100% complete.
+
+---
+
+## 20. W3Schools Vue.js 3 Serial Checklist (`slug: 'vue'`)
+
+Write **strictly 5 lessons per batch** (`content/vue-w3/batch-XX.ts`), keeping `home` and the final capstone single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Live TryIt sandboxes load Vue 3.5 via jsDelivr CDN. Sync live via Admin Sync Center (`POST /api/admin/tutorials/sync-vue` or Smart Sync).
+
+### Group 1: Vue Basics & Directives (`vue-basics`) — 7 lessons
+- [x] **01.** `home` — Vue.js 3 Home *(Batch 1 — single-page)*
+- [x] **02.** `intro-setup` — Vue Intro & CDN / Vite Setup *(Batch 1)*
+- [x] **03.** `templates-interpolation` — Templates & Text Interpolation (`{{ }}`) *(Batch 1)*
+- [x] **04.** `directives-bind-if` — Directives: `v-bind`, `v-if` & `v-show` *(Batch 1)*
+- [x] **05.** `events-v-for` — `v-for` Loops, `:key` & Events (`v-on` / `@`) *(Batch 1)*
+- [x] **06.** `v-model-forms` — Two-Way Binding (`v-model`) & Form Modifiers *(Batch 2)*
+- [x] **07.** `reactivity-ref-reactive` — Reactivity Core: `ref()` vs `reactive()` *(Batch 2)*
+
+### Group 2: Computed, Watchers & Components (`vue-components`) — 8 lessons
+- [x] **08.** `computed-properties` — Computed Properties & Caching vs Methods *(Batch 2)*
+- [x] **09.** `watchers-watch-effect` — Watchers (`watch` & `watchEffect`) *(Batch 2)*
+- [x] **10.** `lifecycle-template-refs` — Lifecycle Hooks (`onMounted`) & Template Refs *(Batch 2)*
+- [x] **11.** `components-sfc` — Components & Single-File Components (`.vue`) *(Batch 3)*
+- [x] **12.** `props-validation` — Props & One-Way Data Flow *(Batch 3)*
+- [x] **13.** `events-emit` — Custom Events (`defineEmits` / `emit`) *(Batch 3)*
+- [x] **14.** `component-v-model` — Component `v-model` (`defineModel`) *(Batch 3)*
+- [x] **15.** `fallthrough-attrs` — Fallthrough Attributes & Inherited Classes *(Batch 3)*
+
+### Group 3: Composition API, Slots & Routing (`vue-composition`) — 5 lessons
+- [x] **16.** `slots-named-scoped` — Slots, Named Slots & Scoped Slots *(Batch 4)*
+- [x] **17.** `provide-inject` — Dependency Injection (`provide` & `inject`) *(Batch 4)*
+- [x] **18.** `composables-reuse` — Custom Composables (`useFetch`, `useStorage`) *(Batch 4)*
+- [x] **19.** `dynamic-teleport-transition` — `<component :is>`, `<Teleport>` & `<Transition>` *(Batch 4)*
+- [x] **20.** `vue-router-basics` — Vue Router Basics, Params & Navigation *(Batch 4)*
+
+### Group 4: Pinia State, API & Project (`vue-pro`) — 5 lessons
+- [x] **21.** `pinia-state-store` — Global State Management with Pinia *(Batch 5)*
+- [x] **22.** `http-async-suspense` — Async APIs, `fetch()` & `<Suspense>` *(Batch 5)*
+- [x] **23.** `testing-vitest` — Component Testing Basics with Vitest *(Batch 5)*
+- [x] **24.** `performance-best-practices` — Production Optimization & Common Pitfalls *(Batch 5)*
+- [x] **25.** `task-board-project` — Capstone: Reactive Vue 3 Task & Budget App *(Batch 5 — single-page capstone)*
+
+### Vue.js 3 Batch Log
+- **Vue Batch 1 (Lessons 01–05 — opens `vue-basics`!):** `home` (single-page), `intro-setup`, `templates-interpolation`, `directives-bind-if`, `events-v-for` — written in `content/vue-w3/batch-01.ts` with Exercises & Code Challenges in `content/vue-w3/practice-b1.ts`, wired via `lib/seed/sync-vue-w3.ts`, `/api/admin/tutorials/sync-vue`, and registered in `lib/seed/sync-registry.ts`.
+- **Vue Batch 2 (Lessons 06–10 — finishes `vue-basics` & opens `vue-components`!):** `v-model-forms`, `reactivity-ref-reactive`, `computed-properties`, `watchers-watch-effect`, `lifecycle-template-refs` — written in `content/vue-w3/batch-02.ts` with Exercises & Code Challenges in `content/vue-w3/practice-b2.ts`, wired in `content/vue-w3/index.ts`.
+- **Vue Batch 3 (Lessons 11–15 — completes `vue-components`!):** `components-sfc`, `props-validation`, `events-emit`, `component-v-model`, `fallthrough-attrs` — written in `content/vue-w3/batch-03.ts` with Exercises & Code Challenges in `content/vue-w3/practice-b3.ts`, wired in `content/vue-w3/index.ts`.
+- **Vue Batch 4 (Lessons 16–20 — completes `vue-composition`!):** `slots-named-scoped`, `provide-inject`, `composables-reuse`, `dynamic-teleport-transition`, `vue-router-basics` — written in `content/vue-w3/batch-04.ts` with Exercises & Code Challenges in `content/vue-w3/practice-b4.ts`, wired in `content/vue-w3/index.ts`.
+- **Vue Batch 5 (Lessons 21–25 — Course Complete!):** `pinia-state-store`, `http-async-suspense`, `testing-vitest`, `performance-best-practices`, `task-board-project` (single-page capstone) — written in `content/vue-w3/batch-05.ts` with Exercises & Code Challenges in `content/vue-w3/practice-b5.ts`, wired in `content/vue-w3/index.ts`. All 25 Vue.js 3 chapters across 4 groups are 100% complete.
+
+---
+
+## 21. Modern Angular 19+ Serial Checklist (`slug: 'angular'`)
+
+Write **strictly 5 lessons per batch** (`content/angular-w3/batch-XX.ts`), keeping `home` and `task-tracker-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Static `.ts` code blocks use modern Standalone + Signals syntax alongside runnable interactive HTML/JS TryIt simulations. Sync live via Admin Sync Center (`POST /api/admin/tutorials/sync-angular`).
+
+### Group 1: Angular Basics & Templates (`angular-basics`) — 7 lessons
+- [x] **01.** `home` — Angular Tutorial Home *(Batch 1 — single-page)*
+- [x] **02.** `intro-cli-setup` — Angular Intro, CLI & Standalone Architecture *(Batch 1)*
+- [x] **03.** `components-templates` — Components, Templates & Interpolation (`{{ }}`) *(Batch 1)*
+- [x] **04.** `data-event-binding` — Property (`[]`), Event (`()`) & Class/Style Binding *(Batch 1)*
+- [x] **05.** `control-flow` — Modern Control Flow (`@if`, `@for`, `@switch`) *(Batch 1)*
+- [x] **06.** `signals-core` — Angular Signals (`signal`, `computed`, `effect`) *(Batch 2)*
+- [x] **07.** `pipes-formatting` — Built-in & Custom Pipes (`| date`, `| currency`) *(Batch 2)*
+
+### Group 2: Components & Forms (`angular-components`) — 8 lessons
+- [x] **08.** `inputs-outputs` — Signal Inputs (`input()`) & Outputs (`output()`) *(Batch 2)*
+- [x] **09.** `two-way-model` — Two-Way Binding (`[(ngModel)]` & `model()`) *(Batch 2)*
+- [x] **10.** `lifecycle-viewchild` — Lifecycle Hooks & `viewChild()` Queries *(Batch 2)*
+- [x] **11.** `content-projection` — Content Projection (`<ng-content>`) *(Batch 3)*
+- [x] **12.** `directives-custom` — Attribute & Structural Directives *(Batch 3)*
+- [x] **13.** `template-forms` — Template-Driven Forms & Validation *(Batch 3)*
+- [x] **14.** `reactive-forms` — Reactive Forms (`FormGroup`, `FormControl`) *(Batch 3)*
+- [x] **15.** `custom-validators` — Custom & Cross-Field Form Validators *(Batch 3)*
+
+### Group 3: Services, DI, RxJS & Routing (`angular-architecture`) — 5 lessons
+- [x] **16.** `services-di` — Services & Dependency Injection (`inject()`) *(Batch 4)*
+- [x] **17.** `rxjs-observables` — RxJS Basics (`Observable`, `map`, `switchMap`) *(Batch 4)*
+- [x] **18.** `http-client-api` — `HttpClient`, API Fetching & Error Handling *(Batch 4)*
+- [x] **19.** `http-interceptors` — HTTP Interceptors & Auth Headers *(Batch 4)*
+- [x] **20.** `angular-router` — Angular Router, Params, Lazy Loading & Guards *(Batch 4)*
+
+### Group 4: Signals Interop, Perf & Project (`angular-pro`) — 5 lessons
+- [x] **21.** `signals-rxjs-interop` — Signals & RxJS Interop (`toSignal`, `resource`) *(Batch 5)*
+- [x] **22.** `defer-blocks-ssr` — Deferrable Views (`@defer`) & Hydration *(Batch 5)*
+- [x] **23.** `change-detection-perf` — Change Detection, OnPush & Performance *(Batch 5)*
+- [x] **24.** `testing-jasmine-vitest` — Unit Testing Components & Services *(Batch 5)*
+- [x] **25.** `task-tracker-project` — Capstone: Modern Angular Task & Expense Tracker *(Batch 5 — single-page capstone)*
+
+### Angular Batch Log
+- **Angular Batch 1 (Lessons 01–05 — opens `angular-basics`!):** `home` (single-page), `intro-cli-setup`, `components-templates`, `data-event-binding`, `control-flow` — written in `content/angular-w3/batch-01.ts` with Exercises & Code Challenges in `content/angular-w3/practice-b1.ts`, wired via `lib/seed/sync-angular-w3.ts`, `/api/admin/tutorials/sync-angular`, and registered in `lib/seed/sync-registry.ts`.
+- **Angular Batch 2 (Lessons 06–10 — finishes `angular-basics` & opens `angular-components`!):** `signals-core`, `pipes-formatting`, `inputs-outputs`, `two-way-model`, `lifecycle-viewchild` — written in `content/angular-w3/batch-02.ts` with Exercises & Code Challenges in `content/angular-w3/practice-b2.ts`, wired in `content/angular-w3/index.ts`.
+- **Angular Batch 3 (Lessons 11–15 — completes `angular-components`!):** `content-projection`, `directives-custom`, `template-forms`, `reactive-forms`, `custom-validators` — written in `content/angular-w3/batch-03.ts` with Exercises & Code Challenges in `content/angular-w3/practice-b3.ts`, wired in `content/angular-w3/index.ts`.
+- **Angular Batch 4 (Lessons 16–20 — completes `angular-architecture`!):** `services-di`, `rxjs-observables`, `http-client-api`, `http-interceptors`, `angular-router` — written in `content/angular-w3/batch-04.ts` with Exercises & Code Challenges in `content/angular-w3/practice-b4.ts`, wired in `content/angular-w3/index.ts`.
+- **Angular Batch 5 (Lessons 21–25 — Course Complete!):** `signals-rxjs-interop`, `defer-blocks-ssr`, `change-detection-perf`, `testing-jasmine-vitest`, `task-tracker-project` (single-page capstone) — written in `content/angular-w3/batch-05.ts` with Exercises & Code Challenges for 21–24 in `content/angular-w3/practice-b5.ts`, wired in `content/angular-w3/index.ts`. All 25 Modern Angular 19+ chapters across 4 groups are now 100% complete.
+
+---
+
+## 22. C Programming Serial Checklist (`slug: 'c'`)
+
+Write **strictly 5 lessons per batch** (`content/c-w3/batch-XX.ts`), keeping `home` and `student-records-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Static `c` (C11/C17) code blocks pair with offline-safe interactive HTML/JS TryIt simulations. Sync live via Admin Sync Center (`POST /api/admin/tutorials/sync-c`).
+
+### Group 1: C Basics & Control Flow (`c-basics`) — 9 lessons
+- [x] **01.** `home` — C Programming Tutorial Home *(Batch 1 — single-page)*
+- [x] **02.** `intro-setup` — Intro, History & GCC Setup *(Batch 1)*
+- [x] **03.** `syntax-output` — Syntax, `main()`, `printf()` & Comments *(Batch 1)*
+- [x] **04.** `variables-datatypes` — Variables, Data Types & Format Specifiers *(Batch 1)*
+- [x] **05.** `constants-typecasting` — Constants (`const`, `#define`) & Type Casting *(Batch 1)*
+- [x] **06.** `operators` — Operators & Precedence *(Batch 2)*
+- [x] **07.** `booleans-ifelse` — Booleans (`<stdbool.h>`) & `if / else if / else` *(Batch 2)*
+- [x] **08.** `switch-ternary` — `switch`, `case` & Ternary Operator *(Batch 2)*
+- [x] **09.** `loops-break-continue` — `for`, `while`, `do-while`, `break` & `continue` *(Batch 2)*
+
+### Group 2: Arrays, Strings & Functions (`c-arrays-functions`) — 8 lessons
+- [x] **10.** `arrays-1d` — 1D Arrays & Traversal *(Batch 2)*
+- [x] **11.** `arrays-2d` — 2D Arrays & Matrices *(Batch 3)*
+- [x] **12.** `strings-basics` — C Strings (`char[]` & Null Terminator `\0`) *(Batch 3)*
+- [x] **13.** `string-functions` — String Functions (`<string.h>`) *(Batch 3)*
+- [x] **14.** `user-input-scanf` — User Input (`scanf`, `fgets` & Buffer Safety) *(Batch 3)*
+- [x] **15.** `functions-basics` — Functions, Parameters & Prototypes *(Batch 3)*
+- [x] **16.** `scope-recursion` — Variable Scope, `static` & Recursion *(Batch 4)*
+- [x] **17.** `math-stdlib` — Standard Math & Utility Libraries (`<math.h>`, `<stdlib.h>`) *(Batch 4)*
+
+### Group 3: Pointers, Memory & Structs (`c-pointers-memory`) — 7 lessons
+- [x] **18.** `memory-addresses` — Memory Layout & Address Operator (`&`) *(Batch 4)*
+- [x] **19.** `pointers-basics` — Pointers Basics (`*`, Dereferencing, `NULL`) *(Batch 4)*
+- [x] **20.** `pointers-arrays` — Pointers & Array Arithmetic *(Batch 4)*
+- [x] **21.** `pointers-functions` — Pass by Reference & Function Pointers *(Batch 5)*
+- [x] **22.** `dynamic-memory` — Dynamic Memory (`malloc`, `calloc`, `realloc`, `free`) *(Batch 5)*
+- [x] **23.** `structs-typedef` — Structs, Nested Structs & `typedef` *(Batch 5)*
+- [x] **24.** `unions-enums` — Unions, Enums & Bitfields Basics *(Batch 5)*
+
+### Group 4: File I/O, Preprocessor & Capstone (`c-files-project`) — 6 lessons
+- [x] **25.** `file-io-basics` — Text File I/O (`fopen`, `fprintf`, `fgets`, `fclose`) *(Batch 5)*
+- [x] **26.** `binary-files-seek` — Binary Files (`fread`, `fwrite`, `fseek`) *(Batch 6)*
+- [x] **27.** `preprocessor-macros` — Preprocessor, Macros & Header Guards *(Batch 6)*
+- [x] **28.** `cli-args-errors` — CLI Arguments (`argc`/`argv`) & Error Handling (`errno`) *(Batch 6)*
+- [x] **29.** `debugging-best-practices` — Debugging, Sanitizers & Safe C Habits *(Batch 6)*
+- [x] **30.** `student-records-project` — Capstone: CLI Student Records Manager *(Batch 6 — single-page capstone)*
+
+### C Programming Batch Log
+- **C Batch 1 (Lessons 01–05 — opens `c-basics`!):** `home` (single-page), `intro-setup`, `syntax-output`, `variables-datatypes`, `constants-typecasting` — written in `content/c-w3/batch-01.ts` with Exercises & Code Challenges in `content/c-w3/practice-b1.ts`, wired via `lib/seed/sync-c-w3.ts`, `/api/admin/tutorials/sync-c`, and registered in `lib/seed/sync-registry.ts`.
+- **C Batch 2 (Lessons 06–10 — finishes `c-basics` & opens `c-arrays-functions`!):** `operators`, `booleans-ifelse`, `switch-ternary`, `loops-break-continue`, `arrays-1d` — written in `content/c-w3/batch-02.ts` with Exercises & Code Challenges in `content/c-w3/practice-b2.ts`, wired in `content/c-w3/index.ts`.
+- **C Batch 3 (Lessons 11–15 — continues `c-arrays-functions`!):** `arrays-2d`, `strings-basics`, `string-functions`, `user-input-scanf`, `functions-basics` — written in `content/c-w3/batch-03.ts` with Exercises & Code Challenges in `content/c-w3/practice-b3.ts`, wired in `content/c-w3/index.ts`.
+- **C Batch 4 (Lessons 16–20 — finishes `c-arrays-functions` & opens `c-pointers-memory`!):** `scope-recursion`, `math-stdlib`, `memory-addresses`, `pointers-basics`, `pointers-arrays` — written in `content/c-w3/batch-04.ts` with Exercises & Code Challenges in `content/c-w3/practice-b4.ts`, wired in `content/c-w3/index.ts`.
+- **C Batch 5 (Lessons 21–25 — finishes `c-pointers-memory` & opens `c-files-project`!):** `pointers-functions`, `dynamic-memory`, `structs-typedef`, `unions-enums`, `file-io-basics` — written in `content/c-w3/batch-05.ts` with Exercises & Code Challenges in `content/c-w3/practice-b5.ts`, wired in `content/c-w3/index.ts`.
+- **C Batch 6 (Lessons 26–30 — Course Complete!):** `binary-files-seek`, `preprocessor-macros`, `cli-args-errors`, `debugging-best-practices`, `student-records-project` (single-page capstone) — written in `content/c-w3/batch-06.ts` with Exercises & Code Challenges for 26–29 in `content/c-w3/practice-b6.ts`, wired in `content/c-w3/index.ts`. All 30 C11/C17 chapters across 4 groups are now 100% complete!
+
+---
+
+## 23. Modern C++20 Serial Checklist (`slug: 'cpp'`)
+
+Write **strictly 5 lessons per batch** (`content/cpp-w3/batch-XX.ts`), keeping `home` and `bank-system-project` single-page and all concept chapters as 3 nested sub-lessons `[Topic, Exercises, Code Challenge]`. Static `cpp` (Modern C++20/C++23) code blocks pair with offline-safe interactive HTML/JS TryIt simulations. Sync live via Admin Sync Center (`POST /api/admin/tutorials/sync-cpp`).
+
+### Group 1: C++ Basics & Core Syntax (`cpp-basics`) — 9 lessons
+- [x] **01.** `home` — C++ Programming Tutorial Home *(Batch 1 — single-page)*
+- [x] **02.** `intro-setup` — Intro, C vs C++ & `g++` Setup *(Batch 1)*
+- [x] **03.** `syntax-cout-cin` — Syntax, `std::cout`, `std::cin` & Namespaces *(Batch 1)*
+- [x] **04.** `variables-datatypes` — Variables, Brace Init `{}`, `auto` & `constexpr` *(Batch 1)*
+- [x] **05.** `operators-strings` — Operators, `std::string` & `std::getline` *(Batch 1)*
+- [x] **06.** `booleans-conditions` — Booleans, `if / else`, `switch` & Ternary *(Batch 2)*
+- [x] **07.** `loops-range-for` — Loops & Range-Based `for` *(Batch 2)*
+- [x] **08.** `functions-overloading` — Functions, Default Args & Overloading *(Batch 2)*
+- [x] **09.** `references-pointers` — References (`&`), `const&` & Raw Pointers *(Batch 2)*
+
+### Group 2: Object-Oriented C++ (`cpp-oop`) — 9 lessons
+- [x] **10.** `classes-objects` — Classes, Objects & Member Functions *(Batch 2)*
+- [x] **11.** `constructors-destructors` — Constructors, Initializer Lists & Destructors *(Batch 3)*
+- [x] **12.** `encapsulation-const` — Encapsulation, Access Specifiers & `const` Methods *(Batch 3)*
+- [x] **13.** `inheritance-basics` — Inheritance & `protected` Access *(Batch 3)*
+- [x] **14.** `polymorphism-virtual` — Polymorphism, `virtual`, `override` & Abstract Classes *(Batch 3)*
+- [x] **15.** `operator-overloading` — Operator Overloading & Friend Functions *(Batch 3)*
+- [x] **16.** `rule-of-zero-five` — Copy/Move Semantics & Rule of Zero/Five *(Batch 4)*
+- [x] **17.** `exceptions-raii` — Exceptions & RAII Resource Safety *(Batch 4)*
+- [x] **18.** `namespaces-modules` — Namespaces, Headers & C++20 Modules Intro *(Batch 4)*
+
+### Group 3: Templates, STL & Modern C++ (`cpp-stl`) — 9 lessons
+- [x] **19.** `templates-basics` — Function & Class Templates *(Batch 4)*
+- [x] **20.** `std-vector-array` — `std::vector`, `std::array` & `std::span` *(Batch 4)*
+- [x] **21.** `std-map-set` — `std::map`, `std::unordered_map` & `std::set` *(Batch 5)*
+- [x] **22.** `std-stack-queue-pair` — `std::stack`, `std::queue`, `std::priority_queue` & `std::pair` *(Batch 5)*
+- [x] **23.** `iterators-algorithms` — Iterators & `<algorithm>` (`sort`, `find`, `transform`) *(Batch 5)*
+- [x] **24.** `lambdas-closures` — Lambda Expressions & Closures *(Batch 5)*
+- [x] **25.** `smart-pointers` — Smart Pointers (`unique_ptr`, `shared_ptr`, `weak_ptr`) *(Batch 5)*
+- [x] **26.** `string-view-optional` — `std::string_view`, `std::optional` & `std::variant` *(Batch 6)*
+- [x] **27.** `file-streams` — File Streams (`ifstream`, `ofstream`, `stringstream`) *(Batch 6)*
+
+### Group 4: C++20, Concurrency & Competitive Programming (`cpp-pro`) — 8 lessons
+- [x] **28.** `ranges-concepts` — C++20 Ranges, Views & Concepts *(Batch 6)*
+- [x] **29.** `concurrency-threads` — Concurrency (`std::thread`, `mutex`, `async`) *(Batch 6)*
+- [x] **30.** `fast-io-cp` — Fast I/O & Competitive Programming Template *(Batch 6)*
+- [ ] **31.** `stl-cp-patterns` — Prefix Sums, Two Pointers & Binary Search in STL *(Batch 7)*
+- [ ] **32.** `bit-manipulation` — Bit Manipulation & `<bit>` Utilities *(Batch 7)*
+- [ ] **33.** `testing-debugging` — Assertions, Sanitizers & Modern Debugging *(Batch 7)*
+- [ ] **34.** `performance-best-practices` — Memory, Cache & Zero-Cost Abstractions *(Batch 7)*
+- [ ] **35.** `bank-system-project` — Capstone: Modern C++20 Bank Account Manager *(Batch 7 — single-page capstone)*
+
+### Modern C++20 Batch Log
+- **C++ Batch 1 (Lessons 01–05 — opens `cpp-basics`!):** `home` (single-page), `intro-setup`, `syntax-cout-cin`, `variables-datatypes`, `operators-strings` — written in `content/cpp-w3/batch-01.ts` with Exercises & Code Challenges in `content/cpp-w3/practice-b1.ts`, wired via `lib/seed/sync-cpp-w3.ts`, `/api/admin/tutorials/sync-cpp`, and registered in `lib/seed/sync-registry.ts`.
+- **C++ Batch 2 (Lessons 06–10 — finishes `cpp-basics` & opens `cpp-oop`!):** `booleans-conditions`, `loops-range-for`, `functions-overloading`, `references-pointers`, `classes-objects` — written in `content/cpp-w3/batch-02.ts` with Exercises & Code Challenges in `content/cpp-w3/practice-b2.ts`, wired in `content/cpp-w3/index.ts`.
+- **C++ Batch 3 (Lessons 11–15 — continues `cpp-oop`!):** `constructors-destructors`, `encapsulation-const`, `inheritance-basics`, `polymorphism-virtual`, `operator-overloading` — written in `content/cpp-w3/batch-03.ts` with Exercises & Code Challenges in `content/cpp-w3/practice-b3.ts`, wired in `content/cpp-w3/index.ts`.
+- **C++ Batch 4 (Lessons 16–20 — finishes `cpp-oop` & opens `cpp-stl`!):** `rule-of-zero-five`, `exceptions-raii`, `namespaces-modules`, `templates-basics`, `std-vector-array` — written in `content/cpp-w3/batch-04.ts` with Exercises & Code Challenges in `content/cpp-w3/practice-b4.ts`, wired in `content/cpp-w3/index.ts`.
+- **C++ Batch 5 (Lessons 21–25 — continues `cpp-stl`!):** `std-map-set`, `std-stack-queue-pair`, `iterators-algorithms`, `lambdas-closures`, `smart-pointers` — written in `content/cpp-w3/batch-05.ts` with Exercises & Code Challenges in `content/cpp-w3/practice-b5.ts`, wired in `content/cpp-w3/index.ts`.
+- **C++ Batch 6 (Lessons 26–30 — finishes `cpp-stl` & opens `cpp-pro`!):** `string-view-optional`, `file-streams`, `ranges-concepts`, `concurrency-threads`, `fast-io-cp` — written in `content/cpp-w3/batch-06.ts` with Exercises & Code Challenges in `content/cpp-w3/practice-b6.ts`, wired in `content/cpp-w3/index.ts`.
+
 
 
 

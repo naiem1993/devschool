@@ -4,19 +4,20 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 const SYNC_COURSES = [
-  { name: 'HTML', endpoint: '/api/admin/tutorials/sync-html' },
-  { name: 'CSS', endpoint: '/api/admin/tutorials/sync-css' },
-  { name: 'JavaScript', endpoint: '/api/admin/tutorials/sync-js' },
-  { name: 'TypeScript', endpoint: '/api/admin/tutorials/sync-ts' },
-  { name: 'React', endpoint: '/api/admin/tutorials/sync-react' },
-  { name: 'Tailwind CSS', endpoint: '/api/admin/tutorials/sync-tailwind' },
-  { name: 'Node.js', endpoint: '/api/admin/tutorials/sync-node' },
-  { name: 'Next.js', endpoint: '/api/admin/tutorials/sync-next' },
-  { name: 'SQL', endpoint: '/api/admin/tutorials/sync-sql' },
-  { name: 'Python', endpoint: '/api/admin/tutorials/sync-python' },
-  { name: 'Git & GitHub', endpoint: '/api/admin/tutorials/sync-git' },
-  { name: 'Bootstrap 5', endpoint: '/api/admin/tutorials/sync-bootstrap' },
-  { name: 'Sass / SCSS', endpoint: '/api/admin/tutorials/sync-sass' },
+  { name: 'HTML', slug: 'html' },
+  { name: 'CSS', slug: 'css' },
+  { name: 'JavaScript', slug: 'javascript' },
+  { name: 'TypeScript', slug: 'typescript' },
+  { name: 'React', slug: 'react' },
+  { name: 'Tailwind CSS', slug: 'tailwind' },
+  { name: 'Node.js', slug: 'nodejs' },
+  { name: 'Next.js', slug: 'nextjs' },
+  { name: 'SQL', slug: 'sql' },
+  { name: 'Python', slug: 'python' },
+  { name: 'Git & GitHub', slug: 'git' },
+  { name: 'Bootstrap 5', slug: 'bootstrap' },
+  { name: 'Sass / SCSS', slug: 'sass' },
+  { name: 'jQuery', slug: 'jquery' },
 ]
 
 export default function SyncAllTutorialsButton() {
@@ -39,10 +40,10 @@ export default function SyncAllTutorialsButton() {
       setCurrentStep(`Syncing ${course.name} (${i + 1}/${SYNC_COURSES.length})...`)
 
       try {
-        const res = await fetch(course.endpoint, {
+        const res = await fetch('/api/admin/tutorials/sync-course', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ clean: false, revalidate: true }),
+          body: JSON.stringify({ slug: course.slug, clean: false, revalidate: true }),
         })
 
         if (!res.ok) {
@@ -75,7 +76,7 @@ export default function SyncAllTutorialsButton() {
         className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500 bg-emerald-500/20 px-3.5 py-2 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-500/30 transition-all shadow-sm"
       >
         <span>⚡</span>
-        <span>Sync All (13 Courses)</span>
+        <span>Sync All (14 Courses)</span>
       </button>
 
       {open && (
@@ -84,10 +85,10 @@ export default function SyncAllTutorialsButton() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  Sync All 13 DevSchool Courses
+                  Sync All 14 DevSchool Courses
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Updates HTML, CSS, JS, TS, React, Tailwind, Node, Next, SQL, Python, Git, Bootstrap &amp; Sass in Supabase directly without PIN.
+                  Updates HTML, CSS, JS, TS, React, Tailwind, Node, Next, SQL, Python, Git, Bootstrap, Sass &amp; jQuery in Supabase and updates sync hashes.
                 </p>
               </div>
               <button
